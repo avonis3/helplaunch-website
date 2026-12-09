@@ -94,12 +94,12 @@
         "documents searched"
       ],
       [
-        "3",
-        "channels: web, mobile, WhatsApp"
+        "1,000+",
+        "test prompts every release"
       ],
       [
-        "~100",
-        "test prompts a round"
+        "3",
+        "channels: web, mobile, WhatsApp"
       ]
     ],
     "stack": "Next.js, Go, LLMs, vector search",
@@ -198,16 +198,16 @@
     ],
     "stats": [
       [
-        "20/sec",
-        "sustained sending"
+        "80x",
+        "revenue growth in 9 months"
       ],
       [
-        "42/sec",
-        "peak"
+        "50M+",
+        "messages a month"
       ],
       [
-        "~4 sec",
-        "reply to offer"
+        "+120%",
+        "month-1 retention"
       ]
     ],
     "stack": "WhatsApp Cloud API, Chatwoot, visual flow builder",

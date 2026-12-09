@@ -294,7 +294,7 @@ def home():
     ]
     jh = "".join(f"""<div class="jstep {c}">{art}<div class="jbody"><span class="jn">{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul><a class="jlink" href="{u}">{e(cta_)} {ARROW}</a></div></div>""" for i, (c, t, d, li, u, cta_, art) in enumerate(journey))
     track = "".join(f"""<a class="svc svc-v" href="{svc_url(s)}"><div class="svc-art art-{s['key']}" aria-hidden="true">{SVC_ART[s['key']]}</div><div class="svc-body"><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p><span class="more">See how it works {ARROW}</span></div></a>""" for s in SERVICES)
-    featured = ["mec-india-website", "medexus-diagnostics-website", "whatsapp-campaign-manager", "ai-research-assistant", "case-status-tracker", "company-command-centre", "data-scrapers"]
+    featured = ["mec-india-website", "medexus-diagnostics-website", "whatsapp-campaign-manager", "ai-research-assistant", "case-status-tracker", "data-scrapers"]
     stack = ""
     for k, slug in enumerate(featured):
         p = PRJ[slug]
