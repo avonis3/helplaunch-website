@@ -50,7 +50,7 @@ WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0
 ORG = {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/#org",
     "name": "HelpLaunch", "url": SITE + "/", "logo": SITE + "/assets/img/logo-on-light.png", "image": SITE + "/share-card.png",
-    "description": "HelpLaunch is an end-to-end technology partner for Indian businesses: AI chatbots, WhatsApp automation, AI agents, web and mobile apps, data scraping, dashboards, security audits, websites and SEO.",
+    "description": "HelpLaunch takes Indian businesses online and keeps them growing. One team designs websites, handles SEO and Google Business Profiles, and builds WhatsApp chatbots, AI assistants and agents, web and mobile apps, dashboards and data tools, then launches and runs them.",
     "email": EMAIL, "telephone": PHONE_E164, "areaServed": {"@type": "Country", "name": "India"},
     "address": {"@type": "PostalAddress", "addressCountry": "IN"},
     "knowsLanguage": ["en", "hi"], "priceRange": "₹₹",
@@ -312,7 +312,7 @@ def home():
     qh = "".join(f'<figure class="quote"><blockquote>“{e(q)}”</blockquote><figcaption><cite>{e(n)}<span>{e(w)}</span></cite></figcaption></figure>' for q, n, w in quotes)
     chev = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{"M15 6l-6 6 6 6" if d < 0 else "M9 6l6 6-6 6"}"/></svg>'
     website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "HelpLaunch", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    body = head("Website Design, SEO, WhatsApp Chatbots & Apps in India | HelpLaunch",
+    body = head("Website Design, SEO, WhatsApp & Apps in India | HelpLaunch",
                 "HelpLaunch takes Indian businesses online and keeps them growing: websites, Google visibility, SEO, WhatsApp chatbots, AI and custom apps. Free audit first.",
                 "/", [website_ld]) + header("/") + f"""
 <section class="hero dark"><div class="wrap hero-grid">
@@ -366,8 +366,8 @@ def services_hub():
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": s["name"], "url": SITE + svc_url(s)} for i, s in enumerate(SERVICES)]}
     cr = [("Home", "/"), ("Services", "/services/")]
-    body = head("AI, App, WhatsApp & Automation Development Services | HelpLaunch",
-                "Everything technical, from one team: AI chatbots, WhatsApp automation, AI agents, voice agents, web and mobile apps, scrapers, dashboards, security and SEO.",
+    body = head("Websites, WhatsApp, AI & App Development | HelpLaunch",
+                "One team for your website, SEO, Google profile, WhatsApp chatbots, AI assistants, web and mobile apps and dashboards. Built, launched and run by HelpLaunch.",
                 "/services/", [items_ld, crumbs_ld(cr)]) + header("/services/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}
 <h1>Everything technical, from one team.</h1>
@@ -424,7 +424,7 @@ def work():
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "item": {"@type": "CreativeWork", "name": p["name"], "description": p["line"]}} for i, p in enumerate(PROJECTS)]}
     body = head("Our Work: AI, App & Automation Projects | HelpLaunch",
-                "AI research assistants, WhatsApp campaign systems, 135+ scrapers, credit analysis, voice agents, apps and websites. See what HelpLaunch has built for clients.",
+                "Websites, WhatsApp systems, AI assistants, apps and data tools HelpLaunch has built for clinics, retailers, event companies, lenders and startups in India.",
                 "/work/", [items_ld, crumbs_ld(cr)]) + header("/work/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}
 <h1>Things we built for clients.</h1>
@@ -503,7 +503,7 @@ def how():
                 (ic('<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'), "Costs with limits", "AI and cloud spend stays inside a cap."),
                 (ic('<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'), "Fast replies", "Within one working day, usually on WhatsApp.")]
     pr = "".join(f'<div class="promise">{svg}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for svg, t, d in promises)
-    body = head("How We Work: Plan, Weekly Demos, Launch & Support | HelpLaunch",
+    body = head("How We Work: Plan, Build, Launch & Grow | HelpLaunch",
                 "How HelpLaunch runs a project: a short call, a written plan, working software with weekly demos, launch, then support and growth. One team throughout.",
                 "/how-we-work/", [crumbs_ld(cr)]) + header("/how-we-work/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}
@@ -610,7 +610,7 @@ def careers():
 # ------------------------------------------------------------------ PRIVACY
 def privacy():
     cr = [("Home", "/"), ("Privacy policy", "/privacy-policy/")]
-    body = head("Privacy Policy | HelpLaunch", "How HelpLaunch collects, uses and protects the information you share through helplaunch.in.",
+    body = head("Privacy Policy | HelpLaunch", "How HelpLaunch collects, uses and protects the information you share through helplaunch.in, our contact form, WhatsApp, phone and email.",
                 "/privacy-policy/", [crumbs_ld(cr)]) + header("") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}<h1>Privacy policy</h1><p class="lead">Last updated: 9 December 2026</p></div></section>
 <section class="sec"><div class="wrap prose">
@@ -640,7 +640,7 @@ def sitemap():
     rows = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n')
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    lines = ["# HelpLaunch", "", "> HelpLaunch is an end-to-end technology partner for Indian businesses. One team builds, launches and runs AI chatbots, WhatsApp automation, AI agents, voice agents, web and mobile apps, data scrapers, dashboards, security and cloud reviews, websites and SEO.", "",
+    lines = ["# HelpLaunch", "", "> HelpLaunch takes Indian businesses online and keeps them growing. One team designs websites, handles SEO and Google Business Profiles, and builds WhatsApp chatbots, AI assistants and agents, web and mobile apps, dashboards and data tools, then launches and runs them.", "",
              f"Contact: WhatsApp or call {PHONE_DISPLAY}, {EMAIL}, {SITE}/contact/", "", "## Services"]
     lines += [f"- [{s['name']}]({SITE}{svc_url(s)}): {s['line']}" for s in SERVICES]
     lines += ["", "## Work (clients described by sector)"]
