@@ -114,7 +114,7 @@ ORG = {
     "name": "HelpLaunch", "url": SITE + "/", "logo": SITE + "/assets/img/logo-on-light.png", "image": SITE + "/share-card.png",
     "description": "HelpLaunch takes Indian businesses online and keeps them growing. One team designs websites, handles SEO and Google Business Profiles, and builds WhatsApp chatbots, AI assistants and agents, web and mobile apps, dashboards and data tools, then launches and runs them.",
     "email": EMAIL, "telephone": PHONE_E164, "areaServed": {"@type": "Country", "name": "India"},
-    "address": {"@type": "PostalAddress", "addressCountry": "IN"},
+    "address": {"@type": "PostalAddress", "streetAddress": "Block C, Jain Derasar Road, near HDFC Bank, David S Barretto Road, Wadala West", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "postalCode": "400031", "addressCountry": "IN"},
     "knowsLanguage": ["en", "hi"], "priceRange": "₹₹",
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "21:00"},
@@ -198,7 +198,7 @@ def footer():
 <div><h4>Company</h4><ul><li><a href="/work/">Our work</a></li><li><a href="/how-we-work/">How we work</a></li>{'<li><a href="/blog/">Blog</a></li>' if POSTS else ''}<li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li></ul></div>
 <div><h4>Talk to us</h4><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></li><li><a href="tel:{PHONE_E164}">Call {PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{GMAPS}" target="_blank" rel="noopener">Find us on Google</a></li></ul></div>
 </div>
-<div class="ft-bot"><span>© {datetime.date.today().year} HelpLaunch. Working with businesses across India.</span><span>Mon to Fri 10:00–21:00, Sat and Sun 09:00–22:00</span></div>
+<div class="ft-bot"><span>© {datetime.date.today().year} HelpLaunch, Wadala West, Mumbai. Working with businesses across India.</span><span>Mon to Fri 10:00–21:00, Sat and Sun 09:00–22:00</span></div>
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with HelpLaunch on WhatsApp">{WA_SVG}</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -607,6 +607,7 @@ def how():
 def contact():
     cr = [("Home", "/"), ("Contact", "/contact/")]
     opts = "".join(f"<option>{e(s['name'])}</option>" for s in SERVICES) + "<option>Not sure yet</option>"
+    pin = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
     mail = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
     phone = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
     chat = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>'
@@ -624,6 +625,7 @@ def contact():
 <div class="ct-line">{chat}<div><small>WhatsApp</small><a href="{WA}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></div></div>
 <div class="ct-line">{phone}<div><small>Call</small><a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></div></div>
 <div class="ct-line">{mail}<div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
+<div class="ct-line">{pin}<div><small>Office</small><a href="{GMAPS}" target="_blank" rel="noopener">Block C, Jain Derasar Road, Wadala West, Mumbai 400031</a></div></div>
 <h3 style="margin:40px 0 14px">What happens next</h3>
 <ul class="helped"><li>We read your note and look at anything you link to.</li><li>We reply with questions and a first idea of how we would solve it.</li><li>We book a 30-minute call, then send a written scope.</li></ul>
 </div>
