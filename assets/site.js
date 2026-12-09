@@ -46,6 +46,11 @@
       .finally(function () { btn.disabled = false; btn.firstChild.textContent = 'Send project details '; });
   });
 
+  // contact: arriving from "Get a free audit" preselects it
+  if (location.hash === '#audit') {
+    var sel = document.querySelector('#f-what');
+    if (sel) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === 'Free website audit') sel.selectedIndex = i;
+  }
   // before/after sliders
   document.querySelectorAll('.cmp input').forEach(function (r) {
     var box = r.closest('.cmp');
@@ -107,7 +112,7 @@
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); auto(); }); });
     gsap.set(scenes, { autoAlpha: 0 }); gsap.set(caps, { autoAlpha: 0 });
     show(0); auto();
-    gsap.from('.hero h1, .hero p.lead, .hero-cta, .hero-checks', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .05 });
+    gsap.from('.hero h1, .hero p.lead, .hero-cta', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .05 });
     gsap.from(stage, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', delay: .25 });
   }
 
@@ -128,6 +133,15 @@
     gsap.to(proc.querySelector('.proc-line i'), { scaleX: 1, ease: 'none',
       scrollTrigger: { trigger: proc, start: 'top 75%', end: 'bottom 55%', scrub: true,
         onUpdate: function (s) { steps.forEach(function (st, i) { st.classList.toggle('on', s.progress >= i / (steps.length - 1) - .02); }); } } });
+  }
+
+  /* ---------- HOW WE WORK: vertical timeline fills ---------- */
+  var tlb = document.querySelector('.tl');
+  if (tlb) {
+    var tls = tlb.querySelectorAll('.tl-step');
+    gsap.to(tlb.querySelector('.tl-line i'), { scaleY: 1, ease: 'none',
+      scrollTrigger: { trigger: tlb, start: 'top 70%', end: 'bottom 60%', scrub: true,
+        onUpdate: function (st) { tls.forEach(function (x, i) { x.classList.toggle('on', st.progress >= i / (tls.length - 1) - .02); }); } } });
   }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });

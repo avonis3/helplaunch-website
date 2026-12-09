@@ -118,7 +118,7 @@ def header(active):
     return f"""<header class="hd"><div class="wrap hd-in">
 <a class="logo" href="/" aria-label="HelpLaunch home"><img src="/assets/img/logo-on-dark.png" alt="HelpLaunch" width="260" height="56"/></a>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<nav id="nav" aria-label="Main">{links}<a class="btn btn-o" href="/contact/">Get a free audit</a></nav>
+<nav id="nav" aria-label="Main">{links}<a class="btn btn-o" href="/contact/#audit">Get a free audit</a></nav>
 </div></header>
 <main id="main">
 """
@@ -158,6 +158,24 @@ def cta(title="Tell us what you want built.", btn="Start a project", text="Send 
 <div class="cta-side"><p>{e(text)}</p>
 <div class="hero-cta"><a class="btn btn-o" href="/contact/">{btn} {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
 </div></section>"""
+
+STEPS_SHORT = [("Talk", "Tell us what you need. A 30-minute call."),
+               ("Plan", "A clear plan, timeline and price."),
+               ("Build", "A working version early. A demo every week."),
+               ("Launch", "We take it live, start to finish."),
+               ("Grow", "We fix, improve and bring in customers.")]
+
+SVC_ART = {
+    "websites-seo": '<div class="a-browser"><div class="a-bar"><i></i><i></i><i></i></div><div class="a-hero"><b></b><b class="s"></b><em></em></div><div class="a-rank">#1 on Google</div></div>',
+    "whatsapp-automation": '<div class="a-wa"><span class="in">Is it in stock?</span><span class="out">Yes! Want it delivered today?</span><span class="in s">Yes please</span></div>',
+    "ai-chatbots-assistants": '<div class="a-ai"><span class="q">What is your refund policy?</span><span class="a">Refunds within 7 days of delivery <sup>[1]</sup></span><span class="src">[1] Returns policy, page 2</span></div>',
+    "web-mobile-apps": '<div class="a-dev"><div class="lap"><i></i><i></i><i class="s"></i></div><div class="ph"><i></i><i></i></div></div>',
+    "ai-agents-automation": '<div class="a-flow"><span>New order</span><em></em><span>AI drafts reply</span><em></em><span class="ok">You approve</span></div>',
+    "dashboards-growth": '<div class="a-bars">' + "".join(f'<i style="height:{h}%"></i>' for h in (30, 45, 40, 62, 58, 78, 92)) + '</div>',
+    "ai-voice-calling": '<div class="a-wave">' + "".join(f'<i style="height:{h}%"></i>' for h in (20, 45, 70, 35, 90, 55, 30, 75, 50, 25, 60, 40, 80, 30, 20)) + '<span>Hindi + English</span></div>',
+    "data-scraping": '<div class="a-dots">' + "".join(f'<i class="{"on" if k % 3 != 1 else ""}"></i>' for k in range(40)) + '</div>',
+    "security-cloud-private-ai": '<div class="a-shield"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>0 critical issues</span></div>',
+}
 
 # ------------------------------------------------------------------ mock UI
 def mock(p, cap=True):
@@ -201,7 +219,7 @@ def mock(p, cap=True):
         chips = "".join(f"<span>{e(c)}</span>" for c in m.get("chips", []))
         b = '<div class="mk-call">' + "".join(f'<div class="m"><b>{e(s)}</b>{e(x)}</div>' for s, x in m["msgs"]) + f'</div><div class="mk-chips" style="margin:6px 0 0">{chips}</div>'
     elif t == "image":
-        b = f'<div class="mk-img"><figure><img src="{m["before"]}" alt="{e(m["title"])} website before the redesign" loading="lazy" width="800" height="500"/><figcaption>Before</figcaption></figure><figure><img src="{m["after"]}" alt="{e(m["title"])} website after the HelpLaunch redesign" loading="lazy" width="800" height="500"/><figcaption>After</figcaption></figure></div>'
+        b = f'<div class="mk-site"><img class="aft" src="{m["after"]}" alt="{e(m["title"])} website after the HelpLaunch redesign" loading="lazy" width="1400" height="700"/><figure><img src="{m["before"]}" alt="{e(m["title"])} website before the redesign" loading="lazy" width="1400" height="700"/><figcaption>Before</figcaption></figure><span class="aft-tag">After</span></div>'
         return f'<div class="mk">{hdr}<div class="mk-b">{b}</div></div>'
     return f'<div class="mk">{hdr}<div class="mk-b">{b}</div></div>' + (capline() if cap else "")
 
@@ -262,16 +280,20 @@ def home():
 </div>"""
     sectors = ["Clinics and diagnostics", "Retail stores", "Exhibitions and events", "Hardware and trade", "Nutrition and wellness", "Skin and dental clinics", "Software companies", "Lending and finance", "Legal and compliance", "Founders and startups"]
     sec_html = "".join(f"<span>{e(s)}</span>" for s in sectors)
-    paths = [("Not online yet", "You get customers by word of mouth and walk-ins, but people cannot find you on Google.",
-              ["A website that works on every phone", "Your Google Business Profile, set up properly", "WhatsApp button and auto-replies"], "/services/website-design-seo/", "Get online"),
-             ("Online, but quiet", "You have a website or a page, but it rarely brings in calls, bookings or orders.",
-              ["A free audit of what is not working", "SEO so you rank for what people search", "Clear ways to call, WhatsApp or book"], "/contact/", "Get a free audit"),
-             ("Ready for more", "Your team spends hours on the same tasks, or you want a product of your own.",
-              ["WhatsApp and AI chatbots", "Apps, portals and automation", "Dashboards that show what is working"], "/services/", "See all services")]
-    ph = "".join(f"""<div class="path"><h3>{e(t)}</h3><p>{e(d)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul><a class="tlink" href="{u}">{e(c)}</a></div>""" for t, d, li, u, c in paths)
-    track = "".join(f"""<a class="svc" href="{svc_url(s)}"><div class="ico">{icon(s['key'])}</div><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p>
-<ul>{''.join(f'<li>{e(b[0])}</li>' for b in s['builds'][:3])}</ul><span class="more">See how it works</span></a>""" for s in SERVICES)
-    featured = ["whatsapp-campaign-manager", "ai-research-assistant", "data-scrapers", "case-status-tracker", "company-command-centre", "ai-voice-calling"]
+    shop = '<svg viewBox="0 0 160 110" aria-hidden="true"><rect x="28" y="46" width="104" height="54" rx="6" fill="#fff" stroke="#D5DAE5" stroke-width="2"/><path d="M22 46h116l-10-24H32z" fill="#F97316"/><path d="M22 46c6 9 13 9 19 0 6 9 13 9 19 0 6 9 13 9 19 0 6 9 13 9 19 0 6 9 13 9 19 0 6 9 13 9 19 0" fill="#FDBA74"/><rect x="44" y="64" width="30" height="36" rx="3" fill="#E6EAF2"/><rect x="86" y="62" width="32" height="20" rx="3" fill="#E6EAF2"/><circle cx="68" cy="83" r="2" fill="#9AA3B8"/></svg>'
+    flat = '<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 L40 47 L80 49 L120 46 L160 48 L200 47" fill="none" stroke="#9AA3B8" stroke-width="3" stroke-linecap="round"/></svg>'
+    rise = '<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 C40 70 60 60 90 50 S150 22 200 6 V80 H0z" fill="rgba(249,115,22,.25)"/><path d="M0 72 C40 70 60 60 90 50 S150 22 200 6" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/></svg>'
+    journey = [
+        ("j1", "Not online yet", "Customers cannot find you on Google.", ["Website", "Google profile", "WhatsApp button"], "/services/website-design-seo/", "Get online",
+         f'<div class="ja ja1">{shop}<span class="ja-chip warn">Not on Google</span></div>'),
+        ("j2", "Online, but quiet", "You have a site, but few calls or bookings.", ["Free audit", "SEO", "Clear call buttons"], "/contact/#audit", "Get a free audit",
+         f'<div class="ja ja2"><div class="ja-browser"><div class="ja-bar"><i></i><i></i><i></i></div>{flat}</div><span class="ja-chip">2 enquiries this month</span></div>'),
+        ("j3", "Ready for more", "Save hours, or build something of your own.", ["WhatsApp and AI bots", "Apps and portals", "Dashboards"], "/services/", "See all services",
+         f'<div class="ja ja3">{rise}<span class="ja-chip f1">WhatsApp bot</span><span class="ja-chip f2">App</span><span class="ja-chip f3">Auto reports</span></div>'),
+    ]
+    jh = "".join(f"""<div class="jstep {c}">{art}<div class="jbody"><span class="jn">{i+1}</span><h3>{e(t)}</h3><p>{e(d)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul><a class="jlink" href="{u}">{e(cta_)} {ARROW}</a></div></div>""" for i, (c, t, d, li, u, cta_, art) in enumerate(journey))
+    track = "".join(f"""<a class="svc svc-v" href="{svc_url(s)}"><div class="svc-art art-{s['key']}" aria-hidden="true">{SVC_ART[s['key']]}</div><div class="svc-body"><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p><span class="more">See how it works {ARROW}</span></div></a>""" for s in SERVICES)
+    featured = ["mec-india-website", "medexus-diagnostics-website", "whatsapp-campaign-manager", "ai-research-assistant", "case-status-tracker", "company-command-centre", "data-scrapers"]
     stack = ""
     for k, slug in enumerate(featured):
         p = PRJ[slug]
@@ -281,11 +303,7 @@ def home():
 <h3>{e(p['name'])}</h3><p>{e(p['line'])} {e(p['body'].split('. ')[0])}.</p>
 <div class="stats">{st}</div><span class="tlink">Read the case</span></div>
 <div aria-hidden="true">{mock(p, cap=False)}</div></a>"""
-    steps = [("Talk", "A 30-minute call. You tell us what is slow, manual or missing. We ask a lot of questions."),
-             ("Scope", "A written plan: what we will build first, how long it takes and what it costs."),
-             ("Build", "Working software early, then a demo every week. You can change direction any week."),
-             ("Launch", "We go live: website, Google profile, app stores, WhatsApp, payments and tracking."),
-             ("Run and grow", "We monitor, fix and improve it, and help you get customers with search and campaigns.")]
+    steps = STEPS_SHORT
     proc = "".join(f'<div class="step"><div class="n">{i+1}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(steps))
     quotes = [("HelpLaunch rebuilt our website and within 45 days we were ranking on the first page of Google for our top 3 keywords. The SEO work alone brought us 12 new clients in the first month.", "Ramesh S.", "Hardware store, Pune"),
               ("Our old website took 8 seconds to load on mobile. HelpLaunch redesigned it, got our PageSpeed to 94, and our bounce rate dropped by 40% in the first month. More enquiries from the same traffic.", "Priya M.", "Nutrition clinic, Surat"),
@@ -299,39 +317,35 @@ def home():
 <section class="hero dark"><div class="wrap hero-grid">
 <div>
 <h1>We take your business online and keep it growing.</h1>
-<p class="lead">Websites, Google listings, WhatsApp chatbots and custom apps for Indian businesses, built and run by one team.</p>
-<div class="hero-cta"><a class="btn btn-o" href="/contact/">Get a free audit {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
-<ul class="hero-checks"><li>Free audit before you pay anything</li><li>Website live in about 7 working days</li><li>One team for website, Google, WhatsApp and apps</li></ul>
+<p class="lead">Websites, Google, WhatsApp and custom apps for Indian businesses.</p>
+<div class="hero-cta"><a class="btn btn-o" href="/contact/#audit">Get a free audit {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div>
 {stage}
 </div>
-<div class="sectors" aria-label="Businesses we work with"><div class="track">{sec_html}{sec_html}</div></div>
+<div class="sectors" aria-label="Businesses we work with"><div class="wrap sectors-in"><span class="sectors-label">Businesses we work with</span><div class="sectors-mask"><div class="track">{sec_html}<span aria-hidden="true" class="dup">{sec_html}</span></div></div></div></div>
 </section>
 
-<section class="sec"><div class="wrap">
+<section class="sec journey-sec"><div class="wrap">
 <div class="sec-head"><h2>Wherever you are today, we take you to the next step.</h2></div>
-<div class="paths">{ph}</div>
+<div class="journey"><svg class="journey-line" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M40 280 C 300 280, 330 160, 500 150 S 760 30, 960 20"/></svg>{jh}</div>
 </div></section>
 
-<section class="sec sec-mist"><div class="wrap">
-<div class="sec-head"><h2>Websites we have rebuilt</h2><p class="lead">Drag the handle to compare. Both businesses now have a modern, mobile-first site with clear ways to get in touch.</p></div>
-<div class="cmps">{compare("MEC India", "/assets/img/mecindia-before.jpg", "/assets/img/mecindia-after1.jpg", "mec-india-website")}{compare("Medexus Diagnostics", "/assets/img/medexus-before.jpg", "/assets/img/medexus-after.jpg", "medexus-diagnostics-website")}</div>
-</div></section>
 
 <section class="sec" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
-<div><h2>What we build</h2><p class="lead">Start with a website. Add what your business needs next.</p></div>
+<div><h2>What we build</h2><p class="lead">Start with a website. Add the rest when you need it.</p></div>
 <div class="svc-nav"><button class="svc-btn" data-dir="-1" aria-label="Scroll services left">{chev(-1)}</button><button class="svc-btn" data-dir="1" aria-label="Scroll services right">{chev(1)}</button><a class="tlink" href="/services/">All services</a></div></div>
 <div class="svc-scroll" tabindex="0" aria-label="Services, scroll sideways"><div class="svc-track">{track}</div></div>
 </section>
 
 <section class="sec sec-mist"><div class="wrap">
-<div class="sec-head"><h2>Things we have built</h2><p class="lead">Beyond websites: a few highlights of the AI, apps and automation we build. Clients are described by sector, not name, and screens are illustrations with sample data.</p></div>
+<div class="sec-head"><h2>Things we have built</h2><p class="lead">Websites, apps, AI and automation for real businesses.</p></div>
 <div class="stack">{stack}</div>
-<p style="margin-top:44px"><a class="btn btn-ink" href="/work/">Explore projects by type {ARROW}</a></p>
+<p class="note">App screens are illustrations with sample data. Clients are named by sector.</p>
+<p style="margin-top:28px"><a class="btn btn-ink" href="/work/">Explore projects by type {ARROW}</a></p>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
-<div class="sec-head"><h2>How a project runs</h2><p class="lead">No long proposals and no disappearing for months. You see progress every week.</p></div>
+<div class="sec-head"><h2>How a project runs</h2><p class="lead">Simple steps. Progress every week.</p></div>
 <div class="proc"><div class="proc-line" aria-hidden="true"><i></i></div>{proc}</div>
 </div></section>
 
@@ -339,7 +353,7 @@ def home():
 <div class="sec-head"><h2>What clients say</h2><p class="lead">From businesses whose websites and search we rebuilt.</p></div>
 <div class="quotes">{qh}</div>
 </div></section>
-{cta("Not sure where to start?", "Get a free audit", text="Send us your website, or just your business name. We will reply within one working day with what we would fix first. The audit is free.")}
+{cta("Not sure where to start?", "Get a free audit", text="Send your website or business name. We reply in one working day with what to fix first.")}
 <script>(function(){{var m={{'#services':'/services/','#how':'/how-we-work/','#contact':'/contact/','#careers':'/careers/','#privacy':'/privacy-policy/'}};if(m[location.hash])location.replace(m[location.hash]);}})();</script>
 """ + footer()
     return write("/", body, "1.0")
@@ -434,14 +448,14 @@ def project_page(p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     rel = [q for q in PROJECTS if q is not p and set(q["services"]) & set(p["services"])][:3]
     cr = [("Home", "/"), ("Work", "/work/"), (p["name"], prj_url(p))]
-    title = f"{p['name']} for a {p['sector'].lower()} client | HelpLaunch"
+    title = f"{p['name']} | {p['sector']} | HelpLaunch"
     if len(title) > 68: title = f"{p['name']} | HelpLaunch Work"
     desc = f"{p['line']} {p['body']}"
     desc = desc if len(desc) <= 158 else desc[:155].rsplit(" ", 1)[0] + "…"
     cw_ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["name"], "description": p["body"], "url": SITE + prj_url(p),
              "creator": {"@id": SITE + "/#org"}, "about": [s["name"] for s in svcs]}
     big = p["mock"]["type"] == "image"
-    vis = f'<div class="ba"><figure><img src="{p["mock"]["before"]}" alt="{e(p["mock"]["title"])} website before" width="1600" height="800" loading="lazy"/><figcaption>Before <span>the old website</span></figcaption></figure><figure><img src="{p["mock"]["after"]}" alt="{e(p["mock"]["title"])} website after the redesign" width="1600" height="800" loading="lazy"/><figcaption>After <span>the HelpLaunch redesign</span></figcaption></figure></div>' if big else mock(p)
+    vis = f'<div class="cmps one">{compare(p["mock"]["title"], p["mock"]["before"], p["mock"]["after"], p["slug"])}</div>' if big else mock(p)
     body = head(title, desc, prj_url(p), [cw_ld, crumbs_ld(cr)]) + header("/work/") + f"""
 <section class="ph dark"><div class="wrap {'ph-split' if not big else ''}">
 <div>{crumbs_html(cr)}
@@ -468,49 +482,48 @@ def project_page(p):
 # ------------------------------------------------------------------ HOW WE WORK
 def how():
     cr = [("Home", "/"), ("How we work", "/how-we-work/")]
-    steps = [("Talk", "A 30-minute call or a WhatsApp thread. You tell us what is slow, manual or missing, and what success looks like. We ask about your customers, your tools and your numbers."),
-             ("Scope", "Within a few days you get a written plan: the first version we would build, what it leaves out, the timeline and the price. No long proposals."),
-             ("Build", "You see working software early, then a demo every week. Each demo ends with what is next, so you can change direction any week."),
-             ("Launch", "We handle going live: servers and domains, app store listings, WhatsApp number verification and template approval, payments, SEO and tracking."),
-             ("Run and grow", "After launch we monitor, fix and improve. We can also help you get users through search, WhatsApp campaigns and ads, measured to the sale.")]
-    proc = "".join(f'<div class="step"><div class="n">{i+1}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(steps))
-    ways = [("A project", "A defined product or feature, from scope to launch. Good for a new app, a chatbot, a set of scrapers or a website."),
-            ("Your tech team, monthly", "A standing team that builds, fixes and improves every month. Good if you have more ideas than developers."),
-            ("Launch and grow", "For something that exists already: we take it live, make it faster and safer, and bring in users.")]
-    wh = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d in ways)
-    principles = ["We test before we ship. AI features are scored against a fixed set of real questions on every release.",
-                  "Security comes first. Inherited code gets a review, and critical fixes go in on day one.",
-                  "You own everything: code, cloud accounts, data and documentation.",
-                  "Plain language. Every update says what changed, what it means for you and what is next.",
-                  "Spending has limits. AI and cloud costs run inside caps you agree to."]
-    pr = "".join(f"<li>{e(x)}</li>" for x in principles)
-    body = head("How We Work: Scope, Weekly Demos, Launch & Support | HelpLaunch",
-                "How HelpLaunch runs a project: a short call, a written scope, working software with weekly demos, launch, then monitoring and growth. One team throughout.",
+    steps = [("Talk", "A 30-minute call or a WhatsApp chat. You tell us the problem.", "A clear idea of what to build first"),
+             ("Plan", "We write down what we will build, how long it takes and the price.", "A written plan in a few days"),
+             ("Build", "You see a working version early, then a demo every week.", "Something you can click, every week"),
+             ("Launch", "Website, Google profile, app stores, WhatsApp, payments. We handle it.", "Your product, live"),
+             ("Grow", "We fix, improve and help you get customers.", "Monthly updates on what is working")]
+    tl = "".join(f"""<div class="tl-step"><div class="tl-n">{i+1}</div><div class="tl-card"><h3>{e(t)}</h3><p>{e(d)}</p><span class="tl-get">You get: {e(g)}</span></div></div>""" for i, (t, d, g) in enumerate(steps))
+    ways = [("A project", "One website, app, chatbot or tool, from plan to launch.", "New website, a chatbot, an app", ""),
+            ("Your tech team, monthly", "A team that builds and improves every month.", "Businesses with more ideas than developers", "hl"),
+            ("Launch and grow", "Something already built? We take it live and bring users.", "Existing sites and apps", "")]
+    wh = "".join(f"""<div class="way {c}">{'<span class="way-tag">Most flexible</span>' if c else ''}<h3>{e(t)}</h3><p>{e(d)}</p><div class="way-best"><small>Best for</small>{e(b)}</div></div>""" for t, d, b, c in ways)
+    ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    promises = [(ic('<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'), "Tested before launch", "Every release is checked before it goes live."),
+                (ic('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>'), "Security first", "Risky code is fixed on day one."),
+                (ic('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'), "You own everything", "Code, accounts, data and documents."),
+                (ic('<path d="M4 5h16v11H9l-5 4z"/>'), "Plain language", "Every update says what changed and why."),
+                (ic('<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'), "Costs with limits", "AI and cloud spend stays inside a cap."),
+                (ic('<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'), "Fast replies", "Within one working day, usually on WhatsApp.")]
+    pr = "".join(f'<div class="promise">{svg}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for svg, t, d in promises)
+    body = head("How We Work: Plan, Weekly Demos, Launch & Support | HelpLaunch",
+                "How HelpLaunch runs a project: a short call, a written plan, working software with weekly demos, launch, then support and growth. One team throughout.",
                 "/how-we-work/", [crumbs_ld(cr)]) + header("/how-we-work/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}
-<h1>Small plan, working software, every week.</h1>
-<p class="lead">HelpLaunch began by rebuilding websites and search for small businesses. It now includes an engineering team that has spent the past year building AI products, apps, automation and data systems. Same promise: plain language, clear steps and results you can see.</p>
-</div></section>
-<section class="sec dark" style="padding-top:40px"><div class="wrap">
-<div class="proc"><div class="proc-line" aria-hidden="true"><i></i></div>{proc}</div>
+<h1>Simple steps. Weekly progress. No surprises.</h1>
+<p class="lead">Website, app or AI tool, every project runs the same clear way.</p>
 </div></section>
 <section class="sec"><div class="wrap">
+<div class="sec-head"><h2>Five steps, start to finish</h2></div>
+<div class="tl"><div class="tl-line" aria-hidden="true"><i></i></div>{tl}</div>
+</div></section>
+<section class="sec sec-mist"><div class="wrap">
 <div class="sec-head"><h2>Three ways to work with us</h2></div>
-<div class="builds">{wh}</div>
-</div></section>
-<section class="sec sec-mist"><div class="wrap two">
-<div><h2>What you can count on</h2></div>
-<ul class="helped">{pr}</ul>
+<div class="ways">{wh}</div>
 </div></section>
 <section class="sec"><div class="wrap">
-<div class="sec-head"><h2>Websites, before and after</h2><p class="lead">Where HelpLaunch started, and still a big part of what we do.</p></div>
-<h3>Medexus Diagnostics</h3>
-<div class="ba"><figure><img src="/medexus-before.png" alt="Medexus Diagnostics website before the redesign" width="1600" height="838" loading="lazy"/><figcaption>Before</figcaption></figure><figure><img src="/medexus-after.png" alt="Medexus Diagnostics website after the HelpLaunch redesign" width="1600" height="733" loading="lazy"/><figcaption>After</figcaption></figure></div>
-<h3 style="margin-top:48px">MEC India</h3>
-<div class="ba"><figure><img src="/mecindia-before.png" alt="MEC India website before the redesign" width="1600" height="722" loading="lazy"/><figcaption>Before</figcaption></figure><figure><img src="/mecindia-after1.png" alt="MEC India website after the HelpLaunch redesign" width="1600" height="794" loading="lazy"/><figcaption>After</figcaption></figure></div>
-<p style="margin-top:32px"><a class="tlink" href="/services/website-design-seo/">Websites, SEO and Google visibility</a></p>
+<div class="sec-head"><h2>What you can count on</h2></div>
+<div class="promises">{pr}</div>
 </div></section>
-{cta()}
+<section class="sec sec-mist"><div class="wrap">
+<div class="sec-head"><h2>Websites, before and after</h2><p class="lead">Drag the handle to compare.</p></div>
+<div class="cmps">{compare("MEC India", "/assets/img/mecindia-before.jpg", "/assets/img/mecindia-after1.jpg", "mec-india-website")}{compare("Medexus Diagnostics", "/assets/img/medexus-before.jpg", "/assets/img/medexus-after.jpg", "medexus-diagnostics-website")}</div>
+</div></section>
+{cta("Ready when you are.", "Get a free audit", text="Tell us about your business. We reply in one working day.")}
 """ + footer()
     write("/how-we-work/", body, "0.8")
 
