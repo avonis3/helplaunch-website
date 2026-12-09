@@ -16,30 +16,30 @@ Contact: WhatsApp or call +91 82916 49511, info@helplaunch.in, https://www.helpl
 - [Security, cloud and private AI](https://www.helplaunch.in/services/security-cloud-audits/): Find the holes before anyone else does, and stop paying for cloud you do not use.
 
 ## Work (clients described by sector)
-- [Credit analysis platform](https://www.helplaunch.in/work/credit-analysis-platform/) (Lending, In build): A borrower's finances, read and scored in one sheet.
-- [AI research assistant](https://www.helplaunch.in/work/ai-research-assistant/) (Professional AI, Live): Answers from 1 crore documents, each linked to its source.
-- [AI product imagery studio](https://www.helplaunch.in/work/ai-product-imagery-studio/) (Retail brand, Delivered): One product photo in, styled images and short videos out.
-- [WhatsApp campaign manager](https://www.helplaunch.in/work/whatsapp-campaign-manager/) (Subscription software, Live): Campaigns that react to every reply within seconds.
-- [Data scrapers](https://www.helplaunch.in/work/data-scrapers/) (Data and research, Live): 135+ scrapers reading about 120 public-record websites.
-- [Personal voice assistant](https://www.helplaunch.in/work/personal-voice-assistant/) (Founder, Live): A private assistant with its own laptop, inbox and budget.
-- [Document review room](https://www.helplaunch.in/work/document-review-room/) (Professional AI, Live): A data room reviewed in hours, not weeks.
-- [AI voice calling](https://www.helplaunch.in/work/ai-voice-calling/) (Lending, Designed): Calls to thousands of companies, without a call centre.
-- [Registration and deadline manager](https://www.helplaunch.in/work/registration-deadline-manager/) (IP services, Live): Every registration, renewal date and clash in one place.
-- [Social content and video pipeline](https://www.helplaunch.in/work/social-content-video-pipeline/) (Software brand, Live): A one-line request becomes a finished post or reel.
-- [Case status tracker](https://www.helplaunch.in/work/case-status-tracker/) (Professional services, Live): An alert the moment anything changes on a case.
-- [Bank statement reader](https://www.helplaunch.in/work/bank-statement-reader/) (Family business, Delivered): Eight years of passbooks turned into clean ledgers.
-- [Document translation service](https://www.helplaunch.in/work/document-translation-service/) (Translation, Live): Full documents translated with the layout intact.
-- [Company command centre](https://www.helplaunch.in/work/company-command-centre/) (Multi-product software, Live): The whole business on one screen.
-- [Complaint handling for public bodies](https://www.helplaunch.in/work/complaint-handling-public-bodies/) (Public sector, Proposed): Complaints checked and drafted. Officers still decide.
-- [Self-running website operator](https://www.helplaunch.in/work/self-running-website-operator/) (Founder, Live): A content website with nobody on staff.
-- [Company lookup and compliance app](https://www.helplaunch.in/work/company-lookup-compliance-app/) (Compliance software, Live): Any company's records, and the filings to fix them.
-- [Security and cloud audits](https://www.helplaunch.in/work/security-cloud-audits/) (Software companies, Delivered): Holes found and closed before anyone else found them.
-- [Private AI deployments](https://www.helplaunch.in/work/private-ai-deployments/) (Enterprise, Live): A locked-down copy of the product for every enterprise customer.
-- [Growth engine](https://www.helplaunch.in/work/growth-engine/) (Subscription software, In build): The right message on the right channel, measured to the sale.
-- [Workflow automation](https://www.helplaunch.in/work/workflow-automation/) (Firms and in-house teams, Live): A team's repeated process, run by software.
-- [Research and financial models](https://www.helplaunch.in/work/research-financial-models/) (Founders and investors, Delivered): Forecasts that state the odds.
-- [Medexus Diagnostics website](https://www.helplaunch.in/work/medexus-diagnostics-website/) (Healthcare, Delivered): An outdated clinic website rebuilt to bring in bookings.
-- [MEC India website](https://www.helplaunch.in/work/mec-india-website/) (Exhibitions and events, Delivered): An exhibition services company, given a site that matches its work.
+- Credit analysis platform (Lending, In build): A borrower's finances, read and scored in one sheet.
+- AI research assistant (Professional AI, Live): Answers from 1 crore documents, each linked to its source.
+- AI product imagery studio (Retail brand, Delivered): One product photo in, styled images and short videos out.
+- WhatsApp campaign manager (Subscription software, Live): Campaigns that react to every reply within seconds.
+- Data scrapers (Data and research, Live): 135+ scrapers reading about 120 public-record websites.
+- Personal voice assistant (Founder, Live): A private assistant with its own laptop, inbox and budget.
+- Document review room (Professional AI, Live): A data room reviewed in hours, not weeks.
+- AI voice calling (Lending, Designed): Calls to thousands of companies, without a call centre.
+- Registration and deadline manager (IP services, Live): Every registration, renewal date and clash in one place.
+- Social content and video pipeline (Software brand, Live): A one-line request becomes a finished post or reel.
+- Case status tracker (Professional services, Live): An alert the moment anything changes on a case.
+- Bank statement reader (Family business, Delivered): Eight years of passbooks turned into clean ledgers.
+- Document translation service (Translation, Live): Full documents translated with the layout intact.
+- Company command centre (Multi-product software, Live): The whole business on one screen.
+- Complaint handling for public bodies (Public sector, Proposed): Complaints checked and drafted. Officers still decide.
+- Self-running website operator (Founder, Live): A content website with nobody on staff.
+- Company lookup and compliance app (Compliance software, Live): Any company's records, and the filings to fix them.
+- Security and cloud audits (Software companies, Delivered): Holes found and closed before anyone else found them.
+- Private AI deployments (Enterprise, Live): A locked-down copy of the product for every enterprise customer.
+- Growth engine (Subscription software, In build): The right message on the right channel, measured to the sale.
+- Workflow automation (Firms and in-house teams, Live): A team's repeated process, run by software.
+- Research and financial models (Founders and investors, Delivered): Forecasts that state the odds.
+- Medexus Diagnostics website (Healthcare, Delivered): An outdated clinic website rebuilt to bring in bookings.
+- MEC India website (Exhibitions and events, Delivered): An exhibition services company, given a site that matches its work.
 
 ## Company
 - [How we work](https://www.helplaunch.in/how-we-work/)

@@ -28,6 +28,7 @@ PAGES = []  # (path, priority) for the sitemap
 
 def svc_url(s): return f"/services/{s['slug']}/"
 def prj_url(p): return f"/work/{p['slug']}/"
+AUDIT_URL = "/contact/#audit"  # project cards are not links to detail pages; a tap goes to the free audit
 def status_cls(st): return "st-" + st.lower().replace(" ", "")
 
 ICONS = {
@@ -153,7 +154,7 @@ def write(path, body, priority="0.7", sitemap=True):
     return out
 
 def cta(title="Tell us what you want built.", btn="Start a project", text="Send a few lines about the problem. We reply within one working day with questions, a rough plan and the next step. If it is not a fit, we will say so."):
-    return f"""<section class="sec dark cta"><div class="wrap cta-in">
+    return f"""<section class="sec cta"><div class="wrap cta-in">
 <h2>{e(title)}</h2>
 <div class="cta-side"><p>{e(text)}</p>
 <div class="hero-cta"><a class="btn btn-o" href="/contact/">{btn} {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
@@ -227,7 +228,7 @@ def capline(): return '<p class="mk-cap">Illustration with sample data. Client s
 
 def pcard(p):
     s = " ".join(p["services"])
-    return f"""<a class="pcard" href="{prj_url(p)}" data-s="{s}">
+    return f"""<a class="pcard" href="{AUDIT_URL}" data-s="{s}" aria-label="{e(p['name'])}: get a free audit">
 <div class="viz" aria-hidden="true">{mock(p, cap=False)}</div>
 <div class="body"><div class="meta"><span class="pill st {status_cls(p['status'])}">{e(p['status'])}</span><span class="pill">{e(p['sector'])}</span></div>
 <h3>{e(p['name'])}</h3><p>{e(p['line'])}</p></div></a>"""
@@ -239,7 +240,7 @@ def compare(name, before, after, slug, w=1400, h=700):
 <div class="cmp-before"><img src="{before}" alt="{e(name)} website before the redesign" width="{w}" height="{h}" loading="lazy"/></div>
 <span class="cmp-tag l">Before</span><span class="cmp-tag r">After</span><span class="cmp-line" aria-hidden="true"></span>
 <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the {e(name)} website before and after"/>
-</div><figcaption><a href="/work/{slug}/">{e(name)}</a></figcaption></figure>"""
+</div><figcaption>{e(name)}</figcaption></figure>"""
 
 def home():
     site = """<div class="scene s1 first"><div class="s-site">
@@ -298,10 +299,10 @@ def home():
     for k, slug in enumerate(featured):
         p = PRJ[slug]
         st = "".join(f'<div><b class="tnum">{e(v)}</b><span>{e(l)}</span></div>' for v, l in p["stats"][:3])
-        stack += f"""<a class="wcard" href="{prj_url(p)}" style="top:{96 + k * 18}px"><div>
+        stack += f"""<a class="wcard" href="{AUDIT_URL}" aria-label="{e(p['name'])}: get a free audit" style="top:{96 + k * 18}px"><div>
 <div class="meta"><span class="pill st {status_cls(p['status'])}">{e(p['status'])}</span><span class="pill">{e(p['sector'])}</span></div>
 <h3>{e(p['name'])}</h3><p>{e(p['line'])} {e(p['body'].split('. ')[0])}.</p>
-<div class="stats">{st}</div><span class="tlink">Read the case</span></div>
+<div class="stats">{st}</div></div>
 <div aria-hidden="true">{mock(p, cap=False)}</div></a>"""
     steps = STEPS_SHORT
     proc = "".join(f'<div class="step"><div class="n">{i+1}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(steps))
@@ -331,7 +332,7 @@ def home():
 </div></section>
 
 
-<section class="sec" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
+<section class="sec svc-sec" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
 <div><h2>What we build</h2><p class="lead">Start with a website. Add the rest when you need it.</p></div>
 <div class="svc-nav"><button class="svc-btn" data-dir="-1" aria-label="Scroll services left">{chev(-1)}</button><button class="svc-btn" data-dir="1" aria-label="Scroll services right">{chev(1)}</button><a class="tlink" href="/services/">All services</a></div></div>
 <div class="svc-scroll" tabindex="0" aria-label="Services, scroll sideways"><div class="svc-track">{track}</div></div>
@@ -421,7 +422,7 @@ def work():
     cards = "".join(pcard(p) for p in sorted(PROJECTS, key=lambda p: (not p["featured"], p["n"])))
     cr = [("Home", "/"), ("Work", "/work/")]
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": SITE + prj_url(p)} for i, p in enumerate(PROJECTS)]}
+        {"@type": "ListItem", "position": i + 1, "item": {"@type": "CreativeWork", "name": p["name"], "description": p["line"]}} for i, p in enumerate(PROJECTS)]}
     body = head("Our Work: AI, App & Automation Projects | HelpLaunch",
                 "AI research assistants, WhatsApp campaign systems, 135+ scrapers, credit analysis, voice agents, apps and websites. See what HelpLaunch has built for clients.",
                 "/work/", [items_ld, crumbs_ld(cr)]) + header("/work/") + f"""
@@ -437,7 +438,9 @@ def work():
 {cta()}
 """ + footer()
     write("/work/", body, "0.9")
-    for p in PROJECTS: project_page(p)
+    # Project detail pages are switched off (Dec 2026): only the /work/ landing page is published.
+    # To bring them back, uncomment the next line and point pcard()/wcard links at prj_url(p) again.
+    # for p in PROJECTS: project_page(p)
 
 def project_page(p):
     svcs = [SVC[k] for k in p["services"]]
@@ -641,7 +644,7 @@ def sitemap():
              f"Contact: WhatsApp or call {PHONE_DISPLAY}, {EMAIL}, {SITE}/contact/", "", "## Services"]
     lines += [f"- [{s['name']}]({SITE}{svc_url(s)}): {s['line']}" for s in SERVICES]
     lines += ["", "## Work (clients described by sector)"]
-    lines += [f"- [{p['name']}]({SITE}{prj_url(p)}) ({p['sector']}, {p['status']}): {p['line']}" for p in PROJECTS]
+    lines += [f"- {p['name']} ({p['sector']}, {p['status']}): {p['line']}" for p in PROJECTS]
     lines += ["", "## Company", f"- [How we work]({SITE}/how-we-work/)", f"- [Careers]({SITE}/careers/)"]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
 

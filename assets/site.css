@@ -672,3 +672,26 @@ p.lead{font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.55;color:var(--slate
 @media(max-width:900px){.ways,.promises{grid-template-columns:1fr}.tl-step{grid-template-columns:44px 1fr;gap:16px}.tl-n{width:44px;height:44px;font-size:1.05rem}.tl-line{left:21px}}
 .mk-site img{height:auto}
 .cmps.one{grid-template-columns:1fr;max-width:980px;margin:0 auto}.ba img{height:auto}
+
+/* ===== v5 ===== */
+/* tighter rhythm: hero -> journey -> what we build */
+.sectors{padding-bottom:26px}
+.journey-sec{padding:64px 0 24px}
+.journey-sec .sec-head{margin-bottom:24px}
+.journey{padding-top:0}
+.jstep.j2{margin-bottom:44px}
+.jstep.j3{margin-bottom:88px}
+.journey-line{top:20px;height:calc(100% - 140px)}
+.svc-sec{padding-top:72px}
+@media(max-width:900px){.journey-sec{padding:56px 0 16px}.svc-sec{padding-top:56px}}
+/* project cards are not links to case pages */
+.pcard:hover{box-shadow:0 0 0 1px var(--line);transform:none}
+.pcard,.wcard{cursor:default}
+/* CTA: warm orange band so it stands apart from the dark footer */
+.cta{background:linear-gradient(135deg,#FB923C 0%,var(--o) 55%,#EA580C 100%);color:#1A0E03}
+.cta h2{color:#1A0E03}
+.cta-side p{color:#3B1D06}
+.cta .btn-o{background:var(--night);color:#fff}
+.cta .btn-o:hover{background:#000}
+.cta .btn-ghost{color:#1A0E03;box-shadow:inset 0 0 0 1.5px rgba(26,14,3,.45)}
+.cta .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #1A0E03}

@@ -144,5 +144,17 @@
         onUpdate: function (st) { tls.forEach(function (x, i) { x.classList.toggle('on', st.progress >= i / (tls.length - 1) - .02); }); } } });
   }
 
+  /* ---------- HOME: journey cards hop up one after another ---------- */
+  var jsteps = gsap.utils.toArray('.journey .jstep');
+  if (jsteps.length) {
+    var hop = gsap.timeline({ paused: true });
+    jsteps.forEach(function (c, i) {
+      hop.to(c, { y: -26, duration: .32, ease: 'power2.out' }, i * .42)
+         .to(c, { y: 0, duration: .6, ease: 'bounce.out' }, i * .42 + .32);
+    });
+    ScrollTrigger.create({ trigger: '.journey', start: 'top 72%',
+      onEnter: function () { hop.restart(); }, onEnterBack: function () { hop.restart(); } });
+  }
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
