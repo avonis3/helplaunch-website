@@ -27,15 +27,28 @@
     });
   });
 
+  // analytics events (GA4; no personal data is sent)
+  var track = function (name, params) { if (window.gtag) window.gtag('event', name, params || {}); };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href'), where = { page_path: location.pathname };
+    if (h.indexOf('https://wa.me/') === 0) track('whatsapp_click', where);
+    else if (h.indexOf('tel:') === 0) track('phone_click', where);
+    else if (h.indexOf('mailto:') === 0) track('email_click', where);
+  });
+
   // contact form → Formspree
   var form = document.querySelector('form[data-formspree]');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = form.querySelector('.fmsg'), btn = form.querySelector('button[type=submit]');
+    var svcSel = form.querySelector('select'), svcVal = svcSel ? svcSel.value : '';
     btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw 0;
+        track('generate_lead', { form_name: 'contact', service: svcVal });
         form.reset(); msg.className = 'fmsg ok';
         msg.textContent = 'Sent. We will reply within one working day, usually on WhatsApp.';
       })
