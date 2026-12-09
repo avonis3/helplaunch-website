@@ -26,6 +26,68 @@ VER = hashlib.md5(((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/sit
 e = lambda t: html.escape(str(t), quote=True)
 PAGES = []  # (path, priority) for the sitemap
 
+# ------------------------------------------------------------------ blog posts (_src/posts/*.md)
+# Front matter: title, description, date (YYYY-MM-DD), status (draft|published), optional image, image_alt, service (services.json key).
+# Only status: published is built. The /blog/ section and its nav link appear once one post is published.
+def _fm(text):
+    meta, body = {}, text
+    if text.startswith("---"):
+        _, head_, body = text.split("---", 2)
+        for line in head_.strip().splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
+    return meta, body.strip()
+
+def _inline(t):
+    t = e(t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", lambda m: f'<img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy"/>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + ('' if m.group(2).startswith(("/", "#", SITE)) else ' target="_blank" rel="noopener"') + f'>{m.group(1)}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return t
+
+def md(src):
+    out, para, lst = [], [], None
+    def flush():
+        nonlocal para, lst
+        if para: out.append("<p>" + _inline(" ".join(para)) + "</p>"); para = []
+        if lst: out.append(f"<{lst[0]}>" + "".join(f"<li>{_inline(i)}</li>" for i in lst[1]) + f"</{lst[0]}>"); lst = None
+    for raw in src.splitlines():
+        line = raw.rstrip()
+        fig = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', line.strip())
+        if not line.strip(): flush(); continue
+        if fig:
+            flush(); alt, srcu, cap = fig.groups()
+            out.append(f'<figure class="post-fig"><img src="{e(srcu)}" alt="{e(alt)}" loading="lazy"/>' + (f"<figcaption>{_inline(cap)}</figcaption>" if cap else "") + "</figure>"); continue
+        m = re.match(r"^(#{2,3})\s+(.*)", line)
+        if m: flush(); n = len(m.group(1)); out.append(f"<h{n}>{_inline(m.group(2))}</h{n}>"); continue
+        if line.startswith("> "): flush(); out.append(f"<blockquote>{_inline(line[2:])}</blockquote>"); continue
+        m = re.match(r"^\s*(?:[-*]|(\d+)\.)\s+(.*)", line)
+        if m:
+            if para: flush()
+            kind = "ol" if m.group(1) else "ul"
+            if not lst or lst[0] != kind:
+                if lst: flush()
+                lst = (kind, [])
+            lst[1].append(m.group(2)); continue
+        if lst: flush()
+        para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+POSTS_DIR = ROOT / "_src" / "posts"
+POSTS = []
+for f in sorted(POSTS_DIR.glob("*.md")) if POSTS_DIR.exists() else []:
+    meta, body_md = _fm(f.read_text())
+    if meta.get("status") != "published": continue
+    meta["slug"] = f.stem; meta["body"] = body_md
+    meta["words"] = len(re.findall(r"\w+", body_md))
+    POSTS.append(meta)
+POSTS.sort(key=lambda p: p["date"], reverse=True)
+def post_url(p): return f"/blog/{p['slug']}/"
+def nice_date(d): return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+
 def svc_url(s): return f"/services/{s['slug']}/"
 def prj_url(p): return f"/work/{p['slug']}/"
 AUDIT_URL = "/contact/#audit"  # project cards are not links to detail pages; a tap goes to the free audit
@@ -70,6 +132,7 @@ def crumbs_html(items):
 
 # ------------------------------------------------------------------ chrome
 NAV = [("Services", "/services/"), ("Work", "/work/"), ("How we work", "/how-we-work/"), ("Careers", "/careers/")]
+if POSTS: NAV.insert(3, ("Blog", "/blog/"))
 
 def head(title, desc, path, schema=(), noindex=False):
     url = SITE + path
@@ -132,7 +195,7 @@ def footer():
 <div><img src="/assets/img/logo-on-dark.png" alt="HelpLaunch" width="260" height="56" loading="lazy"/>
 <p>The tech team for growing Indian businesses. We build AI, apps and automation, launch them and keep them running.</p></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
-<div><h4>Company</h4><ul><li><a href="/work/">Our work</a></li><li><a href="/how-we-work/">How we work</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/work/">Our work</a></li><li><a href="/how-we-work/">How we work</a></li>{'<li><a href="/blog/">Blog</a></li>' if POSTS else ''}<li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li></ul></div>
 <div><h4>Talk to us</h4><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></li><li><a href="tel:{PHONE_E164}">Call {PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{GMAPS}" target="_blank" rel="noopener">Find us on Google</a></li></ul></div>
 </div>
 <div class="ft-bot"><span>© {datetime.date.today().year} HelpLaunch. Working with businesses across India.</span><span>Mon to Fri 10:00–21:00, Sat and Sun 09:00–22:00</span></div>
@@ -645,6 +708,46 @@ def not_found():
 """ + footer()
     (ROOT / "404.html").write_text(body)
 
+# ------------------------------------------------------------------ BLOG
+def blog():
+    if not POSTS: return
+    cr = [("Home", "/"), ("Blog", "/blog/")]
+    cards = "".join(f"""<a class="post-card" href="{post_url(p)}">{f'<img src="{e(p["image"])}" alt="" loading="lazy"/>' if p.get("image") else ''}<div><span class="post-meta">{nice_date(p["date"])} · {max(1, round(p["words"] / 200))} min read</span><h2>{e(p["title"])}</h2><p>{e(p["description"])}</p><span class="more">Read the guide {ARROW}</span></div></a>""" for p in POSTS)
+    items = {"@context": "https://schema.org", "@type": "Blog", "name": "HelpLaunch blog", "url": SITE + "/blog/", "publisher": {"@id": SITE + "/#org"},
+             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE + post_url(p), "datePublished": p["date"]} for p in POSTS]}
+    body = head("Guides for Growing Indian Businesses Online | HelpLaunch Blog",
+                "Plain guides on websites, Google Business Profiles, SEO, WhatsApp automation and AI for Indian businesses, from the HelpLaunch team.",
+                "/blog/", [items, crumbs_ld(cr)]) + header("/blog/") + f"""
+<section class="ph dark"><div class="wrap">{crumbs_html(cr)}<h1>Guides</h1><p class="lead">What we have learnt taking businesses online and keeping them growing.</p></div></section>
+<section class="sec sec-mist"><div class="wrap"><div class="post-list">{cards}</div></div></section>
+{cta("Want us to look at your website?", "Get a free audit", text="Send your website or business name. We reply in one working day with what to fix first.")}
+""" + footer()
+    write("/blog/", body, "0.7")
+    for p in POSTS: post_page(p)
+
+def post_page(p):
+    url = post_url(p)
+    cr = [("Home", "/"), ("Blog", "/blog/"), (p["title"], url)]
+    svc = SVC.get(p.get("service", "")) or next((x for x in SERVICES if x["slug"] == p.get("service")), None)
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
+           "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": SITE + url,
+           "image": SITE + (p.get("image") or "/share-card.png"), "inLanguage": "en-IN",
+           "author": {"@type": "Organization", "name": "HelpLaunch", "url": SITE + "/"}, "publisher": {"@id": SITE + "/#org"}}
+    more = [q for q in POSTS if q["slug"] != p["slug"]][:3]
+    more_html = "".join(f'<li><a href="{post_url(q)}">{e(q["title"])}</a></li>' for q in more)
+    svc_box = f'<aside class="post-svc"><h3>Need help with this?</h3><p>{e(svc["line"])}</p><a class="tlink" href="{svc_url(svc)}">{e(svc["name"])} {ARROW}</a></aside>' if svc else ""
+    body = head(f'{p["title"]} | HelpLaunch', p["description"], url, [art, crumbs_ld(cr)]) + header("/blog/") + f"""
+<section class="ph dark"><div class="wrap post-hd">{crumbs_html(cr)}<h1>{e(p["title"])}</h1><p class="lead">{e(p["description"])}</p><p class="post-meta">By the HelpLaunch team · {nice_date(p["date"])} · {max(1, round(p["words"] / 200))} min read</p></div></section>
+<section class="sec"><div class="wrap"><article class="prose post">
+{f'<figure class="post-fig post-cover"><img src="{e(p["image"])}" alt="{e(p.get("image_alt", ""))}"/></figure>' if p.get("image") else ''}
+{md(p["body"])}
+{svc_box}
+{f'<div class="post-more"><h3>More guides</h3><ul>{more_html}</ul></div>' if more_html else ''}
+</article></div></section>
+{cta("Not sure where to start?", "Get a free audit", text="Send your website or business name. We reply in one working day with what to fix first.")}
+""" + footer()
+    write(url, body, "0.6")
+
 # ------------------------------------------------------------------ sitemap, robots, llms.txt
 def sitemap():
     rows = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
@@ -655,9 +758,11 @@ def sitemap():
     lines += [f"- [{s['name']}]({SITE}{svc_url(s)}): {s['line']}" for s in SERVICES]
     lines += ["", "## Work (clients described by sector)"]
     lines += [f"- {p['name']} ({p['sector']}, {p['status']}): {p['line']}" for p in PROJECTS]
+    if POSTS:
+        lines += ["", "## Guides"] + [f"- [{p['title']}]({SITE}{post_url(p)}): {p['description']}" for p in POSTS]
     lines += ["", "## Company", f"- [How we work]({SITE}/how-we-work/)", f"- [Careers]({SITE}/careers/)"]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
 
 if __name__ == "__main__":
-    home(); services_hub(); work(); how(); contact(); careers(); privacy(); not_found(); sitemap()
-    print(f"built {len(PAGES)} pages + 404, sitemap.xml, robots.txt, llms.txt (assets v={VER})")
+    home(); services_hub(); work(); how(); contact(); careers(); blog(); privacy(); not_found(); sitemap()
+    print(f"built {len(PAGES)} pages ({len(POSTS)} blog posts) + 404, sitemap.xml, robots.txt, llms.txt (assets v={VER})")
