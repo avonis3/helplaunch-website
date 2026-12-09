@@ -9,12 +9,12 @@
 <link rel="canonical" href="https://www.helplaunch.in/" id="canonical-tag"/>
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="/favicon.png"/>
-<link rel="apple-touch-icon" href="/favicon.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <!-- Open Graph -->
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://www.helplaunch.in/" id="og-url"/>
-<meta property="og:title" content="HelpLaunch — Website Design, SEO &amp; UX for Growing Businesses" id="og-title"/>
-<meta property="og:description" content="HelpLaunch builds high-performance websites, drives SEO growth, and optimises UX for small and medium businesses across India. Free website audit available." id="og-desc"/>
+<meta property="og:title" content="Website Design, SEO &amp; UX for Indian Businesses | HelpLaunch" id="og-title"/>
+<meta property="og:description" content="HelpLaunch builds high-performance websites, drives SEO growth, and optimises UX for small and medium businesses across India. Get your free website audit today." id="og-desc"/>
 <meta property="og:image" content="https://www.helplaunch.in/share-card.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -23,9 +23,8 @@
 <meta property="og:locale" content="en_IN"/>
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="HelpLaunch — Website Design, SEO &amp; UX for Growing Businesses"/>
-<meta name="twitter:description" content="HelpLaunch builds high-performance websites, drives SEO growth, and optimises UX for small and medium businesses across India."/>
-<meta name="twitter:image" content="https://www.helplaunch.in/helplaunch_logo.png"/>
+<meta name="twitter:title" content="Website Design, SEO &amp; UX for Indian Businesses | HelpLaunch"/>
+<meta name="twitter:description" content="HelpLaunch builds high-performance websites, drives SEO growth, and optimises UX for small and medium businesses across India. Get your free website audit today."/>
 <!-- Structured Data: ProfessionalService -->
 <script type="application/ld+json">
 {
@@ -36,43 +35,11 @@
   "logo": "https://www.helplaunch.in/helplaunch_logo.png",
   "description": "HelpLaunch builds high-performance websites, optimises them for search engines, and crafts exceptional user experiences that turn visitors into customers.",
   "email": "info@helplaunch.in",
+  "telephone": "+91-8291649511",
   "areaServed": "IN",
   "knowsLanguage": "en",
   "serviceType": ["Website Design", "SEO", "UX Optimisation", "Google Business Profile", "Online Reputation Management", "Analytics Dashboard"],
-  "sameAs": []
-}
-</script>
-<!-- Structured Data: JobPosting -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "JobPosting",
-  "title": "Business Development Intern (Sales)",
-  "description": "Join HelpLaunch as a Business Development Intern (Sales). Help grow our client base, learn digital marketing sales, and get real-world experience with a fast-growing agency.",
-  "hiringOrganization": {
-    "@type": "Organization",
-    "name": "HelpLaunch",
-    "sameAs": "https://www.helplaunch.in/"
-  },
-  "employmentType": "INTERN",
-  "jobLocationType": "TELECOMMUTE",
-  "applicantLocationRequirements": {
-    "@type": "Country",
-    "name": "India"
-  },
-  "datePosted": "2026-07-11",
-  "validThrough": "2026-12-31",
-  "baseSalary": {
-    "@type": "MonetaryAmount",
-    "currency": "INR",
-    "value": {
-      "@type": "QuantitativeValue",
-      "minValue": 10000,
-      "maxValue": 60000,
-      "unitText": "MONTH"
-    }
-  },
-  "directApply": true
+  "sameAs": ["https://www.google.com/maps?cid=6212234810803506476"]
 }
 </script>
 <!-- GA4: Replace G-XXXXXXXXXX with your Measurement ID from Google Analytics -->
@@ -193,10 +160,13 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
 
 /* SPA PAGES */
 .page{display:none}.page.active{display:block}
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:900;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .2s}.wa-fab:hover{transform:scale(1.08)}
+@media(max-width:640px){.wa-fab{width:52px;height:52px;right:16px;bottom:16px}}
+.legal h3{font-size:1.15rem;margin:28px 0 8px}.legal p{color:var(--mu);line-height:1.8;margin-bottom:10px}.legal a{color:var(--o)}
 
 /* ===== HOME ===== */
 .hero{background:var(--cr);padding:0 6%;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:url('herobannermweb.png') center/cover no-repeat;opacity:0;z-index:0;pointer-events:none}
+.hero::before{content:'';position:absolute;inset:0;background:url('/herobannermweb.jpg') center/cover no-repeat;opacity:0;z-index:0;pointer-events:none}
 .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;min-height:calc(100vh - 66px);max-width:1180px;margin:0 auto;position:relative;z-index:1}
 .hl{padding:80px 0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--ol);color:#92400E;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 13px;border-radius:99px;margin-bottom:22px}
@@ -658,29 +628,30 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
 
 <!-- NAV -->
 <nav>
-  <a href="#home" onclick="go('home')" class="logo"><img src="helplaunch_logo.png" alt="HelpLaunch — Website Design and SEO Agency" style="height:96px;width:auto;display:block"></a>
+  <a href="/" onclick="location.href='/'" class="logo"><img src="/helplaunch_logo.png" alt="HelpLaunch — Website Design and SEO Agency" style="height:96px;width:auto;display:block"></a>
   <div class="nav-right">
     <ul class="nl">
-      <li><a href="#home" onclick="go('home')" data-p="home" class="active">Home</a></li>
-      <li><a href="#services" onclick="go('services')" data-p="services">Services</a></li>
-      <li><a href="#how" onclick="go('how')" data-p="how">How We Work</a></li>
-      <li><a href="#careers" onclick="go('careers')" data-p="careers">Careers</a></li>
-      <li><a href="#contact" onclick="go('contact')" data-p="contact">Contact</a></li>
+      <li><a href="/" onclick="location.href='/'" data-p="home" class="active">Home</a></li>
+      <li><a href="/services/" onclick="location.href='/services/'" data-p="services">Services</a></li>
+      <li><a href="/how-we-work/" onclick="location.href='/how-we-work/'" data-p="how">How We Work</a></li>
+      <li><a href="/careers/" onclick="location.href='/careers/'" data-p="careers">Careers</a></li>
+      <li><a href="/contact/" onclick="location.href='/contact/'" data-p="contact">Contact</a></li>
     </ul>
-    <button class="ncta" onclick="go('contact')">Free Consultation</button>
+    <button class="ncta" onclick="location.href='/contact/'">Free Consultation</button>
   </div>
   <button class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></button>
 </nav>
 <div class="mnav" id="mnav">
-  <a href="#home" onclick="go('home');toggleNav()">Home</a>
-  <a href="#services" onclick="go('services');toggleNav()">Services</a>
-  <a href="#how" onclick="go('how');toggleNav()">How We Work</a>
-  <a href="#careers" onclick="go('careers');toggleNav()">Careers</a>
-  <a href="#contact" onclick="go('contact');toggleNav()">Contact</a>
-  <button onclick="go('contact');toggleNav()" class="mc">Get Free Consultation</button>
+  <a href="/" onclick="location.href='/';toggleNav()">Home</a>
+  <a href="/services/" onclick="location.href='/services/';toggleNav()">Services</a>
+  <a href="/how-we-work/" onclick="location.href='/how-we-work/';toggleNav()">How We Work</a>
+  <a href="/careers/" onclick="location.href='/careers/';toggleNav()">Careers</a>
+  <a href="/contact/" onclick="location.href='/contact/';toggleNav()">Contact</a>
+  <button onclick="location.href='/contact/';toggleNav()" class="mc">Get Free Consultation</button>
 </div>
 
 <!-- ==================== HOME ==================== -->
+<!--PAGE:home-->
 <div class="page active" id="page-home">
   <div class="hero">
     <div class="hero-in">
@@ -688,7 +659,7 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
         <div class="eyebrow"><span class="pulse"></span> Websites that actually work</div>
         <h1>Your website should be your <em class="hi">best salesperson.</em></h1>
         <div class="hbtns" style="margin-top:52px">
-          <button class="btn bto" onclick="go('contact')">Get a Free Consultation</button>
+          <button class="btn bto" onclick="location.href='/contact/'">Get a Free Consultation</button>
         </div>
       </div>
       <div class="fu hvo" style="position:relative;padding:80px 0">
@@ -743,7 +714,7 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
             <span class="mock-dot g"></span>
           </div>
           <div class="mock-screen">
-            <img src="medexus-after.png" alt="Medexus website redesigned by HelpLaunch — desktop view" loading="lazy">
+            <img src="/medexus-after.png" alt="Medexus website redesigned by HelpLaunch — desktop view" loading="lazy">
           </div>
         </div>
       </div>
@@ -755,15 +726,15 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
     <div class="inn">
       <div class="sh fu" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
         <div><span class="sl">What We Do</span><h2>Everything your website needs to <em class="hi">perform.</em></h2></div>
-        <button class="btn btol" onclick="go('services')">View All Services</button>
+        <button class="btn btol" onclick="location.href='/services/'">View All Services</button>
       </div>
       <div class="sp-grid">
-        <div class="spc fu"><div class="si">🌐</div><h3>Website Design and Development</h3><p>Custom, fast, mobile-first websites built to convert. Live in 7 working days.</p><a onclick="go('services')">Learn more</a></div>
-        <div class="spc fu"><div class="si">🎨</div><h3>UX and UI Design</h3><p>Better structure, clearer CTAs, faster load times. Turn more visitors into enquiries.</p><a onclick="go('services')">Learn more</a></div>
-        <div class="spc fu"><div class="si">🔎</div><h3>SEO</h3><p>Keyword research, on-page optimisation, technical SEO. Rank higher and get found for free.</p><a onclick="go('services')">Learn more</a></div>
-        <div class="spc fu"><div class="si">📍</div><h3>Google Business Profile</h3><p>Get into the local map pack and capture the majority of local search clicks.</p><a onclick="go('services')">Learn more</a></div>
-        <div class="spc fu"><div class="si">⭐</div><h3>Online Reputation</h3><p>Grow your Google reviews, build trust signals, and manage your brand presence online.</p><a onclick="go('services')">Learn more</a></div>
-        <div class="spc fu"><div class="si">📈</div><h3>Analytics Dashboard</h3><p>Monthly clarity on what is working, covering visitors, rankings, leads, and revenue impact.</p><a onclick="go('services')">Learn more</a></div>
+        <div class="spc fu"><div class="si">🌐</div><h3>Website Design and Development</h3><p>Custom, fast, mobile-first websites built to convert. Live in 7 working days.</p><a onclick="location.href='/services/'">Learn more</a></div>
+        <div class="spc fu"><div class="si">🎨</div><h3>UX and UI Design</h3><p>Better structure, clearer CTAs, faster load times. Turn more visitors into enquiries.</p><a onclick="location.href='/services/'">Learn more</a></div>
+        <div class="spc fu"><div class="si">🔎</div><h3>SEO</h3><p>Keyword research, on-page optimisation, technical SEO. Rank higher and get found for free.</p><a onclick="location.href='/services/'">Learn more</a></div>
+        <div class="spc fu"><div class="si">📍</div><h3>Google Business Profile</h3><p>Get into the local map pack and capture the majority of local search clicks.</p><a onclick="location.href='/services/'">Learn more</a></div>
+        <div class="spc fu"><div class="si">⭐</div><h3>Online Reputation</h3><p>Grow your Google reviews, build trust signals, and manage your brand presence online.</p><a onclick="location.href='/services/'">Learn more</a></div>
+        <div class="spc fu"><div class="si">📈</div><h3>Analytics Dashboard</h3><p>Monthly clarity on what is working, covering visitors, rankings, leads, and revenue impact.</p><a onclick="location.href='/services/'">Learn more</a></div>
       </div>
     </div>
   </section>
@@ -783,765 +754,72 @@ footer{background:var(--ch);color:rgba(255,255,255,.6);padding:64px 6% 32px}
   <div class="ctab">
     <h2>Ready for a website that <em class="hi">actually works?</em></h2>
     <p>Start with a free audit. We will analyse your site's speed, UX, and SEO and tell you exactly what needs to change.</p>
-    <div class="acts"><button class="btn bto" onclick="go('contact')">Get My Free Audit</button></div>
+    <div class="acts"><button class="btn bto" onclick="location.href='/contact/'">Get My Free Audit</button></div>
   </div>
 </div>
 <!-- END HOME -->
+<!--/PAGE:home-->
 
 <!-- ==================== SERVICES ==================== -->
-<div class="page" id="page-services">
-  <div class="phero">
-    <div class="inn fu">
-      <span class="sl dk" style="margin-bottom:16px">What We Offer</span>
-      <h2>Get found. Get chosen. <em class="hi">Keep growing.</em></h2>
-      <p>Every service is done for you, end to end. No technical knowledge required on your part.</p>
-    </div>
-  </div>
-
-  <!-- SERVICES OVERVIEW GRID -->
-  <section class="sec" style="background:#fff">
-    <div class="inn">
-      <div class="sh fu">
-        <span class="sl">All Services</span>
-        <h2>Active services <em class="hi">and what is coming soon</em></h2>
-        <p class="sub">Everything done for you, end to end. No technical knowledge required on your part.</p>
-      </div>
-      <div class="svcs-grid fu">
-        <!-- ACTIVE SERVICES -->
-        <div class="svcs-card"><div class="svcs-num">01</div><div class="si">🌐</div><h3>Website Design and Development</h3><p>Fast, mobile-first, conversion-focused websites built in 7 working days.</p></div>
-        <div class="svcs-card"><div class="svcs-num">02</div><div class="si">🎨</div><h3>UX and UI Optimisation</h3><p>Better CTAs, navigation, trust signals, and page speed to increase conversions.</p></div>
-        <div class="svcs-card"><div class="svcs-num">03</div><div class="si">🔎</div><h3>SEO</h3><p>Keyword research, on-page, technical SEO, blogs, backlinks. Rank higher for free.</p></div>
-        <div class="svcs-card"><div class="svcs-num">04</div><div class="si">📍</div><h3>Google Business Profile</h3><p>Get into the local map pack and capture the majority of local search clicks.</p></div>
-        <div class="svcs-card"><div class="svcs-num">05</div><div class="si">⭐</div><h3>Online Reputation</h3><p>Grow your Google reviews, build trust signals, and manage your brand online.</p></div>
-        <div class="svcs-card"><div class="svcs-num">06</div><div class="si">📈</div><h3>Analytics Dashboard</h3><p>Monthly KPI reports covering visitors, rankings, leads, and conversion rate. No jargon.</p></div>
-        <div class="svcs-card"><div class="svcs-num">07</div><div class="si">🗂️</div><h3>CRM Setup</h3><p>Track every lead from enquiry to closed deal. Never lose a lead again.</p></div>
-        <div class="svcs-card"><div class="svcs-num">08</div><div class="si">✍️</div><h3>Content Marketing</h3><p>SEO blogs, case studies, landing pages. Content that ranks and converts.</p></div>
-        <!-- COMING SOON -->
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">09</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">🎯</div><h3>Google Ads</h3><p>Paid search campaigns with conversion tracking and continuous optimisation.</p></div>
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">10</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">📸</div><h3>Meta Ads</h3><p>Facebook and Instagram campaigns for awareness, leads and conversions.</p></div>
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">11</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">🤖</div><h3>AI Automation</h3><p>Chatbots, lead scoring, CRM automation and proposal generation via AI.</p></div>
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">12</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">💼</div><h3>LinkedIn Marketing</h3><p>Founder authority building, strategic posts, and outreach campaigns.</p></div>
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">13</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">📧</div><h3>Email Marketing</h3><p>Automated flows and campaigns that bring past customers back.</p></div>
-        <div class="svcs-card upcoming-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="svcs-num">14</div><span class="ubadge">🔜 Coming Soon</span></div><div class="si">📲</div><h3>WhatsApp Automation</h3><p>Lead qualification, booking, follow-up, and review automation.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICE DEEP DIVES (active services only) -->
-  <div class="sb" style="padding-top:20px">
-    <div class="sb-in inn">
-      <div class="fu">
-        <div class="sbh"><div class="sbic or">🌐</div><div><span class="sl" style="margin-bottom:4px">Service 01</span><h2>Website Design and Development</h2></div></div>
-        <p class="sdesc">Your website is your 24/7 salesperson. We build fast, mobile-first websites that make a strong first impression, load in under 2 seconds, and turn visitors into enquiries.</p>
-        <div class="inct">What's Included</div>
-        <ul class="incl">
-          <li>Custom-designed, mobile-optimised website</li>
-          <li>Up to 7 pages including Home, About, Services, Portfolio, Blog, Testimonials and Contact</li>
-          <li>Contact form, WhatsApp button and Google Maps embed</li>
-          <li>On-page SEO setup including meta titles, descriptions, schema and sitemap</li>
-          <li>Google Analytics 4 and Search Console integration</li>
-          <li>PageSpeed score of 80 or above guaranteed</li>
-          <li>30 days of post-launch support</li>
-        </ul>
-        <div class="whoc"><h4>Who This Is For</h4><p>Any business with no website, an outdated site, or a site that does not generate enquiries. If your website is not converting, it is costing you money every day.</p></div>
-        <button class="btn bto" onclick="go('contact')">Get Your Website</button>
-      </div>
-      <div class="sbvis fu">
-        <h4>Typical Results</h4>
-        <div class="sr-grid">
-          <div class="sr-card">
-            <span class="sr-icon">⚡</span>
-            <div class="sr-num or">7 Days</div>
-            <div class="sr-lbl">Go-Live Time</div>
-            <span class="sr-badge gu">Guaranteed</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">🚀</span>
-            <div class="sr-num or">80+</div>
-            <div class="sr-lbl">PageSpeed Score</div>
-            <span class="sr-badge gu">Guaranteed</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">📱</span>
-            <div class="sr-num gr">100%</div>
-            <div class="sr-lbl">Mobile Optimised</div>
-            <span class="sr-badge up">Always</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">📈</span>
-            <div class="sr-num gr">+80%</div>
-            <div class="sr-lbl">Enquiries, First Month</div>
-            <span class="sr-badge up">Avg.</span>
-          </div>
-        </div>
-        <div class="gpill"><span>🔏</span><p>Website live within 7 working days of content handoff. If we miss it, we add one month of free maintenance.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sb">
-    <div class="sb-in flip inn">
-      <div class="fu">
-        <div class="sbh"><div class="sbic am">🎨</div><div><span class="sl" style="margin-bottom:4px">Service 02</span><h2>UX and UI Optimisation</h2></div></div>
-        <p class="sdesc">You might be getting traffic but if visitors are not converting, you have a UX problem. We analyse your site's user journey and remove every piece of friction between a visitor and an enquiry.</p>
-        <div class="inct">What's Included</div>
-        <ul class="incl">
-          <li>Full UX audit covering navigation, CTAs, forms and trust signals</li>
-          <li>Page speed and Core Web Vitals improvement</li>
-          <li>Above-the-fold redesign for key landing pages</li>
-          <li>CTA copy and placement optimisation</li>
-          <li>Mobile experience review and fixes</li>
-          <li>A/B testing recommendations</li>
-        </ul>
-        <div class="whoc"><h4>Who This Is For</h4><p>Businesses that already have a website and traffic but are not getting enough enquiries or calls. If your bounce rate is above 60%, this is the service you need.</p></div>
-        <button class="btn bto" onclick="go('contact')">Improve My UX</button>
-      </div>
-      <div class="sbvis fu">
-        <h4>Typical Results</h4>
-        <div class="sr-grid">
-          <div class="sr-card">
-            <span class="sr-icon">📉</span>
-            <div class="sr-num gr">-40%</div>
-            <div class="sr-lbl">Bounce Rate Reduction</div>
-            <span class="sr-badge up">Avg.</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">🎯</span>
-            <div class="sr-num gr">+60%</div>
-            <div class="sr-lbl">Conversion Rate Lift</div>
-            <span class="sr-badge up">Avg.</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">⚡</span>
-            <div class="sr-num or">+50pts</div>
-            <div class="sr-lbl">PageSpeed Improvement</div>
-            <span class="sr-badge up">Typical</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">📋</span>
-            <div class="sr-num or">5 Days</div>
-            <div class="sr-lbl">Audit Delivery</div>
-            <span class="sr-badge gu">Guaranteed</span>
-          </div>
-        </div>
-        <div class="gpill"><span>💡</span><p>A UX fix costs far less than buying more traffic to a site that does not convert.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sb">
-    <div class="sb-in inn">
-      <div class="fu">
-        <div class="sbh"><div class="sbic or">🔎</div><div><span class="sl" style="margin-bottom:4px">Service 03</span><h2>Search Engine Optimisation</h2></div></div>
-        <p class="sdesc">When someone searches for what you offer on Google, you should be the first result they see. SEO is the only marketing channel that works while you sleep and compounds over time.</p>
-        <div class="inct">What's Included</div>
-        <ul class="incl">
-          <li>Keyword research and competitor gap analysis</li>
-          <li>On-page SEO covering titles, meta, headings, schema and internal links</li>
-          <li>Technical SEO covering site speed, crawlability and Core Web Vitals</li>
-          <li>Local SEO optimisation via Google Business and citations</li>
-          <li>SEO blog content creation at 2 posts per month</li>
-          <li>Backlink outreach and building</li>
-          <li>Monthly ranking and traffic report</li>
-        </ul>
-        <div class="whoc"><h4>Tools We Use</h4><p>Ahrefs, SEMRush, Google Search Console, Google Analytics 4, Screaming Frog and PageSpeed Insights.</p></div>
-        <button class="btn bto" onclick="go('contact')">Start SEO</button>
-      </div>
-      <div class="sbvis fu">
-        <h4>What to Expect</h4>
-        <div class="sr-grid">
-          <div class="sr-card">
-            <span class="sr-icon">📅</span>
-            <div class="sr-num or">60–90</div>
-            <div class="sr-lbl">Days to First Rankings</div>
-            <span class="sr-badge up">Avg.</span>
-          </div>
-          <div class="sr-card">
-            <span class="sr-icon">📈</span>
-            <div class="sr-num gr">+120%</div>
-            <div class="sr-lbl">Organic Traffic Growth</div>
-            <span class="sr-badge up">6 months</span>
-          </div>
-          <div class="sr-card" style="grid-column:1/-1">
-            <span class="sr-icon">🔑</span>
-            <div class="sr-num or">20–50</div>
-            <div class="sr-lbl">Keywords Tracked Monthly</div>
-            <span class="sr-badge gu">Included</span>
-          </div>
-        </div>
-        <div class="gpill"><span>🔏</span><p>SEO compounds over time. Clients who start early see results for years without ongoing ad spend.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- COMING SOON SECTION -->
-  <section class="sec" style="background:var(--wg)">
-    <div class="inn">
-      <div class="sh fu">
-        <span class="ubadge" style="margin-bottom:16px;font-size:.75rem;padding:5px 13px">🔜 Coming Soon</span>
-        <h2>Services we are <em class="hi">launching soon</em></h2>
-        <p class="sub">These services are in development. Join the waitlist and be first in line when they launch.</p>
-      </div>
-      <div class="g3 fu">
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#FEF9C3">🎯</div>
-          <h3>Google Ads</h3>
-          <p>Paid search campaigns with full conversion tracking. Ideal for businesses that want leads while SEO builds over time.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#FEF9C3">📸</div>
-          <h3>Meta Ads</h3>
-          <p>Facebook and Instagram campaigns for awareness, lead generation and conversions, with full creative and targeting management.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#F0F9FF">🤖</div>
-          <h3>AI Automation</h3>
-          <p>Chatbots, lead scoring, CRM automation and proposal generation. Build workflows that run without you.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#F0F9FF">💼</div>
-          <h3>LinkedIn Marketing</h3>
-          <p>Founder authority building with strategic posts 2 to 3 times per week, connection outreach and DM campaigns.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#F0F9FF">📧</div>
-          <h3>Email Marketing</h3>
-          <p>Automated welcome flows, re-engagement campaigns and monthly newsletters that bring past customers back.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-        <div class="card upcoming-card">
-          <div class="ci" style="background:#F0F9FF">📲</div>
-          <h3>WhatsApp Automation</h3>
-          <p>Automated lead qualification, booking flows, follow-up sequences and review requests via WhatsApp Business API.</p>
-          <div style="margin-top:16px"><span class="ubadge">🔜 Coming Soon</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HONEST COMPARISON -->
-  <div class="comp">
-    <div class="comp-in fu">
-      <span class="sl dk" style="margin-bottom:12px">The Honest Comparison</span>
-      <h2 style="color:#fff;margin-bottom:40px">What you are actually choosing between</h2>
-      <table class="ctbl">
-        <thead><tr><th>Factor</th><th>Doing Nothing</th><th>DIY or Freelancer</th><th>HelpLaunch</th></tr></thead>
-        <tbody>
-          <tr><td>Website V1 live in 7 days</td><td class="ctx">No</td><td class="ctx">Rarely</td><td class="ctk">Yes, guaranteed</td></tr>
-          <tr><td>PageSpeed score of 80 or above</td><td class="ctx">No</td><td class="ctx">Not always</td><td class="ctk">Yes, guaranteed</td></tr>
-          <tr><td>SEO built in from day one</td><td class="ctx">No</td><td class="ctx">Extra cost</td><td class="ctk">Always included</td></tr>
-          <tr><td>UX optimised for conversions</td><td class="ctx">No</td><td class="ctx">Varies</td><td class="ctk">Core focus</td></tr>
-          <tr><td>Monthly reporting</td><td>None</td><td class="ctx">Rarely</td><td class="ctk">Every month</td></tr>
-          <tr><td>Written guarantees</td><td>None</td><td class="ctx">No</td><td class="ctk">In writing</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="ctab">
-    <h2>Not sure which service you need?</h2>
-    <p>Book a free 30-minute call. We will audit your current website and tell you exactly where to start with no pitch and no pressure.</p>
-    <div class="acts"><button class="btn bto" onclick="go('contact')">Get My Free Audit</button></div>
-  </div>
-</div>
-<!-- END SERVICES -->
 
 <!-- ==================== HOW WE WORK ==================== -->
-<div class="page" id="page-how">
-  <div class="phero">
-    <div class="inn fu">
-      <span class="sl dk" style="margin-bottom:16px">The Process</span>
-      <h2>We audit first. <em class="hi">Then we build.</em></h2>
-      <p>We never pitch before we understand your situation. We earn your trust by showing you the problems before we propose any solution.</p>
-    </div>
-  </div>
-
-  <section class="sec" style="background:#fff">
-    <div class="inn">
-      <div class="sh fu" style="max-width:640px"><span class="sl">Our Process</span><h2>From audit to live site, <em class="hi">clear at every step.</em></h2></div>
-      <div class="proc-layout">
-
-        <!-- STEPS -->
-        <div>
-          <div class="pstep fu">
-            <div class="pnode">1</div>
-            <div class="pbody">
-              <h3>Free Website and SEO Audit</h3>
-              <p>Before we ever contact you, we review your existing website covering speed, UX, on-page SEO, mobile experience, conversion bottlenecks and keyword gaps. You receive a clear report with specific findings.</p>
-              <div class="audit-chips">
-                <span class="audit-chip">PageSpeed</span>
-                <span class="audit-chip">Core Web Vitals</span>
-                <span class="audit-chip">On-page SEO</span>
-                <span class="audit-chip">Mobile UX</span>
-                <span class="audit-chip">CTAs and Navigation</span>
-                <span class="audit-chip">Keyword Gaps</span>
-                <span class="audit-chip">Competitor Benchmarking</span>
-              </div>
-              <div class="pnote">⚡ Completely free. No obligation whatsoever.</div>
-            </div>
-          </div>
-          <div class="pstep fu">
-            <div class="pnode">2</div>
-            <div class="pbody">
-              <h3>Share the Audit With You</h3>
-              <p>We send you the full audit report. You see exactly where the issues are, covering speed problems, UX friction and SEO gaps, before a single rupee is involved. It is useful to you regardless of whether we work together.</p>
-            </div>
-          </div>
-          <div class="pstep fu">
-            <div class="pnode">3</div>
-            <div class="pbody">
-              <h3>Discovery Call — 30 Minutes</h3>
-              <p>A focused call to understand your business, target audience, competitors and what success looks like for you. No pitch, just listening and asking the right questions.</p>
-              <div class="pchips">
-                <span class="pchip">Target audience</span>
-                <span class="pchip">Key pages and goals</span>
-                <span class="pchip">Top keywords</span>
-                <span class="pchip">Competitors</span>
-                <span class="pchip">Budget and timeline</span>
-              </div>
-            </div>
-          </div>
-          <div class="pstep fu">
-            <div class="pnode">4</div>
-            <div class="pbody">
-              <h3>Custom Proposal</h3>
-              <p>A tailored scope document with specific deliverables, timelines and expected outcomes. Not a generic package. Every proposal is built for your specific business and goals.</p>
-            </div>
-          </div>
-          <div class="pstep fu">
-            <div class="pnode">5</div>
-            <div class="pbody">
-              <h3>Build, Optimise and Grow</h3>
-              <p>We execute the plan and send you a clear monthly report covering keyword rankings, traffic, page speed and lead volume. You stay informed without needing to understand any of the technical detail.</p>
-              <div class="pnote">📊 Monthly report covers keyword rankings, traffic, speed scores and leads generated.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STICKY SIDEBAR -->
-        <div class="proc-sticky">
-          <div class="proc-glance fu">
-            <div class="proc-glance-title">Your journey at a glance</div>
-            <div class="pg-step">
-              <div class="pg-num">1</div>
-              <div class="pg-txt">
-                <strong>Free Audit <span class="pg-badge free">Free</span></strong>
-                <span>Speed, SEO, UX — full report, no charge</span>
-              </div>
-            </div>
-            <div class="pg-step">
-              <div class="pg-num">2</div>
-              <div class="pg-txt">
-                <strong>Audit Shared With You</strong>
-                <span>See every issue before spending anything</span>
-              </div>
-            </div>
-            <div class="pg-step">
-              <div class="pg-num">3</div>
-              <div class="pg-txt">
-                <strong>Discovery Call <span class="pg-badge fast">30 min</span></strong>
-                <span>We listen, no pitch, no pressure</span>
-              </div>
-            </div>
-            <div class="pg-step">
-              <div class="pg-num">4</div>
-              <div class="pg-txt">
-                <strong>Custom Proposal</strong>
-                <span>Tailored scope, timeline and outcomes</span>
-              </div>
-            </div>
-            <div class="pg-step">
-              <div class="pg-num">5</div>
-              <div class="pg-txt">
-                <strong>We Build and Grow</strong>
-                <span>Monthly reports. Measurable results.</span>
-              </div>
-            </div>
-          </div>
-          <div class="proc-cta-card fu">
-            <p>Start with a free audit. No commitment, no jargon — just honest insight into your current website.</p>
-            <button onclick="go('contact')">Get My Free Audit →</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- BEFORE / AFTER TRANSFORMATIONS -->
-  <section class="sec" style="background:var(--cr)">
-    <div class="inn">
-      <div class="sh fu" style="text-align:center;max-width:640px;margin:0 auto 52px">
-        <span class="sl">Real Transformations</span>
-        <h2>Websites before us. <em class="hi">Websites after us.</em></h2>
-        <p class="sub" style="margin:12px auto 0">Two real businesses. Real results. Click any screenshot to see it full size.</p>
-      </div>
-      <div class="ba-grid fu">
-
-        <!-- MEDEXUS -->
-        <div class="ba-card">
-          <div class="ba-header">
-            <div>
-              <div class="ba-label">Client 01 &middot; Healthcare &amp; Diagnostics</div>
-              <div class="ba-name">Medexus Diagnostics</div>
-            </div>
-            <span class="ubadge" style="background:#dcfce7;color:#16a34a;border-color:#bbf7d0">✅ Live</span>
-          </div>
-          <div class="ba-body">
-            <div class="ba-side border-r">
-              <div class="ba-tag before">✕ Before</div>
-              <div class="ba-carousel" data-images='["medexus-before.png","medexus-before2.png"]' data-type="before" data-client="Medexus Diagnostics">
-                <div class="ba-img-wrap" onclick="openCarouselLbx(this.closest('.ba-carousel'))">
-                  <img src="medexus-before.png" alt="Medexus website before HelpLaunch redesign — outdated layout" loading="lazy">
-                  <span class="ba-zoom">🔍 Click to enlarge</span>
-                </div>
-                <div class="bc-nav">
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),-1)">&#8249;</button>
-                  <span class="bc-count">Image 1 of 2</span>
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),1)">&#8250;</button>
-                </div>
-              </div>
-            </div>
-            <div class="ba-side">
-              <div class="ba-tag after">✓ After</div>
-              <div class="ba-carousel" data-images='["medexus-after.png","medexus-after2.png?v=2"]' data-type="after" data-client="Medexus Diagnostics">
-                <div class="ba-img-wrap" onclick="openCarouselLbx(this.closest('.ba-carousel'))">
-                  <img src="medexus-after.png" alt="Medexus website after HelpLaunch redesign — modern, high-converting layout" loading="lazy">
-                  <span class="ba-zoom">🔍 Click to enlarge</span>
-                </div>
-                <div class="bc-nav">
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),-1)">&#8249;</button>
-                  <span class="bc-count">Image 1 of 2</span>
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),1)">&#8250;</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MEC INDIA -->
-        <div class="ba-card">
-          <div class="ba-header">
-            <div>
-              <div class="ba-label">Client 02 &middot; Industrial &amp; Engineering</div>
-              <div class="ba-name">MEC India</div>
-            </div>
-            <span class="ubadge" style="background:#dcfce7;color:#16a34a;border-color:#bbf7d0">✅ Live</span>
-          </div>
-          <div class="ba-body">
-            <div class="ba-side border-r">
-              <div class="ba-tag before">✕ Before</div>
-              <div class="ba-carousel" data-images='["mecindia-before.png","mecindia-before2.png"]' data-type="before" data-client="MEC India">
-                <div class="ba-img-wrap" onclick="openCarouselLbx(this.closest('.ba-carousel'))">
-                  <img src="mecindia-before.png" alt="MEC India website before HelpLaunch redesign — outdated layout" loading="lazy">
-                  <span class="ba-zoom">🔍 Click to enlarge</span>
-                </div>
-                <div class="bc-nav">
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),-1)">&#8249;</button>
-                  <span class="bc-count">Image 1 of 2</span>
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),1)">&#8250;</button>
-                </div>
-              </div>
-            </div>
-            <div class="ba-side">
-              <div class="ba-tag after">✓ After</div>
-              <div class="ba-carousel" data-images='["mecindia-after1.png","mecindia-after2.png"]' data-type="after" data-client="MEC India">
-                <div class="ba-img-wrap" onclick="openCarouselLbx(this.closest('.ba-carousel'))">
-                  <img src="mecindia-after1.png" alt="MEC India website after HelpLaunch redesign — clean, modern, mobile-first" loading="lazy">
-                  <span class="ba-zoom">🔍 Click to enlarge</span>
-                </div>
-                <div class="bc-nav">
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),-1)">&#8249;</button>
-                  <span class="bc-count">Image 1 of 2</span>
-                  <button class="bc-btn" onclick="event.stopPropagation();bcNav(this.closest('.ba-carousel'),1)">&#8250;</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- LIGHTBOX -->
-  <div id="lbx" onclick="closeLbx(event)">
-    <div class="lbx-box">
-      <div class="lbx-head">
-        <span class="lbx-title" id="lbx-title">Before</span>
-        <div class="lbx-nav-group">
-          <button class="lbx-nav" id="lbx-prev" onclick="lbxNav(-1)">&#8249;</button>
-          <button class="lbx-nav" id="lbx-next" onclick="lbxNav(1)">&#8250;</button>
-          <button class="lbx-close" onclick="closeLbxBtn()">✕</button>
-        </div>
-      </div>
-      <div class="lbx-body">
-        <img id="lbx-img" src="" alt="">
-      </div>
-    </div>
-  </div>
-
-  <!-- MONTHLY PARTNER -->
-  <section class="sec" style="background:var(--wg)">
-    <div class="inn">
-      <div class="sh fu" style="text-align:center;max-width:600px;margin:0 auto 40px">
-        <span class="sl">Monthly Growth Partner</span>
-        <h2>Not a one-time project. <em class="hi">An ongoing partnership.</em></h2>
-        <p class="sub">Every month, we show up — here is exactly what that looks like.</p>
-      </div>
-      <div class="mp-list fu">
-        <div class="mp-item"><span class="mp-icon">🌐</span><div class="mp-txt"><strong>Website Updates</strong><span>CRO and UX improvements from real analytics data</span></div><span class="mp-freq">Monthly</span></div>
-        <div class="mp-item"><span class="mp-icon">🔎</span><div class="mp-txt"><strong>SEO Optimisation</strong><span>On-page, technical and local SEO to keep rankings moving</span></div><span class="mp-freq">Ongoing</span></div>
-        <div class="mp-item"><span class="mp-icon">✍️</span><div class="mp-txt"><strong>SEO Blog Content</strong><span>Keyword-researched posts that drive organic traffic</span></div><span class="mp-freq">2 / month</span></div>
-        <div class="mp-item"><span class="mp-icon">⭐</span><div class="mp-txt"><strong>Review Growth</strong><span>Systematic process to build your 5-star Google reviews</span></div><span class="mp-freq">Ongoing</span></div>
-        <div class="mp-item"><span class="mp-icon">📊</span><div class="mp-txt"><strong>Analytics Report</strong><span>Traffic, rankings, leads and speed — no jargon</span></div><span class="mp-freq">Monthly</span></div>
-        <div class="mp-item"><span class="mp-icon">🔧</span><div class="mp-txt"><strong>Technical Maintenance</strong><span>Plugin updates, security checks and bug fixes</span></div><span class="mp-freq">As needed</span></div>
-        <div class="mp-item"><span class="mp-icon">📍</span><div class="mp-txt"><strong>Google Profile Updates</strong><span>Fresh posts, photos and review replies every week</span></div><span class="mp-freq">Weekly</span></div>
-        <div class="mp-item"><span class="mp-icon">📞</span><div class="mp-txt"><strong>Strategy Call</strong><span>30-min monthly review of performance and next steps</span></div><span class="mp-freq">Monthly</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="ctab">
-    <h2>Ready for a <em class="hi">free website audit?</em></h2>
-    <p>We will review your site's speed, UX and SEO and give you a clear action plan with no pitch and no commitment.</p>
-    <div class="acts"><button class="btn bto" onclick="go('contact')">Get My Free Audit</button></div>
-  </div>
-</div>
-<!-- END HOW WE WORK -->
 
 <!-- ==================== ABOUT ==================== -->
 
 <!-- ==================== CONTACT ==================== -->
-<div class="page" id="page-contact">
-  <div class="phero">
-    <div class="inn fu">
-      <span class="sl dk" style="margin-bottom:16px">Get In Touch</span>
-      <h2>Let's talk about <em class="hi">your website.</em></h2>
-      <p>Start with a free audit or book a 30-minute call. No jargon, no pressure and no hard sell.</p>
-    </div>
-  </div>
-
-  <section class="sec" style="background:#fff">
-    <div class="ct-grid inn">
-      <div class="fu">
-        <h2>Talk to us</h2>
-        <p>We respond to every message within 24 hours on working days. We will start by reviewing your current website before we even reply.</p>
-        <div class="cd"><div class="cdi">📧</div><div class="cdb"><strong>Email</strong><a href="mailto:info@helplaunch.in">info@helplaunch.in</a></div></div>
-        <div class="wnext">
-          <h4>What happens next?</h4>
-          <div class="wns"><div class="wnn">1</div><p>We review your message and look at your current website covering speed, SEO and UX.</p></div>
-          <div class="wns"><div class="wnn">2</div><p>We prepare a free mini audit with specific findings from your site.</p></div>
-          <div class="wns"><div class="wnn">3</div><p>We book a 30-minute call to walk you through it and discuss next steps.</p></div>
-        </div>
-      </div>
-      <div class="cfw fu">
-        <div class="cfh"><h3>Get Your Free Website Audit</h3><p>Share your website URL and we will get back to you within 24 hours with specific findings.</p></div>
-        <form onsubmit="submitForm(event)">
-          <div class="frow">
-            <div class="fg"><label>Your Name</label><input type="text" name="name" placeholder="Ramesh Sharma" required></div>
-            <div class="fg"><label>Business Name</label><input type="text" name="business" placeholder="Sharma and Co." required></div>
-          </div>
-          <div class="frow">
-            <div class="fg"><label>Phone or WhatsApp</label><input type="tel" name="phone" placeholder="+91 98765 43210" required></div>
-            <div class="fg"><label>City</label><input type="text" name="city" placeholder="Pune" required></div>
-          </div>
-          <div class="fg"><label>Current Website URL</label><input type="text" name="website" placeholder="https://yourbusiness.com (leave blank if you don't have one)"></div>
-          <div class="fg"><label>What is your main goal?</label>
-            <select name="goal">
-              <option value="">Select your main goal...</option>
-              <option>My website is slow or outdated</option>
-              <option>I am not ranking on Google</option>
-              <option>I get traffic but no enquiries</option>
-              <option>I need a new website from scratch</option>
-              <option>I want a full digital growth plan</option>
-            </select>
-          </div>
-          <div class="fg"><label>Anything else to share?</label><textarea name="message" placeholder="e.g. We have traffic but our bounce rate is 80% and nobody fills the contact form..."></textarea></div>
-          <button type="submit" class="fsub">Send My Free Audit Request</button>
-          <div class="smsg" id="smsg"><p>Received! We will review your site and get back to you within 24 hours.</p></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</div>
-<!-- END CONTACT -->
 
 <!-- ==================== CAREERS ==================== -->
-<div class="page" id="page-careers">
-  <div class="car-phero">
-    <div class="inn">
-      <span class="sl">We Are Hiring</span>
-      <h2>Join HelpLaunch.<br>Grow with us.</h2>
-      <p>We're a small, ambitious team helping Indian businesses win online. If you're hungry, driven, and want real-world experience — we'd love to hear from you.</p>
-      <a href="mailto:info@helplaunch.in" class="email-cta">📧 info@helplaunch.in</a>
-    </div>
-  </div>
 
-  <div class="car-open">
-    <div class="inn">
-      <div class="sh fu" style="margin-bottom:36px"><span class="sl">Current Opening</span><h2>We're hiring for <em class="hi">one role right now</em></h2></div>
-
-      <div class="job-card fu">
-        <div class="job-head">
-          <div class="jbadge">Open Now</div>
-          <h2>Business Development Intern <span style="color:var(--o)">(Sales)</span></h2>
-          <div class="jmeta">
-            <span class="jmpill">🏠 Work From Home</span>
-            <span class="jmpill">⏰ Part Time</span>
-            <span class="jmpill">💸 Commission Based</span>
-          </div>
-        </div>
-
-        <div class="job-body">
-          <div class="job-cols">
-            <div class="job-sec">
-              <h4>What You'll Do</h4>
-              <ul>
-                <li>Reach out to potential clients via calls, WhatsApp, LinkedIn and email</li>
-                <li>Understand their requirements and introduce our services</li>
-                <li>Schedule meetings for the founders</li>
-                <li>Follow up with leads and close deals</li>
-                <li>Maintain records of prospects and conversations</li>
-              </ul>
-            </div>
-            <div>
-              <div class="job-earn">
-                <div class="earn-tag">Earnings Potential</div>
-                <div class="earn-amt">₹10,000 – ₹60,000</div>
-                <div class="earn-note">per month (commission based)</div>
-                <div class="earn-comm">🔥 15% Commission on Every Converted Client</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="job-4grid">
-            <div class="j4c">
-              <div class="j4ico">💬</div>
-              <h5>Who Can Apply</h5>
-              <ul>
-                <li>Good communication skills</li>
-                <li>Self-motivated</li>
-                <li>No prior experience needed</li>
-                <li>Students & freshers welcome</li>
-              </ul>
-            </div>
-            <div class="j4c">
-              <div class="j4ico">🎯</div>
-              <h5>Who Should Apply</h5>
-              <ul>
-                <li>Enjoys talking to people</li>
-                <li>Likes building relationships</li>
-                <li>Wants performance-based earnings</li>
-              </ul>
-            </div>
-            <div class="j4c">
-              <div class="j4ico">💻</div>
-              <h5>Work Details</h5>
-              <ul>
-                <li>Work from Home</li>
-                <li>Part Time</li>
-                <li>Flexible Hours</li>
-              </ul>
-            </div>
-            <div class="j4c">
-              <div class="j4ico">📈</div>
-              <h5>Why Join Us</h5>
-              <ul>
-                <li>Learn real-world sales</li>
-                <li>Work with a growing team</li>
-                <li>Unlimited earning potential</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="job-apply">
-            <p>Interested? Email us at <span>info@helplaunch.in</span> with the subject line <span>"BD Intern Application"</span></p>
-            <a href="mailto:info@helplaunch.in?subject=BD Intern Application" class="btn bto">Apply Now →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="car-footer fu">
-        <h3>Don't see a role that fits?</h3>
-        <p>We're always open to meeting talented people. Drop us a line and tell us how you can add value.</p>
-        <a href="mailto:info@helplaunch.in">info@helplaunch.in</a>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- END CAREERS -->
 
 <!-- FOOTER -->
 <footer>
   <div class="fg-grid inn">
     <div class="fb">
-      <a href="#home" onclick="go('home')" style="display:inline-block;margin-bottom:12px"><img src="helplaunch_logo_footer.png" alt="HelpLaunch — Website Design, SEO and UX Agency" style="height:160px;width:auto;display:block"></a>
+      <a href="/" onclick="location.href='/'" style="display:inline-block;margin-bottom:12px"><img src="/helplaunch_logo_footer.png" alt="HelpLaunch — Website Design, SEO and UX Agency" style="height:160px;width:auto;display:block"></a>
       <p>We design high-performance websites, optimise them for search, and craft user experiences that convert visitors into customers.</p>
     </div>
     <div class="fc">
       <h5>Active Services</h5>
       <ul>
-        <li><a href="#services" onclick="go('services')">Website Design</a></li>
-        <li><a href="#services" onclick="go('services')">UX and UI Optimisation</a></li>
-        <li><a href="#services" onclick="go('services')">SEO</a></li>
-        <li><a href="#services" onclick="go('services')">Online Reputation</a></li>
-        <li><a href="#services" onclick="go('services')">Analytics Dashboard</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">Website Design</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">UX and UI Optimisation</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">SEO</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">Online Reputation</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">Analytics Dashboard</a></li>
       </ul>
     </div>
     <div class="fc">
       <h5>More Services</h5>
       <ul>
-        <li><a href="#services" onclick="go('services')">CRM Setup</a></li>
-        <li><a href="#services" onclick="go('services')">Content Marketing</a></li>
-        <li><a href="#services" onclick="go('services')">Google Business Profile</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">CRM Setup</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">Content Marketing</a></li>
+        <li><a href="/services/" onclick="location.href='/services/'">Google Business Profile</a></li>
       </ul>
     </div>
     <div class="fc">
       <h5>Company</h5>
       <ul>
-        <li><a href="#how" onclick="go('how')">How We Work</a></li>
-        <li><a href="#careers" onclick="go('careers')">Careers</a></li>
-        <li><a href="#contact" onclick="go('contact')">Contact</a></li>
+        <li><a href="/how-we-work/" onclick="location.href='/how-we-work/'">How We Work</a></li>
+        <li><a href="/careers/" onclick="location.href='/careers/'">Careers</a></li>
+        <li><a href="/contact/" onclick="location.href='/contact/'">Contact</a></li>
       </ul>
     </div>
   </div>
   <div class="fb-bot inn">
-    <p>2025 HelpLaunch. All rights reserved.</p>
+    <p>© 2026 HelpLaunch. All rights reserved. · <a href="/privacy-policy/" style="color:inherit">Privacy Policy</a></p>
   </div>
 </footer>
 
+<!-- WhatsApp chat button -->
+<a class="wa-fab" href="https://wa.me/918291649511?text=Hi%20HelpLaunch%2C%20I%27d%20like%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with HelpLaunch on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.5-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.1 9.9 10 5.1 16 5.1s10.9 4.8 10.9 10.7S22 26.4 16 26.4zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
 <script>
-const pageMeta={
-  home:{title:'Website Design, SEO & UX for Indian Businesses | HelpLaunch',desc:'HelpLaunch builds high-performance websites, drives SEO growth, and optimises UX for small and medium businesses across India. Get your free website audit today.',url:'https://www.helplaunch.in/'},
-  services:{title:'Our Services — Website Design, SEO & UX | HelpLaunch',desc:'Explore HelpLaunch services: custom website design, SEO, UX optimisation, Google Business Profile, online reputation management, and analytics dashboards.',url:'https://www.helplaunch.in/#services'},
-  how:{title:'How We Work — Audit-First Digital Growth | HelpLaunch',desc:'We audit your website before we pitch. Discover our transparent, step-by-step process from free audit to live site in 7 working days.',url:'https://www.helplaunch.in/#how'},
-  contact:{title:'Contact HelpLaunch — Get a Free Website Audit',desc:'Get in touch with HelpLaunch. We offer a free website audit and 30-minute consultation. No jargon, no pressure. Reach us at info@helplaunch.in.',url:'https://www.helplaunch.in/#contact'},
-  careers:{title:'Careers at HelpLaunch — Business Development Intern (Sales)',desc:'Join HelpLaunch as a Business Development Intern. Real-world experience, fast-growing team, and a chance to shape the future of digital growth in India.',url:'https://www.helplaunch.in/#careers'}
-};
-function go(p, updateHistory){
-  if(!document.getElementById('page-'+p)) return;
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.nl a').forEach(a=>{
-    a.classList.toggle('active', a.dataset.p===p);
-  });
-  window.scrollTo({top:0,behavior:'smooth'});
-  document.querySelectorAll('#page-'+p+' .fu:not(.in)').forEach(el=>obs.observe(el));
-  if(updateHistory!==false) history.pushState(null,'','#'+p);
-  // Update meta for SEO / sharing
-  const m=pageMeta[p]||pageMeta.home;
-  document.title=m.title;
-  const og=document.getElementById('og-title'); if(og) og.content=m.title;
-  const od=document.getElementById('og-desc'); if(od) od.content=m.desc;
-  const ou=document.getElementById('og-url'); if(ou) ou.content=m.url;
-  const cn=document.getElementById('canonical-tag'); if(cn) cn.href=m.url;
-}
+// Old one-page links (helplaunch.in/#services etc.) now go to real pages
+(function(){
+  var m={services:'/services/',how:'/how-we-work/',contact:'/contact/',careers:'/careers/',privacy:'/privacy-policy/'};
+  var h=location.hash.slice(1);
+  if(location.pathname==='/'&&m[h]) location.replace(m[h]);
+})();
 function toggleNav(){
   document.getElementById('mnav').classList.toggle('open');
 }
@@ -1633,6 +911,7 @@ function lbxNav(dir){
 
 function closeLbx(e){if(e.target.id==='lbx') closeLbxBtn();}
 function closeLbxBtn(){
+  if(!document.getElementById('lbx')) return;
   document.getElementById('lbx').classList.remove('open');
   document.body.style.overflow='';
   lbxCarousel=null;
@@ -1643,20 +922,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight') lbxNav(1);
 });
 bcInit();
-// Deep linking — must run after obs is defined
-(function(){
-  const h=window.location.hash.slice(1);
-  if(h && document.getElementById('page-'+h)){
-    go(h,false);
-    // IntersectionObserver never fires for elements that were display:none on load,
-    // so force them visible after the browser has painted the page
-    setTimeout(function(){
-      document.querySelectorAll('#page-'+h+' .fu').forEach(function(el){
-        el.classList.add('in');
-      });
-    },150);
-  }
-})();
 // Services card carousel auto-scroll (mobile only)
 (function(){
   function initServiceScroll(){
@@ -1684,10 +949,10 @@ bcInit();
 // Laptop mockup auto-scroller
 (function(){
   const slides=[
-    {src:'medexus-after.png',   pos:'top left'},
-    {src:'mecindia-after1.png', pos:'center left'},
-    {src:'mecindia-after2.png', pos:'top left'},
-    {src:'vedaang_homepage.png',pos:'top left'}
+    {src:'/medexus-after.png',   pos:'top left'},
+    {src:'/mecindia-after1.png', pos:'center left'},
+    {src:'/mecindia-after2.png', pos:'top left'},
+    {src:'/vedaang_homepage.png',pos:'top left'}
   ];
   let idx=0;
   const img=document.querySelector('.mock-screen img');
@@ -1703,16 +968,6 @@ bcInit();
   },2500);
 })();
 
-window.addEventListener('popstate',function(){
-  const h=window.location.hash.slice(1);
-  go(h||'home',false);
-  setTimeout(function(){
-    const t=window.location.hash.slice(1)||'home';
-    document.querySelectorAll('#page-'+t+' .fu').forEach(function(el){
-      el.classList.add('in');
-    });
-  },150);
-});
 </script>
 </body>
 </html>
