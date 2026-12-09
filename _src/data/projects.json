@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "credit-analysis-platform", "n": 1, "name": "Credit analysis platform", "sector": "Lending", "status": "In build",
+    "line": "A borrower's finances, read and scored in one sheet.",
+    "body": "Borrowers upload bank statements, GST returns, tax filings and company records. The platform sorts them, reads every page and builds the analysis sheet a credit team would otherwise put together by hand: ratios, cross-checks between sources and plain-language notes. Built on the client's existing CRM.",
+    "helped": ["Analysts start from a finished sheet instead of a pile of PDFs.", "Cross-checks flag gaps between bank, GST and tax figures.", "Security first: the old system's critical holes are fixed in week one."],
+    "stats": [["~25", "ratios per company"], ["4 weeks", "build plan"], ["Weekly", "client demos"]],
+    "stack": "FastAPI, Next.js, LLMs, GST and company data",
+    "services": ["web-mobile-apps", "ai-chatbots-assistants"], "featured": true,
+    "mock": {"type": "rows", "title": "Analysis sheet, Sample Industries Pvt Ltd", "chips": ["Bank: 24 months", "GST: 8 returns", "ITR: 3 years"],
+      "rows": [["Current ratio", "1.42", "OK", "good"], ["Debt to equity", "2.80", "High", "warn"], ["Debt service cover", "1.18", "Thin", "warn"], ["GST vs bank turnover", "6.2% gap", "Check", "bad"], ["Average bank balance", "₹38.4L", "", ""]],
+      "note": "Turnover in GST returns is 6.2% above bank credits for Q2. Ask for the Q2 sales ledger before sanction."}
+  },
+  {
+    "slug": "ai-research-assistant", "n": 2, "name": "AI research assistant", "sector": "Professional AI", "status": "Live",
+    "line": "Answers from 1 crore documents, each linked to its source.",
+    "body": "An assistant that searches a library of more than 1 crore documents and answers in plain language, with every claim linked to the passage it came from. Used every day on web, mobile and WhatsApp.",
+    "helped": ["Became the most used feature of the client's product.", "Every answer can be checked at its source in one click.", "Each release is scored against a fixed question bank before it ships."],
+    "stats": [["1 crore+", "documents searched"], ["3", "channels: web, mobile, WhatsApp"], ["~100", "test prompts a round"]],
+    "stack": "Next.js, Go, LLMs, vector search",
+    "services": ["ai-chatbots-assistants", "whatsapp-automation"], "featured": true,
+    "mock": {"type": "chat", "title": "Research",
+      "msgs": [["user", "Can a company claim back GST paid on an order that was later cancelled?"], ["bot", "Yes, if a credit note is issued within the time limit and the buyer reverses the credit [1]. Refund claims must be filed within two years of the relevant date [2]."]],
+      "sources": ["Section 34, credit and debit notes", "Section 54, refund of tax"]}
+  },
+  {
+    "slug": "ai-product-imagery-studio", "n": 3, "name": "AI product imagery studio", "sector": "Retail brand", "status": "Delivered",
+    "line": "One product photo in, styled images and short videos out.",
+    "body": "Upload a catalogue photo and the studio places the product in styled scenes or on a model, then turns the best shots into short videos. A back office runs the catalogue, collections and approvals before anything goes out.",
+    "helped": ["Catalogue items get styled images and video without a photo shoot.", "Model choice backed by a side-by-side test of 55 AI models.", "Every image passes an approval step before it is used."],
+    "stats": [["55", "AI models tested"], ["304", "test images made"], ["63", "test videos made"]],
+    "stack": "React Router, FastAPI, image and video AI",
+    "services": ["web-mobile-apps", "ai-agents-automation"], "featured": false,
+    "mock": {"type": "tiles", "title": "Generated, awaiting approval", "tiles": [["Studio, warm", "Image 1"], ["Outdoor, park", "Image 2"], ["On a model", "Image 3"], ["Flat lay", "Image 4"]]}
+  },
+  {
+    "slug": "whatsapp-campaign-manager", "n": 4, "name": "WhatsApp campaign manager", "sector": "Subscription software", "status": "Live",
+    "line": "Campaigns that react to every reply within seconds.",
+    "body": "Build an audience, send an approved template and branch on every answer: a button, any text, or silence. Each person who replies gets their own checkout link. Opt-outs in any wording stop every campaign for that person, and a shared inbox lets the team take over any thread.",
+    "helped": ["One A/B campaign sent 28,971 messages with 96% delivered.", "A personal offer lands about 4 seconds after a reply.", "An AI assistant builds a campaign from a plain sentence."],
+    "stats": [["20/sec", "sustained sending"], ["42/sec", "peak"], ["~4 sec", "reply to offer"]],
+    "stack": "WhatsApp Cloud API, Chatwoot, visual flow builder",
+    "services": ["whatsapp-automation", "dashboards-growth"], "featured": true,
+    "mock": {"type": "phone", "title": "Your brand",
+      "msgs": [["bot", "Hi Asha, a new update is ready for your account. Reply YES to see it.", "YES"], ["user", "YES"], ["bot", "Just 24 hours left. Get the yearly plan at ₹999 before the offer ends.", "Buy now"], ["user", "STOP"], ["sys", "Added to DND. All campaigns stopped."]]}
+  },
+  {
+    "slug": "data-scrapers", "n": 5, "name": "Data scrapers", "sector": "Data and research", "status": "Live",
+    "line": "135+ scrapers reading about 120 public-record websites.",
+    "body": "Courts, tribunals, regulators and registries publish orders and notices on slow, captcha-guarded websites. We built scrapers that visit each one on a schedule, save every new document and feed search, alerts and dashboards.",
+    "helped": ["100 regulator and tribunal sources watched for new orders, circulars and notices.", "34 case-lookup scrapers fetch status, dates and orders on demand.", "New documents reach users as alerts the same day."],
+    "stats": [["135+", "scrapers built"], ["~120", "websites covered"], ["28", "electricity regulators"]],
+    "stack": "Go, Python, headless Chrome, queues",
+    "services": ["data-scraping"], "featured": true,
+    "mock": {"type": "bars", "title": "Source monitor, today",
+      "bars": [["Regulator and tribunal monitors", "100", 100, "38 new documents"], ["Court and tribunal case lookups", "34", 34, "1,204 cases refreshed"], ["Registries and archives", "3", 4, "212 records fetched"]]}
+  },
+  {
+    "slug": "personal-voice-assistant", "n": 6, "name": "Personal voice assistant", "sector": "Founder", "status": "Live",
+    "line": "A private assistant with its own laptop, inbox and budget.",
+    "body": "Runs on a dedicated laptop with a wake word, local speech recognition and two voices. Takes jobs over Telegram, works from its own email and drive, and asks for approval before it sends, pays or deletes anything.",
+    "helped": ["Errands and follow-ups handled without access to personal accounts.", "Spending held under a hard monthly budget guard.", "Also runs a live website on its own."],
+    "stats": [["$10", "monthly AI budget cap"], ["5", "work channels"], ["0", "personal logins shared"]],
+    "stack": "Claude Code, Whisper, Telegram, macOS",
+    "services": ["ai-agents-automation"], "featured": false,
+    "mock": {"type": "chat", "title": "Approvals",
+      "msgs": [["bot", "Drafted a reply to the venue confirming 40 guests on Friday. Send it?"], ["bot", "Renewal for the domain is due in 6 days, ₹1,199. Pay from the assistant card?"]],
+      "buttons": ["Approve", "Edit", "Later"]}
+  },
+  {
+    "slug": "document-review-room", "n": 7, "name": "Document review room", "sector": "Professional AI", "status": "Live",
+    "line": "A data room reviewed in hours, not weeks.",
+    "body": "Upload hundreds of documents. They are sorted by type, run through a library of nearly 400 checks and summed up in a findings report, each finding linked to the page it came from.",
+    "helped": ["Reviewers spend their time on flagged items only.", "The same checklist runs on every deal.", "Findings are grouped by risk, with the source page attached."],
+    "stats": [["~400", "checks in the library"], ["100s", "of documents per room"]],
+    "stack": "LLMs, document pipeline",
+    "services": ["ai-chatbots-assistants", "ai-agents-automation"], "featured": false,
+    "mock": {"type": "rows", "title": "Data room, Project Atlas",
+      "rows": [["Change-of-control clause allows termination on sale", "Supply agreement, p. 14", "High", "bad"], ["Lease expires before the planned close", "Office lease, p. 3", "Medium", "warn"], ["Two board resolutions unsigned", "Minutes 2024, p. 22", "Medium", "warn"], ["No pending tax demands found", "Tax folder, 6 docs", "Clear", "good"]]}
+  },
+  {
+    "slug": "ai-voice-calling", "n": 8, "name": "AI voice calling", "sector": "Lending", "status": "Designed",
+    "line": "Calls to thousands of companies, without a call centre.",
+    "body": "AI agents call companies in Hindi and English from the client's own numbers, qualify interest, answer basic questions and book follow-ups. Every call is transcribed and scored, and warm leads flow into the credit platform.",
+    "helped": ["Cost modelled at about ₹5 to ₹8.50 a minute, all-in.", "Warm leads arrive with their financial analysis attached.", "Pilot scoped at 20 companies and 500 call minutes."],
+    "stats": [["2", "languages"], ["₹5–8.50", "per minute"]],
+    "stack": "Telephony API, voice AI",
+    "services": ["ai-voice-calling"], "featured": true,
+    "mock": {"type": "call", "title": "Call, Sample Steel Ltd, 3:12",
+      "msgs": [["Agent", "Namaste, main aapke working capital ke liye call kar raha hoon. Kya abhi 2 minute baat ho sakti hai?"], ["Finance head", "Haan, boliye. We are looking at a limit of about 5 crore."], ["Agent", "Understood. Shall I book a call with our credit team for Thursday at 11?"]],
+      "chips": ["Interested", "Follow-up booked", "Hindi + English"]}
+  },
+  {
+    "slug": "registration-deadline-manager", "n": 9, "name": "Registration and deadline manager", "sector": "IP services", "status": "Live",
+    "line": "Every registration, renewal date and clash in one place.",
+    "body": "A professional enters their code and the app imports every registration they hold from the official register. It tracks deadlines, watches new filings for clashes, and gives their own clients a portal to check progress.",
+    "helped": ["No manual entry: the whole portfolio imported at once.", "Deadlines and clashing filings arrive as alerts.", "Clients sign in with an email code and check progress themselves."],
+    "stats": [["1 code", "to import everything"], ["2", "sides: firm and client"]],
+    "stack": "React Router, FastAPI, Postgres",
+    "services": ["web-mobile-apps", "data-scraping"], "featured": false,
+    "mock": {"type": "rows", "title": "Portfolio, 312 registrations",
+      "rows": [["NORTHWIND", "Renewal due 18 Dec", "Due", "bad"], ["Kettle & Co", "Clashing filing: KETTLECO", "Clash", "warn"], ["BRIGHTLANE", "Objection reply due 2 Jan", "Reply", "warn"], ["Sundial", "Registered", "Live", "good"]]}
+  },
+  {
+    "slug": "social-content-video-pipeline", "n": 10, "name": "Social content and video pipeline", "sector": "Software brand", "status": "Live",
+    "line": "A one-line request becomes a finished post or reel.",
+    "body": "Ask for a post about a new feature and the pipeline writes the brief and copy, builds the carousel or reel on the brand's design system and renders it ready to upload. Video is made in code, synced to music.",
+    "helped": ["Every post stays on brand without a designer for each one.", "Event reels cut overnight from 90 GB of footage.", "300+ automated checks on every render."],
+    "stats": [["300+", "automated checks"], ["4K", "and vertical video"]],
+    "stack": "Node, HTML rendering, Remotion",
+    "services": ["ai-agents-automation", "websites-seo"], "featured": false,
+    "mock": {"type": "tiles", "title": "Carousel and reel", "tiles": [["Meet the new dashboard.", "Slide 1"], ["Three things it does for you.", "Slide 2"], ["Try it free this week.", "Slide 3"], ["Launch week. Out now.", "Reel, 0:30"]]}
+  },
+  {
+    "slug": "case-status-tracker", "n": 11, "name": "Case status tracker", "sector": "Professional services", "status": "Live",
+    "line": "An alert the moment anything changes on a case.",
+    "body": "Users add their matters once. Every day the app pulls status, next dates and new orders from official court websites and sends push and WhatsApp alerts. Web app plus iOS and Android.",
+    "helped": ["No more daily portal checking.", "New orders arrive as documents, not links.", "On both app stores, with paid add-on packs."],
+    "stats": [["Daily", "status pulls"], ["3", "platforms: web, iOS, Android"]],
+    "stack": "Next.js, Go, iOS, Android, push",
+    "services": ["web-mobile-apps", "whatsapp-automation", "data-scraping"], "featured": true,
+    "mock": {"type": "notify", "title": "Tuesday, 9 December",
+      "msgs": [["Next date fixed", "Sample Traders v. City Bank: next hearing on 14 January."], ["New order uploaded", "Order dated 8 Dec is ready to read."], ["Status changed", "Appeal 214/2025 moved to final arguments."]]}
+  },
+  {
+    "slug": "bank-statement-reader", "n": 12, "name": "Bank statement reader", "sector": "Family business", "status": "Delivered",
+    "line": "Eight years of passbooks turned into clean ledgers.",
+    "body": "Scanned bank passbooks and statements read line by line, then matched to parties, cheques and invoices. The result is a party-wise and date-wise ledger an accountant can work from.",
+    "helped": ["553 transactions over eight years sorted by party.", "Payments traced back to the cheque register.", "Ready for the auditor and for a dispute."],
+    "stats": [["8 years", "of records"], ["553", "transactions matched"]],
+    "stack": "OCR, Python, Excel",
+    "services": ["dashboards-growth", "ai-agents-automation"], "featured": false,
+    "mock": {"type": "rows", "title": "Party ledger",
+      "rows": [["Supplier A", "₹1,65,000", "", ""], ["Contractor B", "₹2,50,000", "", ""], ["Cash", "₹15,000", "", ""], ["Transport C", "₹41,150", "", ""], ["Unmatched", "2 lines", "Check", "warn"]]}
+  },
+  {
+    "slug": "document-translation-service", "n": 13, "name": "Document translation service", "sector": "Translation", "status": "Live",
+    "line": "Full documents translated with the layout intact.",
+    "body": "Upload a PDF or a scan. It is read, translated between English and Indian languages, and rebuilt with the same layout. Priced per page, with online checkout.",
+    "helped": ["Self-serve: quote, pay and download in one sitting.", "Layout kept, so documents can be used as they are.", "Launched with a 30-second film and print posters."],
+    "stats": [["Per page", "pricing, paid online"], ["30 sec", "launch film made"]],
+    "stack": "React, FastAPI, OCR, LLMs",
+    "services": ["ai-chatbots-assistants", "web-mobile-apps"], "featured": false,
+    "mock": {"type": "translate", "title": "Translation, page 1 of 12",
+      "left": "This agreement is made on the 5th day of March between the Seller and the Purchaser.", "right": "यह करार मार्च की 5 तारीख को विक्रेता और क्रेता के बीच किया गया है।"}
+  },
+  {
+    "slug": "company-command-centre", "n": 14, "name": "Company command centre", "sector": "Multi-product software", "status": "Live",
+    "line": "The whole business on one screen.",
+    "body": "An admin console, revenue dashboard, logs and monitoring, a customer control panel and a partner portal, pulled together into one command centre for users, money, marketing and tech health.",
+    "helped": ["Support, finance and engineering each get their own view.", "Every number shows its definition and how fresh it is.", "The 40-screen preview was built by AI agents in one evening."],
+    "stats": [["6", "internal tools"], ["40+", "command centre screens"]],
+    "stack": "Next.js, React, Go, AWS Athena",
+    "services": ["dashboards-growth", "web-mobile-apps"], "featured": true,
+    "mock": {"type": "kpi", "title": "Command centre, overview", "tiles": [["₹12.6L", "Recurring revenue"], ["4,310", "Paying users"], ["2,870", "New sign-ups"], ["99.9%", "Uptime"]], "spark": [22, 28, 26, 38, 37, 50, 55, 62, 73, 78, 90]}
+  },
+  {
+    "slug": "complaint-handling-public-bodies", "n": 15, "name": "Complaint handling for public bodies", "sector": "Public sector", "status": "Proposed",
+    "line": "Complaints checked and drafted. Officers still decide.",
+    "body": "A handwritten or typed complaint is read, checked for completeness, matched to past records and turned into a notice and a draft reasoned order for the officer to review.",
+    "helped": ["Works beside the body's existing filing portal.", "Measured on process: turnaround, ageing, citation accuracy.", "It prepares; the officer decides."],
+    "stats": [["4", "steps prepared for the officer"]],
+    "stack": "LLMs, document pipeline",
+    "services": ["ai-agents-automation"], "featured": false,
+    "mock": {"type": "steps", "steps": [["Complaint", "Handwritten, scanned", ""], ["Scrutiny", "Complete, 1 gap", ""], ["Notice", "Drafted", ""], ["Draft order", "Ready for review", "accent"]]}
+  },
+  {
+    "slug": "self-running-website-operator", "n": 16, "name": "Self-running website operator", "sector": "Founder", "status": "Live",
+    "line": "A content website with nobody on staff.",
+    "body": "An AI agent runs a live consumer website every day: drafts articles, checks them, publishes, posts to social media and deploys, inside a fixed monthly budget and a short list of hard rules.",
+    "helped": ["Daily publishing with no one on staff.", "Ads, AI and media spend capped each month.", "The founder sets the rules and the budget, nothing else."],
+    "stats": [["Daily", "publishing"], ["5", "hard rules"]],
+    "stack": "AI agent, scheduled jobs, Cloudflare",
+    "services": ["ai-agents-automation", "websites-seo"], "featured": true,
+    "mock": {"type": "log", "title": "Operator log, today",
+      "rows": [["06:00", "Picked today's topic and drafted the article", "Done"], ["06:20", "Fact checks passed, 3 sources", "Done"], ["06:25", "Published and added to the sitemap", "Done"], ["09:00", "Posted to two social channels", "Done"], ["18:00", "Ad spend check: ₹410 of ₹2,000 used", "OK"]]}
+  },
+  {
+    "slug": "company-lookup-compliance-app", "n": 17, "name": "Company lookup and compliance app", "sector": "Compliance software", "status": "Live",
+    "line": "Any company's records, and the filings to fix them.",
+    "body": "Search any registered company from official registry data, see its filing history and buy step-by-step filing packs. A fetcher logs in to the registry, pays fees by UPI and downloads official documents in bulk.",
+    "helped": ["Public records in seconds instead of a portal session.", "Official documents fetched unattended.", "Paid plans and packs with automatic GST invoices."],
+    "stats": [["Bulk", "document fetch"], ["UPI", "fees paid automatically"]],
+    "stack": "Next.js, Node, headed Chrome, Android",
+    "services": ["web-mobile-apps", "data-scraping"], "featured": false,
+    "mock": {"type": "rows", "title": "Company search: sample infra",
+      "rows": [["Annual return 2024-25", "Filed", "On time", "good"], ["Financial statements 2024-25", "Due 29 Nov", "Late", "bad"], ["Director change", "Filed 3 Aug", "Done", "good"]]}
+  },
+  {
+    "slug": "security-cloud-audits", "n": 18, "name": "Security and cloud audits", "sector": "Software companies", "status": "Delivered",
+    "line": "Holes found and closed before anyone else found them.",
+    "body": "Reviews of code and infrastructure, ours and inherited: login flows, payment webhooks, exposed keys, open endpoints and cloud spend.",
+    "helped": ["Found a fixed login code that worked for every user, and an unchecked payment webhook.", "Led a full rotation of secret keys into a secrets manager.", "Cloud review found ₹35,000 to ₹1 lakh a month in savings."],
+    "stats": [["₹1L", "monthly savings, top end"], ["Day 1", "critical fixes"]],
+    "stack": "Code review, AWS, secrets manager",
+    "services": ["security-cloud-private-ai"], "featured": false,
+    "mock": {"type": "rows", "title": "Audit findings",
+      "rows": [["One fixed login code accepted for every account", "Reported, fix scheduled", "Critical", "bad"], ["Payment webhook accepted unsigned requests", "Reported", "Critical", "bad"], ["Keys stored in config files and scripts", "Rotated into a secrets manager", "High", "warn"], ["Oversized search cluster running 24x7", "Flagged for resizing", "Saving", "info"]]}
+  },
+  {
+    "slug": "private-ai-deployments", "n": 19, "name": "Private AI deployments", "sector": "Enterprise", "status": "Live",
+    "line": "A locked-down copy of the product for every enterprise customer.",
+    "body": "Each enterprise customer gets its own instance of the AI product, with user roles, audit logs and a connector so their own AI assistants can use it, all run from one control panel.",
+    "helped": ["Customer data stays inside the customer's own instance.", "A new customer is set up from one control panel.", "Usable from inside the customer's own AI tools."],
+    "stats": [["Own", "instance for each customer"], ["Full", "audit log of every action"]],
+    "stack": "Docker, AWS, DynamoDB, MCP",
+    "services": ["security-cloud-private-ai", "ai-chatbots-assistants"], "featured": false,
+    "mock": {"type": "rows", "title": "Control panel, enterprise customers",
+      "rows": [["Firm A, own instance", "42 seats", "Healthy", "good"], ["Firm B, own instance", "18 seats", "Healthy", "good"], ["Firm C, setting up", "6 seats", "Day 1", "info"]]}
+  },
+  {
+    "slug": "growth-engine", "n": 20, "name": "Growth engine", "sector": "Subscription software", "status": "In build",
+    "line": "The right message on the right channel, measured to the sale.",
+    "body": "Picks each user's next message and channel across email, WhatsApp, in-app and AI calls, respects consent and weekly caps, keeps a control group and checks the ad accounts every evening.",
+    "helped": ["18 modules from audience to attribution.", "Every sale traced to the link that brought it.", "Wasted ad spend flagged the same day."],
+    "stats": [["18", "modules"], ["4", "channels"], ["Daily", "ads check"]],
+    "stack": "ECS, Postgres, GA4, Python",
+    "services": ["dashboards-growth", "whatsapp-automation"], "featured": false,
+    "mock": {"type": "bars", "title": "Campaign, renewal reminder",
+      "bars": [["Audience picked", "8,420", 100, ""], ["Messaged, within weekly cap", "7,960", 94, ""], ["Opened or read", "5,410", 64, ""], ["Clicked", "1,320", 16, ""], ["Paid", "214", 3, ""]]}
+  },
+  {
+    "slug": "workflow-automation", "n": 21, "name": "Workflow automation", "sector": "Firms and in-house teams", "status": "Live",
+    "line": "A team's repeated process, run by software.",
+    "body": "Multi-step tasks, such as turning a new regulatory circular into a client note, run as AI pipelines with one human approval step. They start on a schedule, a new source document, an email or a form.",
+    "helped": ["50+ workflows mapped with practitioners.", "One checkpoint where a person signs off.", "Four ways to start: schedule, new document, email, form."],
+    "stats": [["50+", "workflows mapped"], ["4", "ways to start a run"]],
+    "stack": "LLMs, workflow engine",
+    "services": ["ai-agents-automation"], "featured": true,
+    "mock": {"type": "steps", "steps": [["New circular published", "Trigger: source monitor", ""], ["Summarise and find affected clients", "AI step", ""], ["Draft a client note for each", "AI step", ""], ["Partner reviews and approves", "Human checkpoint", "accent"], ["Sent to clients", "Done", "good"]]}
+  },
+  {
+    "slug": "research-financial-models", "n": 22, "name": "Research and financial models", "sector": "Founders and investors", "status": "Delivered",
+    "line": "Forecasts that state the odds.",
+    "body": "Competitor deep-dives, buyer journeys, market sizing from official registers, and weekly Monte Carlo models that show how likely each target is.",
+    "helped": ["Targets set with their real odds attached.", "A market sized from the register itself: about 4,300 active filers.", "Investor updates built from live numbers."],
+    "stats": [["~4,300", "active filers counted"], ["Weekly", "forecast runs"]],
+    "stack": "Python, Monte Carlo simulation, research agents",
+    "services": ["dashboards-growth"], "featured": false,
+    "mock": {"type": "kpi", "title": "Revenue forecast, 10,000 runs", "tiles": [["₹24L", "Median outcome"], ["34%", "Chance of target"], ["P10–P90", "Range shown"]], "spark": [20, 24, 29, 33, 38, 44, 49, 55, 61, 66, 72]}
+  },
+  {
+    "slug": "medexus-diagnostics-website", "n": 23, "name": "Medexus Diagnostics website", "sector": "Healthcare", "status": "Delivered",
+    "line": "An outdated clinic website rebuilt to bring in bookings.",
+    "body": "A full redesign of a diagnostics provider's website: a modern, mobile-first layout, clear service pages, booking calls to action and on-page SEO.",
+    "helped": ["Clear paths to book a health check from every page.", "Mobile-first layout for patients searching on their phones.", "Set up for search with proper titles, headings and structure."],
+    "stats": [], "stack": "Website design, SEO, UX",
+    "services": ["websites-seo"], "featured": false,
+    "mock": {"type": "image", "before": "/medexus-before.png", "after": "/medexus-after.png", "title": "Medexus Diagnostics"}
+  },
+  {
+    "slug": "mec-india-website", "n": 24, "name": "MEC India website", "sector": "Exhibitions and events", "status": "Delivered",
+    "line": "An exhibition services company, given a site that matches its work.",
+    "body": "A clean, mobile-first rebuild of an exhibition and events company's website, with service pages, project showcases and enquiry paths, plus ongoing social creatives.",
+    "helped": ["A modern site that matches the scale of their exhibition work.", "Service and project pages built for search.", "Ongoing social media creatives in the same brand style."],
+    "stats": [], "stack": "Website design, SEO, social creatives",
+    "services": ["websites-seo"], "featured": false,
+    "mock": {"type": "image", "before": "/mecindia-before.png", "after": "/mecindia-after1.png", "title": "MEC India"}
+  }
+]
