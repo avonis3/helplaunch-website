@@ -332,6 +332,16 @@ def home():
 </div></section>
 
 
+<section class="sec proof-sec" aria-labelledby="proof-h"><div class="wrap">
+<div class="proof-head"><h2 id="proof-h">Our team has done this at scale.</h2><p class="lead">Numbers from products our developers built and grew, at HelpLaunch and before it.</p></div>
+<div class="proof">
+<div><b class="tnum">80x</b><span>revenue growth in 9 months from a WhatsApp-led growth engine</span></div>
+<div><b class="tnum">50M+</b><span>messages sent a month, on systems we built and ran</span></div>
+<div><b class="tnum">3M+</b><span>users on a healthcare app we built and launched</span></div>
+<div><b class="tnum">1&nbsp;crore+</b><span>documents searched by an AI assistant we run</span></div>
+</div>
+</div></section>
+
 <section class="sec svc-sec" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
 <div><h2>What we build</h2><p class="lead">Start with a website. Add the rest when you need it.</p></div>
 <div class="svc-nav"><button class="svc-btn" data-dir="-1" aria-label="Scroll services left">{chev(-1)}</button><button class="svc-btn" data-dir="1" aria-label="Scroll services right">{chev(1)}</button><a class="tlink" href="/services/">All services</a></div></div>
