@@ -250,11 +250,10 @@ def home():
 <div class="tile"><small>Uptime this month</small><b class="tnum">99.9%</b></div>
 <div class="tile wide"><em></em>All systems running. Next release goes out Thursday after your review.</div>
 </div></div>"""
-    stage = f"""<div class="stage" role="img" aria-label="Example: a WhatsApp bot books a property visit, an AI reads financial documents, scrapers collect data, and a dashboard shows it all running.">
+    stage = f"""<div class="stage" role="region" aria-label="Example: a WhatsApp bot books a property visit, an AI reads financial documents, scrapers collect data, and a dashboard shows it all running.">
 <div class="stage-bar"><i></i><i></i><i></i><span>What we build, in four steps</span></div>
-<div class="stage-tabs" aria-hidden="true"><b class="on">Messages</b><b>Documents</b><b>Data</b><b>Running</b></div>
+<div class="stage-tabs" role="tablist" aria-label="Examples"><button role="tab" class="on" aria-selected="true">Messages</button><button role="tab" aria-selected="false">Documents</button><button role="tab" aria-selected="false">Data</button><button role="tab" aria-selected="false">Running</button></div>
 {chat}{docs}{data}{dash}
-<div class="stage-cap"><p>A customer asks on WhatsApp late at night. The bot checks live listings, answers and books the visit.</p><p>Statements and returns go in. The AI reads every page and builds the analysis a credit team needs.</p><p>Scrapers watch public websites on a schedule and bring every new record into one place.</p><p>Then we launch it, watch it and keep improving it. You see one dashboard and a demo every week.</p></div>
 </div>"""
     sectors = ["Lending", "Legal research", "Retail brands", "Healthcare", "Exhibitions and events", "Subscription software", "Compliance", "Public sector", "Family businesses", "Translation", "Real estate"]
     sec_html = "".join(f"<span>{e(s)}</span>" for s in sectors)
@@ -286,9 +285,8 @@ def home():
                 "/", [website_ld]) + header("/") + f"""
 <section class="hero dark"><div class="wrap hero-grid">
 <div>
-<h1>Your tech team for AI, apps and automation.</h1>
-<p class="lead">We build AI chatbots, WhatsApp automation, web and mobile apps, scrapers and dashboards for Indian businesses. Then we launch them and keep them running.</p>
-<div class="hero-cta"><a class="btn btn-o" href="/contact/">Start a project {ARROW}</a><a class="btn btn-ghost" href="/work/">See 24 things we built</a></div>
+<h1 class="hero-title">We build AI chatbots, WhatsApp automation, web and mobile apps, scrapers and dashboards for Indian businesses. Then we launch them and keep them running.</h1>
+<div class="hero-cta"><a class="btn btn-o" href="/contact/">Start a project {ARROW}</a><a class="btn btn-ghost" href="/work/">See our work</a></div>
 <div class="hero-proof"><div><b class="tnum">22</b>products built in a year</div><div><b class="tnum">135+</b>scrapers running</div><div><b class="tnum">1 crore+</b>documents searchable</div></div>
 </div>
 {stage}
@@ -309,9 +307,9 @@ def home():
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head"><h2>Things we have built</h2><p class="lead">Six of the 24 projects in our portfolio. Clients are described by sector, not name, and screens are illustrations with sample data.</p></div>
+<div class="sec-head"><h2>Things we have built</h2><p class="lead">A few highlights from our portfolio. Clients are described by sector, not name, and screens are illustrations with sample data.</p></div>
 <div class="stack">{stack}</div>
-<p style="margin-top:44px"><a class="btn btn-ink" href="/work/">See all 24 projects {ARROW}</a></p>
+<p style="margin-top:44px"><a class="btn btn-ink" href="/work/">Explore projects by type {ARROW}</a></p>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
@@ -387,12 +385,12 @@ def service_page(s):
 # ------------------------------------------------------------------ WORK
 def work():
     used = [s for s in SERVICES if any(s["key"] in p["services"] for p in PROJECTS)]
-    filters = '<button data-f="all" aria-pressed="true">All 24</button>' + "".join(f'<button data-f="{s["key"]}" aria-pressed="false">{e(s["short"])}</button>' for s in used)
+    filters = '<button data-f="all" aria-pressed="true">All projects</button>' + "".join(f'<button data-f="{s["key"]}" aria-pressed="false">{e(s["short"])}</button>' for s in used)
     cards = "".join(pcard(p) for p in sorted(PROJECTS, key=lambda p: (not p["featured"], p["n"])))
     cr = [("Home", "/"), ("Work", "/work/")]
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": SITE + prj_url(p)} for i, p in enumerate(PROJECTS)]}
-    body = head("Our Work: 24 AI, App & Automation Projects | HelpLaunch",
+    body = head("Our Work: AI, App & Automation Projects | HelpLaunch",
                 "AI research assistants, WhatsApp campaign systems, 135+ scrapers, credit analysis, voice agents, apps and websites. See what HelpLaunch has built for clients.",
                 "/work/", [items_ld, crumbs_ld(cr)]) + header("/work/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}

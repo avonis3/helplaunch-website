@@ -66,69 +66,47 @@
 
   var mm = gsap.matchMedia();
 
-  /* ---------- HERO STAGE: messages → documents → data → launched ---------- */
-  var hero = document.querySelector('.hero'), stage = document.querySelector('.stage');
-  if (hero && stage) {
-    var scenes = stage.querySelectorAll('.scene'), tabs = stage.querySelectorAll('.stage-tabs b'),
-        caps = stage.querySelectorAll('.stage-cap p'), dots = stage.querySelectorAll('.dots i'),
-        dotCount = stage.querySelector('[data-dotcount]');
-    gsap.set(scenes, { autoAlpha: 0, y: 24 }); gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
-    gsap.set(caps, { autoAlpha: 0 }); gsap.set(caps[0], { autoAlpha: 1 });
-    var later = Array.prototype.slice.call(stage.querySelectorAll('.s-chat .bub'), 2);
-    gsap.set(later, { autoAlpha: 0, y: 14 });
-    gsap.set(stage.querySelectorAll('.doc'), { rotate: 0, x: 0 });
-    gsap.set(stage.querySelectorAll('.field'), { autoAlpha: 0, x: 18 });
-    gsap.set(stage.querySelectorAll('.chart i'), { scaleY: 0 });
-    gsap.set(stage.querySelectorAll('.tile'), { autoAlpha: 0, y: 16, scale: .97 });
-
-    var phase = -1;
-    var setPhase = function (p) {
-      if (p === phase) return; phase = p;
-      tabs.forEach(function (t, i) { t.classList.toggle('on', i === p); });
-      caps.forEach(function (c, i) { gsap.to(c, { autoAlpha: i === p ? 1 : 0, duration: .3 }); });
+  /* ---------- HERO STAGE: tap through Messages / Documents / Data / Running ---------- */
+  var stage = document.querySelector('.stage');
+  if (stage) {
+    var scenes = stage.querySelectorAll('.scene'), tabs = stage.querySelectorAll('.stage-tabs button'),
+        dots = stage.querySelectorAll('.dots i'), dotCount = stage.querySelector('[data-dotcount]');
+    var cur = -1, timer = null, play = null;
+    var intro = [
+      function () { return gsap.fromTo(stage.querySelectorAll('.s-chat .bub'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: .55, duration: .5 }); },
+      function () {
+        var t = gsap.timeline();
+        t.fromTo(stage.querySelectorAll('.doc'), { rotate: 0, x: 0 }, { rotate: function (i) { return [-7, 4, 0][i]; }, x: function (i) { return [-14, 10, 0][i]; }, duration: .6, stagger: .08 })
+         .fromTo(stage.querySelector('.scanbar'), { top: '0%', autoAlpha: 1 }, { top: '84%', duration: 1.6, ease: 'none' }, '<')
+         .fromTo(stage.querySelectorAll('.field'), { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, stagger: .3, duration: .45 }, '<.2')
+         .to(stage.querySelector('.scanbar'), { autoAlpha: 0, duration: .3 });
+        return t;
+      },
+      function () {
+        var lit = { n: 0 }, t = gsap.timeline();
+        t.to(lit, { n: dots.length, duration: 1.6, ease: 'none', onUpdate: function () {
+            var n = Math.round(lit.n);
+            dots.forEach(function (d, i) { d.classList.toggle('lit', i < n); });
+            if (dotCount) dotCount.textContent = Math.round(n / dots.length * 135);
+          } })
+         .fromTo(stage.querySelectorAll('.chart i'), { scaleY: 0 }, { scaleY: 1, stagger: .06, duration: .5 }, '<.2');
+        return t;
+      },
+      function () { return gsap.fromTo(stage.querySelectorAll('.tile'), { autoAlpha: 0, y: 16, scale: .97 }, { autoAlpha: 1, y: 0, scale: 1, stagger: .18, duration: .5 }); }
+    ];
+    var show = function (i) {
+      if (i === cur) return;
+      if (play) play.kill();
+      scenes.forEach(function (s, k) { if (k !== i) gsap.to(s, { autoAlpha: 0, y: -16, duration: .3 }); });
+      gsap.fromTo(scenes[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .4, delay: cur < 0 ? 0 : .2 });
+      tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+      cur = i; play = intro[i]();
     };
-    setPhase(0);
-    var lit = { n: 0 };
-
-    var tl = gsap.timeline({ defaults: { ease: 'power2.out', duration: 1 } });
-    // 1 · messages
-    tl.to(later, { autoAlpha: 1, y: 0, stagger: .7 })
-      .to({}, { duration: .6 })
-    // 2 · documents
-      .to(scenes[0], { autoAlpha: 0, y: -24 })
-      .to(scenes[1], { autoAlpha: 1, y: 0 }, '<')
-      .to(stage.querySelectorAll('.doc'), { rotate: function (i) { return [-7, 4, 0][i]; }, x: function (i) { return [-14, 10, 0][i]; }, stagger: .1 }, '<')
-      .fromTo(stage.querySelector('.scanbar'), { top: '0%', autoAlpha: 1 }, { top: '84%', duration: 2, ease: 'none' })
-      .to(stage.querySelectorAll('.field'), { autoAlpha: 1, x: 0, stagger: .35 }, '<.2')
-      .to(stage.querySelector('.scanbar'), { autoAlpha: 0, duration: .3 })
-    // 3 · data
-      .to(scenes[1], { autoAlpha: 0, y: -24 })
-      .to(scenes[2], { autoAlpha: 1, y: 0 }, '<')
-      .to(lit, { n: dots.length, duration: 2, ease: 'none', onUpdate: function () {
-          var n = Math.round(lit.n);
-          dots.forEach(function (d, i) { d.classList.toggle('lit', i < n); });
-          if (dotCount) dotCount.textContent = Math.round(n / dots.length * 135);
-        } })
-      .to(stage.querySelectorAll('.chart i'), { scaleY: 1, stagger: .08 }, '<.3')
-    // 4 · launched
-      .to(scenes[2], { autoAlpha: 0, y: -24 })
-      .to(scenes[3], { autoAlpha: 1, y: 0 }, '<')
-      .to(stage.querySelectorAll('.tile'), { autoAlpha: 1, y: 0, scale: 1, stagger: .25 })
-      .to({}, { duration: .8 });
-
-    var bounds = [0, .25, .5, .74];
-    var update = function (self) {
-      var p = 0; bounds.forEach(function (b, i) { if (self.progress >= b) p = i; }); setPhase(p);
-    };
-    mm.add('(min-width: 1001px)', function () {
-      ScrollTrigger.create({ trigger: hero, start: 'top top', end: '+=260%', pin: true, scrub: .6, animation: tl, onUpdate: update });
-    });
-    mm.add('(max-width: 1000px)', function () {
-      ScrollTrigger.create({ trigger: stage, start: 'top 84px', end: '+=220%', pin: true, scrub: .6, animation: tl, onUpdate: update });
-    });
-
-    // intro: one orchestrated load moment
-    gsap.from('.hero h1, .hero p.lead, .hero-cta, .hero-proof', { y: 26, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .1 });
+    var auto = function () { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % scenes.length); }, 6500); };
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); auto(); }); });
+    gsap.set(scenes, { autoAlpha: 0 });
+    show(0); auto();
+    gsap.from('.hero h1, .hero-cta, .hero-proof', { y: 26, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .1 });
     gsap.from(stage, { y: 40, autoAlpha: 0, duration: 1.2, ease: 'power3.out', delay: .3 });
   }
 
