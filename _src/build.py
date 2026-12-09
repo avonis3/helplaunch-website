@@ -118,7 +118,7 @@ def header(active):
     return f"""<header class="hd"><div class="wrap hd-in">
 <a class="logo" href="/" aria-label="HelpLaunch home"><img src="/assets/img/logo-on-dark.png" alt="HelpLaunch" width="260" height="56"/></a>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<nav id="nav" aria-label="Main">{links}<a class="btn btn-o" href="/contact/">Start a project</a></nav>
+<nav id="nav" aria-label="Main">{links}<a class="btn btn-o" href="/contact/">Get a free audit</a></nav>
 </div></header>
 <main id="main">
 """
@@ -152,11 +152,11 @@ def write(path, body, priority="0.7", sitemap=True):
     if sitemap: PAGES.append((path, priority))
     return out
 
-def cta(title="Tell us what you want built.", text="Send a few lines about the problem. We reply within one working day with questions, a rough plan and the next step. If it is not a fit, we will say so."):
+def cta(title="Tell us what you want built.", btn="Start a project", text="Send a few lines about the problem. We reply within one working day with questions, a rough plan and the next step. If it is not a fit, we will say so."):
     return f"""<section class="sec dark cta"><div class="wrap cta-in">
 <h2>{e(title)}</h2>
 <div class="cta-side"><p>{e(text)}</p>
-<div class="hero-cta"><a class="btn btn-o" href="/contact/">Start a project {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
+<div class="hero-cta"><a class="btn btn-o" href="/contact/">{btn} {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div></div>
 </div></section>"""
 
 # ------------------------------------------------------------------ mock UI
@@ -215,48 +215,60 @@ def pcard(p):
 <h3>{e(p['name'])}</h3><p>{e(p['line'])}</p></div></a>"""
 
 # ------------------------------------------------------------------ HOME
+def compare(name, before, after, slug, w=1400, h=700):
+    return f"""<figure class="cmp-fig"><div class="cmp" style="--p:50%">
+<img src="{after}" alt="{e(name)} website after the HelpLaunch redesign" width="{w}" height="{h}" loading="lazy"/>
+<div class="cmp-before"><img src="{before}" alt="{e(name)} website before the redesign" width="{w}" height="{h}" loading="lazy"/></div>
+<span class="cmp-tag l">Before</span><span class="cmp-tag r">After</span><span class="cmp-line" aria-hidden="true"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Drag to compare the {e(name)} website before and after"/>
+</div><figcaption><a href="/work/{slug}/">{e(name)}</a></figcaption></figure>"""
+
 def home():
-    chat = """<div class="scene s1 first"><div class="s-chat">
-<div class="bub sys">WhatsApp, 11:42 pm</div>
-<div class="bub in">Hi, is the 2 BHK on Baner Road still available? Can I see it this weekend?</div>
-<div class="bub out">Yes, it is available. ₹38,000 a month, semi-furnished. I can book a visit for you.<div class="btnrow"><span>Sat 11 am</span><span>Sun 4 pm</span></div></div>
-<div class="bub in">Sun 4 pm</div>
-<div class="bub out">Booked for Sunday at 4 pm. Our agent Rohit will meet you at the gate. A reminder will come on Sunday morning.</div>
+    site = """<div class="scene s1 first"><div class="s-site">
+<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>MEC India website, rebuilt by HelpLaunch</span></div>
+<div class="browser-view"><img src="/assets/img/mecindia-after1.jpg" alt="" width="1400" height="694"/><div class="wipe"><img src="/assets/img/mecindia-before.jpg" alt="" width="1400" height="631"/><span>Before</span></div></div></div>
+<div class="live-badge" data-a><em></em>Live</div>
 </div></div>"""
-    docs = """<div class="scene s2"><div class="s-docs">
-<div class="doc-stack" aria-hidden="true">
-<div class="doc"><h5>ITR, FY 2024-25</h5><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div>
-<div class="doc"><h5>GST returns, 8 filings</h5><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
-<div class="doc"><h5>Bank statement, 24 months</h5><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="scanbar"></div></div>
+    google = """<div class="scene s2"><div class="s-google">
+<div class="gsearch" data-a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>diagnostic centre near me</div>
+<div class="gcard" data-a>
+<div class="gmap" aria-hidden="true"><i></i></div>
+<div class="gbody"><b>Your business name</b><span class="gstars">4.9 <em>★★★★★</em> (128 reviews)</span><span class="gmeta">Diagnostic centre · Open now, closes 9 pm</span>
+<div class="gbtns"><span>Website</span><span>Call</span><span>WhatsApp</span><span>Directions</span></div></div>
 </div>
-<div class="fields">
-<div class="field">Average balance <b class="tnum">₹38.4L</b></div>
-<div class="field">Current ratio <span><b class="tnum">1.42</b> <span class="tag good">OK</span></span></div>
-<div class="field">Debt to equity <span><b class="tnum">2.80</b> <span class="tag warn">High</span></span></div>
-<div class="field">GST vs bank turnover <span><b class="tnum">6.2%</b> <span class="tag bad">Check</span></span></div>
-</div></div></div>"""
-    dots = "<i></i>" * 135
-    bars = "".join(f'<i style="height:{h}%"></i>' for h in (30, 42, 38, 55, 48, 62, 58, 71, 66, 80, 76, 92))
-    data = f"""<div class="scene s3"><div class="s-data">
-<div class="dlabel"><span>Scrapers running</span><b class="tnum"><span data-dotcount>135</span> of 135</b></div>
-<div class="dots" aria-hidden="true">{dots}</div>
-<div class="dlabel"><span>New documents found this month</span><b class="tnum">1,148</b></div>
-<div class="chart" aria-hidden="true">{bars}</div>
+<div class="gresult" data-a><small>www.yourbusiness.in</small><b>Full body check-up from ₹1,499 | Home sample collection</b><p>Book online or on WhatsApp. Reports in 24 hours.</p></div>
 </div></div>"""
-    dash = """<div class="scene s4"><div class="s-dash">
-<div class="tile"><small>Chats answered today</small><b class="tnum">1,284</b></div>
-<div class="tile"><small>Visits booked</small><b class="tnum">96</b></div>
-<div class="tile"><small>Files analysed</small><b class="tnum">312</b></div>
-<div class="tile"><small>Uptime this month</small><b class="tnum">99.9%</b></div>
-<div class="tile wide"><em></em>All systems running. Next release goes out Thursday after your review.</div>
+    chat = """<div class="scene s3"><div class="s-chat">
+<div class="bub sys" data-a>WhatsApp, 11:42 pm</div>
+<div class="bub in" data-a>Hi, can I book a full body check-up for tomorrow morning?</div>
+<div class="bub out" data-a>Yes. Home collection is free. Which time suits you?<div class="btnrow"><span>7 am</span><span>8 am</span><span>9 am</span></div></div>
+<div class="bub in" data-a>8 am</div>
+<div class="bub out" data-a>Booked for 8 am tomorrow. Please fast for 10 hours. We'll send a reminder tonight.</div>
 </div></div>"""
-    stage = f"""<div class="stage" role="region" aria-label="Example: a WhatsApp bot books a property visit, an AI reads financial documents, scrapers collect data, and a dashboard shows it all running.">
-<div class="stage-bar"><i></i><i></i><i></i><span>What we build, in four steps</span></div>
-<div class="stage-tabs" role="tablist" aria-label="Examples"><button role="tab" class="on" aria-selected="true">Messages</button><button role="tab" aria-selected="false">Documents</button><button role="tab" aria-selected="false">Data</button><button role="tab" aria-selected="false">Running</button></div>
-{chat}{docs}{data}{dash}
+    bars = "".join(f'<i style="height:{h}%"></i>' for h in (22, 30, 28, 41, 38, 52, 49, 63, 60, 74, 79, 92))
+    leads = f"""<div class="scene s4"><div class="s-dash">
+<div class="tile wide2" data-a><small>Enquiries this month</small><b class="tnum">148</b><span class="up">Up from 61 before the new website</span></div>
+<div class="tile" data-a><small>From Google</small><b class="tnum">62</b></div>
+<div class="tile" data-a><small>From WhatsApp</small><b class="tnum">54</b></div>
+<div class="tile" data-a><small>From the website</small><b class="tnum">32</b></div>
+<div class="tile" data-a><small>Booked</small><b class="tnum">91</b></div>
+<div class="chart tilechart" aria-hidden="true">{bars}</div>
+</div></div>"""
+    stage = f"""<div class="stage" role="region" aria-label="How we take a business online: website, Google, WhatsApp and enquiries">
+<div class="stage-bar"><i></i><i></i><i></i><span>Going online, step by step</span><span class="sample">Sample data</span></div>
+<div class="stage-tabs" role="tablist" aria-label="Steps"><button role="tab" class="on" aria-selected="true">Website</button><button role="tab" aria-selected="false">Google</button><button role="tab" aria-selected="false">WhatsApp</button><button role="tab" aria-selected="false">Enquiries</button></div>
+{site}{google}{chat}{leads}
+<div class="stage-cap" aria-live="polite"><p>A modern website, live in about 7 working days.</p><p>Show up when customers search nearby.</p><p>Reply to every WhatsApp, even at midnight.</p><p>See every enquiry and where it came from.</p></div>
 </div>"""
-    sectors = ["Lending", "Legal research", "Retail brands", "Healthcare", "Exhibitions and events", "Subscription software", "Compliance", "Public sector", "Family businesses", "Translation", "Real estate"]
+    sectors = ["Clinics and diagnostics", "Retail stores", "Exhibitions and events", "Hardware and trade", "Nutrition and wellness", "Skin and dental clinics", "Software companies", "Lending and finance", "Legal and compliance", "Founders and startups"]
     sec_html = "".join(f"<span>{e(s)}</span>" for s in sectors)
+    paths = [("Not online yet", "You get customers by word of mouth and walk-ins, but people cannot find you on Google.",
+              ["A website that works on every phone", "Your Google Business Profile, set up properly", "WhatsApp button and auto-replies"], "/services/website-design-seo/", "Get online"),
+             ("Online, but quiet", "You have a website or a page, but it rarely brings in calls, bookings or orders.",
+              ["A free audit of what is not working", "SEO so you rank for what people search", "Clear ways to call, WhatsApp or book"], "/contact/", "Get a free audit"),
+             ("Ready for more", "Your team spends hours on the same tasks, or you want a product of your own.",
+              ["WhatsApp and AI chatbots", "Apps, portals and automation", "Dashboards that show what is working"], "/services/", "See all services")]
+    ph = "".join(f"""<div class="path"><h3>{e(t)}</h3><p>{e(d)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul><a class="tlink" href="{u}">{e(c)}</a></div>""" for t, d, li, u, c in paths)
     track = "".join(f"""<a class="svc" href="{svc_url(s)}"><div class="ico">{icon(s['key'])}</div><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p>
 <ul>{''.join(f'<li>{e(b[0])}</li>' for b in s['builds'][:3])}</ul><span class="more">See how it works</span></a>""" for s in SERVICES)
     featured = ["whatsapp-campaign-manager", "ai-research-assistant", "data-scrapers", "case-status-tracker", "company-command-centre", "ai-voice-calling"]
@@ -272,42 +284,48 @@ def home():
     steps = [("Talk", "A 30-minute call. You tell us what is slow, manual or missing. We ask a lot of questions."),
              ("Scope", "A written plan: what we will build first, how long it takes and what it costs."),
              ("Build", "Working software early, then a demo every week. You can change direction any week."),
-             ("Launch", "We go live: servers, app stores, WhatsApp approval, payments, SEO and tracking."),
-             ("Run and grow", "We monitor, fix and improve it, and help you get users with campaigns and search.")]
+             ("Launch", "We go live: website, Google profile, app stores, WhatsApp, payments and tracking."),
+             ("Run and grow", "We monitor, fix and improve it, and help you get customers with search and campaigns.")]
     proc = "".join(f'<div class="step"><div class="n">{i+1}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(steps))
     quotes = [("HelpLaunch rebuilt our website and within 45 days we were ranking on the first page of Google for our top 3 keywords. The SEO work alone brought us 12 new clients in the first month.", "Ramesh S.", "Hardware store, Pune"),
               ("Our old website took 8 seconds to load on mobile. HelpLaunch redesigned it, got our PageSpeed to 94, and our bounce rate dropped by 40% in the first month. More enquiries from the same traffic.", "Priya M.", "Nutrition clinic, Surat"),
               ("I had a website but it was not converting. They revamped the UX, rewrote the copy, and added clear CTAs. Our consultation bookings doubled within 6 weeks with no increase in ad spend.", "Dr. Kavita N.", "Dermatology clinic, Nagpur")]
     qh = "".join(f'<figure class="quote"><blockquote>“{e(q)}”</blockquote><figcaption><cite>{e(n)}<span>{e(w)}</span></cite></figcaption></figure>' for q, n, w in quotes)
+    chev = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{"M15 6l-6 6 6 6" if d < 0 else "M9 6l6 6-6 6"}"/></svg>'
     website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "HelpLaunch", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
-    body = head("AI Chatbots, WhatsApp Automation & App Development | HelpLaunch",
-                "HelpLaunch is the tech team for Indian businesses: AI chatbots, WhatsApp automation, web and mobile apps, scrapers, dashboards and SEO. Built, launched and run.",
+    body = head("Website Design, SEO, WhatsApp Chatbots & Apps in India | HelpLaunch",
+                "HelpLaunch takes Indian businesses online and keeps them growing: websites, Google visibility, SEO, WhatsApp chatbots, AI and custom apps. Free audit first.",
                 "/", [website_ld]) + header("/") + f"""
 <section class="hero dark"><div class="wrap hero-grid">
 <div>
-<h1 class="hero-title">We build AI chatbots, WhatsApp automation, web and mobile apps, scrapers and dashboards for Indian businesses. Then we launch them and keep them running.</h1>
-<div class="hero-cta"><a class="btn btn-o" href="/contact/">Start a project {ARROW}</a><a class="btn btn-ghost" href="/work/">See our work</a></div>
-<div class="hero-proof"><div><b class="tnum">22</b>products built in a year</div><div><b class="tnum">135+</b>scrapers running</div><div><b class="tnum">1 crore+</b>documents searchable</div></div>
+<h1>We take your business online and keep it growing.</h1>
+<p class="lead">Websites, Google listings, WhatsApp chatbots and custom apps for Indian businesses, built and run by one team.</p>
+<div class="hero-cta"><a class="btn btn-o" href="/contact/">Get a free audit {ARROW}</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+<ul class="hero-checks"><li>Free audit before you pay anything</li><li>Website live in about 7 working days</li><li>One team for website, Google, WhatsApp and apps</li></ul>
 </div>
 {stage}
 </div>
-<div class="sectors" aria-label="Sectors we have built for"><div class="track">{sec_html}{sec_html}</div></div>
-</section>
-
-<section class="sec"><div class="wrap two">
-<div><h2>One team instead of five vendors.</h2></div>
-<div><p class="lead">Most businesses juggle a web agency, an app developer, a chatbot tool and a marketing freelancer, and spend their time passing messages between them. We do all of it from one plan, with one group of people who know your business.</p>
-<div class="statrow"><div><b>Build</b><span>AI, apps, bots, data</span></div><div><b>Launch</b><span>Stores, WhatsApp, SEO</span></div><div><b>Run</b><span>Monitor, fix, grow</span></div></div></div>
-</div></section>
-
-<section class="sec sec-mist" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
-<div><h2>What we build</h2><p class="lead">If it runs on messages, documents or data, we can build it. Nine things we do every week:</p></div>
-<a class="tlink" href="/services/">All services</a></div>
-<div class="svc-pin"><div class="svc-track">{track}</div><div class="svc-progress" aria-hidden="true"><i></i></div></div>
+<div class="sectors" aria-label="Businesses we work with"><div class="track">{sec_html}{sec_html}</div></div>
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head"><h2>Things we have built</h2><p class="lead">A few highlights from our portfolio. Clients are described by sector, not name, and screens are illustrations with sample data.</p></div>
+<div class="sec-head"><h2>Wherever you are today, we take you to the next step.</h2></div>
+<div class="paths">{ph}</div>
+</div></section>
+
+<section class="sec sec-mist"><div class="wrap">
+<div class="sec-head"><h2>Websites we have rebuilt</h2><p class="lead">Drag the handle to compare. Both businesses now have a modern, mobile-first site with clear ways to get in touch.</p></div>
+<div class="cmps">{compare("MEC India", "/assets/img/mecindia-before.jpg", "/assets/img/mecindia-after1.jpg", "mec-india-website")}{compare("Medexus Diagnostics", "/assets/img/medexus-before.jpg", "/assets/img/medexus-after.jpg", "medexus-diagnostics-website")}</div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap svc-head sec-head" style="max-width:var(--wrap)">
+<div><h2>What we build</h2><p class="lead">Start with a website. Add what your business needs next.</p></div>
+<div class="svc-nav"><button class="svc-btn" data-dir="-1" aria-label="Scroll services left">{chev(-1)}</button><button class="svc-btn" data-dir="1" aria-label="Scroll services right">{chev(1)}</button><a class="tlink" href="/services/">All services</a></div></div>
+<div class="svc-scroll" tabindex="0" aria-label="Services, scroll sideways"><div class="svc-track">{track}</div></div>
+</section>
+
+<section class="sec sec-mist"><div class="wrap">
+<div class="sec-head"><h2>Things we have built</h2><p class="lead">Beyond websites: a few highlights of the AI, apps and automation we build. Clients are described by sector, not name, and screens are illustrations with sample data.</p></div>
 <div class="stack">{stack}</div>
 <p style="margin-top:44px"><a class="btn btn-ink" href="/work/">Explore projects by type {ARROW}</a></p>
 </div></section>
@@ -317,11 +335,11 @@ def home():
 <div class="proc"><div class="proc-line" aria-hidden="true"><i></i></div>{proc}</div>
 </div></section>
 
-<section class="sec sec-mist"><div class="wrap">
+<section class="sec"><div class="wrap">
 <div class="sec-head"><h2>What clients say</h2><p class="lead">From businesses whose websites and search we rebuilt.</p></div>
 <div class="quotes">{qh}</div>
 </div></section>
-{cta()}
+{cta("Not sure where to start?", "Get a free audit", text="Send us your website, or just your business name. We will reply within one working day with what we would fix first. The audit is free.")}
 <script>(function(){{var m={{'#services':'/services/','#how':'/how-we-work/','#contact':'/contact/','#careers':'/careers/','#privacy':'/privacy-policy/'}};if(m[location.hash])location.replace(m[location.hash]);}})();</script>
 """ + footer()
     return write("/", body, "1.0")
@@ -341,7 +359,7 @@ def services_hub():
 <p class="lead">Nine services, one group of people. Pick one, or let us look at the problem and suggest the simplest thing that solves it.</p>
 </div></section>
 <section class="sec sec-mist"><div class="wrap"><div class="grid-cards">{items}</div></div></section>
-{cta("Not sure what you need?", "Describe the problem in your own words. We will tell you what we would build, what we would not, and why.")}
+{cta("Not sure what you need?", text="Describe the problem in your own words. We will tell you what we would build, what we would not, and why.")}
 """ + footer()
     write("/services/", body, "0.9")
     for s in SERVICES: service_page(s)
@@ -378,7 +396,7 @@ def service_page(s):
 <div class="faq">{faqs}</div>
 </div></section>
 <section class="sec-sm sec-mist"><div class="wrap"><h3 style="margin-bottom:16px">Other services</h3><div class="meta" style="display:flex;gap:8px;flex-wrap:wrap">{others}</div></div></section>
-{cta()}
+{cta(btn="Get a free audit") if s["key"] == "websites-seo" else cta()}
 """ + footer()
     write(svc_url(s), body, "0.9")
 
@@ -395,8 +413,7 @@ def work():
                 "/work/", [items_ld, crumbs_ld(cr)]) + header("/work/") + f"""
 <section class="ph dark"><div class="wrap">{crumbs_html(cr)}
 <h1>Things we built for clients.</h1>
-<p class="lead">AI tools, apps, automation and data systems for lenders, law and compliance firms, retail brands, software companies, clinics and founders. Clients are described by sector, not name.</p>
-<div class="statrow"><div><b class="tnum">22</b><span>products in one year</span></div><div><b class="tnum">135+</b><span>scrapers built</span></div><div><b class="tnum">1 crore+</b><span>documents searchable</span></div><div><b class="tnum">20/sec</b><span>WhatsApp messages sustained</span></div></div>
+<p class="lead">Websites, AI tools, apps, automation and data systems for clinics, event companies, lenders, law and compliance firms, retail brands, software companies and founders. Clients are described by sector, not name.</p>
 </div></section>
 <section class="sec sec-mist"><div class="wrap">
 <div class="filters" role="group" aria-label="Filter projects by service">{filters}</div>
@@ -444,7 +461,7 @@ def project_page(p):
 <div class="svc-head sec-head" style="max-width:var(--wrap)"><h2>Related work</h2><a class="tlink" href="{prj_url(nxt)}">Next project: {e(nxt['name'])}</a></div>
 <div class="grid-cards">{''.join(pcard(q) for q in rel)}</div>
 </div></section>
-{cta("Want something like this?", "Tell us what your version looks like. We will reply with how we would build it and what the first release would include.")}
+{cta("Want something like this?", text="Tell us what your version looks like. We will reply with how we would build it and what the first release would include.")}
 """ + footer()
     write(prj_url(p), body, "0.7")
 
@@ -527,7 +544,7 @@ def contact():
 <div class="fg"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization"/></div></div>
 <div class="frow"><div class="fg"><label for="f-phone">Phone or WhatsApp *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required/></div>
 <div class="fg"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"/></div></div>
-<div class="fg"><label for="f-what">What do you want built?</label><select id="f-what" name="service"><option value="">Choose one</option>{opts}</select></div>
+<div class="fg"><label for="f-what">What do you want built?</label><select id="f-what" name="service"><option value="">Choose one</option><option>Free website audit</option>{opts}</select></div>
 <div class="fg"><label for="f-site">Website or app link, if you have one</label><input id="f-site" name="website" inputmode="url"/></div>
 <div class="fg"><label for="f-msg">Tell us about it *</label><textarea id="f-msg" name="message" required placeholder="For example: we get 200 WhatsApp enquiries a day and reply to them by hand."></textarea></div>
 <input type="hidden" name="_subject" value="New project enquiry from helplaunch.in"/>

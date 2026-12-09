@@ -46,6 +46,20 @@
       .finally(function () { btn.disabled = false; btn.firstChild.textContent = 'Send project details '; });
   });
 
+  // before/after sliders
+  document.querySelectorAll('.cmp input').forEach(function (r) {
+    var box = r.closest('.cmp');
+    r.addEventListener('input', function () { box.style.setProperty('--p', r.value + '%'); });
+  });
+  // services sideways scroll buttons
+  var sc = document.querySelector('.svc-scroll');
+  document.querySelectorAll('.svc-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = sc.querySelector('.svc'); var step = card ? card.offsetWidth + 22 : 400;
+      sc.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
+    });
+  });
+
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !window.gsap || !window.ScrollTrigger) { root.classList.add('reduced'); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -66,59 +80,36 @@
 
   var mm = gsap.matchMedia();
 
-  /* ---------- HERO STAGE: tap through Messages / Documents / Data / Running ---------- */
+  /* ---------- HERO STAGE: Website / Google / WhatsApp / Enquiries ---------- */
   var stage = document.querySelector('.stage');
   if (stage) {
     var scenes = stage.querySelectorAll('.scene'), tabs = stage.querySelectorAll('.stage-tabs button'),
-        dots = stage.querySelectorAll('.dots i'), dotCount = stage.querySelector('[data-dotcount]');
+        caps = stage.querySelectorAll('.stage-cap p');
     var cur = -1, timer = null, play = null;
-    var intro = [
-      function () { return gsap.fromTo(stage.querySelectorAll('.s-chat .bub'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: .55, duration: .5 }); },
-      function () {
-        var t = gsap.timeline();
-        t.fromTo(stage.querySelectorAll('.doc'), { rotate: 0, x: 0 }, { rotate: function (i) { return [-7, 4, 0][i]; }, x: function (i) { return [-14, 10, 0][i]; }, duration: .6, stagger: .08 })
-         .fromTo(stage.querySelector('.scanbar'), { top: '0%', autoAlpha: 1 }, { top: '84%', duration: 1.6, ease: 'none' }, '<')
-         .fromTo(stage.querySelectorAll('.field'), { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, stagger: .3, duration: .45 }, '<.2')
-         .to(stage.querySelector('.scanbar'), { autoAlpha: 0, duration: .3 });
-        return t;
-      },
-      function () {
-        var lit = { n: 0 }, t = gsap.timeline();
-        t.to(lit, { n: dots.length, duration: 1.6, ease: 'none', onUpdate: function () {
-            var n = Math.round(lit.n);
-            dots.forEach(function (d, i) { d.classList.toggle('lit', i < n); });
-            if (dotCount) dotCount.textContent = Math.round(n / dots.length * 135);
-          } })
-         .fromTo(stage.querySelectorAll('.chart i'), { scaleY: 0 }, { scaleY: 1, stagger: .06, duration: .5 }, '<.2');
-        return t;
-      },
-      function () { return gsap.fromTo(stage.querySelectorAll('.tile'), { autoAlpha: 0, y: 16, scale: .97 }, { autoAlpha: 1, y: 0, scale: 1, stagger: .18, duration: .5 }); }
+    var extra = [
+      function (t) { t.fromTo(stage.querySelector('.wipe'), { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'power2.inOut', delay: .5 }, 0); },
+      function () {}, function () {},
+      function (t) { t.fromTo(stage.querySelectorAll('.tilechart i'), { scaleY: 0 }, { scaleY: 1, stagger: .05, duration: .5 }, .3); }
     ];
     var show = function (i) {
       if (i === cur) return;
       if (play) play.kill();
-      scenes.forEach(function (s, k) { if (k !== i) gsap.to(s, { autoAlpha: 0, y: -16, duration: .3 }); });
-      gsap.fromTo(scenes[i], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .4, delay: cur < 0 ? 0 : .2 });
+      scenes.forEach(function (s, k) { if (k !== i) gsap.to(s, { autoAlpha: 0, y: -14, duration: .3 }); });
+      gsap.fromTo(scenes[i], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .4, delay: cur < 0 ? 0 : .2 });
       tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
-      cur = i; play = intro[i]();
+      caps.forEach(function (c, k) { gsap.to(c, { autoAlpha: k === i ? 1 : 0, duration: .3 }); });
+      play = gsap.timeline({ delay: cur < 0 ? .4 : .25 });
+      play.fromTo(scenes[i].querySelectorAll('[data-a]'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, stagger: .4, duration: .45 }, 0);
+      extra[i](play);
+      cur = i;
     };
-    var auto = function () { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % scenes.length); }, 6500); };
+    var auto = function () { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % scenes.length); }, 6000); };
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); auto(); }); });
-    gsap.set(scenes, { autoAlpha: 0 });
+    gsap.set(scenes, { autoAlpha: 0 }); gsap.set(caps, { autoAlpha: 0 });
     show(0); auto();
-    gsap.from('.hero h1, .hero-cta, .hero-proof', { y: 26, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .1 });
-    gsap.from(stage, { y: 40, autoAlpha: 0, duration: 1.2, ease: 'power3.out', delay: .3 });
+    gsap.from('.hero h1, .hero p.lead, .hero-cta, .hero-checks', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .05 });
+    gsap.from(stage, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', delay: .25 });
   }
-
-  /* ---------- SERVICES: sideways track ---------- */
-  var pin = document.querySelector('.svc-pin');
-  if (pin) mm.add('(min-width: 901px)', function () {
-    var track = pin.querySelector('.svc-track'), bar = pin.querySelector('.svc-progress i');
-    var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 56); };
-    gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
-      scrollTrigger: { trigger: pin.closest('section'), start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .5, invalidateOnRefresh: true,
-        onUpdate: function (s) { if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; } } });
-  });
 
   /* ---------- WORK: cards stack and recede ---------- */
   mm.add('(min-width: 901px)', function () {

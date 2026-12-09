@@ -1,181 +1,412 @@
 [
   {
-    "key": "ai-chatbots-assistants", "slug": "ai-chatbots", "short": "AI chatbots",
-    "name": "AI chatbots and assistants",
-    "title": "AI Chatbot Development Company in India | HelpLaunch",
-    "desc": "Custom AI chatbots for your website, app and WhatsApp that answer from your own documents, with sources. Built, launched and maintained by HelpLaunch.",
-    "line": "Assistants that answer from your own documents, and show where each answer came from.",
-    "intro": "A generic chatbot guesses. Ours read your documents, policies, product data and past answers, then reply in plain language with a link to the source. We build them for websites, apps, WhatsApp and internal teams, and we test every release against a fixed set of real questions before it goes live.",
-    "builds": [
-      ["Website and app chatbots", "Answer product, pricing and booking questions, capture the lead and hand over to a person when needed."],
-      ["Knowledge assistants", "Search lakhs of documents and answer with the exact passage linked, for teams and for customers."],
-      ["Document review", "Read contracts, statements and filings, run your checklist and list what needs a human look."],
-      ["Translation and extraction", "Pull fields out of scans and PDFs, or translate whole documents with the layout kept."],
-      ["Private deployments", "Your own instance with user roles and audit logs, so your data stays with you."]
-    ],
-    "faqs": [
-      ["Will the chatbot make things up?", "We ground every answer in your own content and show the source next to it. If the assistant cannot find support for an answer, it says so and offers a person instead. Each release is scored against a question bank before it ships."],
-      ["Can it work on WhatsApp as well as our website?", "Yes. The same assistant can answer on your website, inside your app and on WhatsApp, with one place to update what it knows."],
-      ["Where is our data stored?", "On infrastructure we set up for you. For sensitive work we deploy a private instance with its own access controls and audit log."],
-      ["How long does a first version take?", "We agree scope and a timeline on the first call. You see a working version early and a demo every week after that."]
-    ]
-  },
-  {
-    "key": "whatsapp-automation", "slug": "whatsapp-chatbots-automation", "short": "WhatsApp automation",
-    "name": "WhatsApp chatbots and automation",
-    "title": "WhatsApp Chatbot & Business API Automation in India | HelpLaunch",
-    "desc": "WhatsApp chatbots, campaigns and shared inboxes on the official WhatsApp Business Platform, connected to your CRM, payments and stock. Built by HelpLaunch.",
-    "line": "Bots, campaigns and a shared inbox on the official WhatsApp Business Platform.",
-    "intro": "Most of your customers already message you on WhatsApp. We build on the official WhatsApp Business Platform so those chats can check stock, take bookings, send payment links and follow up on their own, and so your team can step into any conversation. Built-in auto-replies cover the basics; we connect WhatsApp to the systems behind your business.",
-    "builds": [
-      ["WhatsApp chatbots", "Answer questions, qualify leads, book visits and collect documents around the clock."],
-      ["Campaigns that react", "Send approved templates and branch on every reply, a button, any text or silence."],
-      ["Payments and checkout", "A personal payment link a few seconds after someone says yes."],
-      ["Shared team inbox", "Every chat in one place, with handover from bot to person and back."],
-      ["Opt-out and consent handling", "Stop requests in any wording end every campaign for that person, automatically."]
-    ],
-    "faqs": [
-      ["Do we need the WhatsApp Business API?", "For bots, campaigns and a shared inbox, yes. We set up the official WhatsApp Business Platform account, verify your number and get your message templates approved."],
-      ["Who pays Meta's message charges?", "Meta bills conversation charges directly to your WhatsApp Business account. We help you plan campaigns so you only pay for messages that matter."],
-      ["Can our team reply inside the same chat?", "Yes. A shared inbox lets anyone on your team take over a conversation, and the bot steps back until they hand it back."],
-      ["How fast can campaigns send?", "Our campaign system has sustained 20 messages a second, with peaks of 42, while reacting to replies in about 4 seconds."]
-    ]
-  },
-  {
-    "key": "ai-agents-automation", "slug": "ai-agents-workflow-automation", "short": "AI agents",
-    "name": "AI agents and workflow automation",
-    "title": "AI Agents & Workflow Automation for Businesses | HelpLaunch",
-    "desc": "AI agents that run your repeated work end to end: reports, follow-ups, content, document checks. One human approval step, fixed budgets, full logs.",
-    "line": "Repeated work, run by software, with a person signing off where it matters.",
-    "intro": "If your team does the same multi-step task every week, an AI agent can do most of it. We map the process with the people who do it today, build the pipeline, and leave one clear checkpoint where a person approves. Agents run on a schedule, a new document, an email or a form, within hard spending limits and with a log of every step.",
-    "builds": [
-      ["Process automation", "Turn a new circular, order or enquiry into the note, task or reply your team would write."],
-      ["Content pipelines", "From a one-line request to a finished post, carousel or reel on your brand system."],
-      ["Self-running operations", "Agents that publish, post and report daily within rules and budgets you set."],
-      ["Back-office helpers", "Reconcile statements, match invoices and prepare drafts for review."],
-      ["Personal assistants", "A private assistant with its own inbox and budget that asks before it acts."]
-    ],
-    "faqs": [
-      ["Will an agent act without anyone checking?", "Only where you allow it. Most of our pipelines have one human checkpoint before anything leaves the building, and every action is logged."],
-      ["What does an agent cost to run?", "Running costs depend on volume and are capped. Our agents work inside a hard monthly budget that you set."],
-      ["Which tasks are worth automating first?", "The ones done often, by rule, with a clear finished result. We map your workflows with your team and start with the one that saves the most hours."]
-    ]
-  },
-  {
-    "key": "ai-voice-calling", "slug": "ai-voice-agents", "short": "AI voice agents",
-    "name": "AI voice calling agents",
-    "title": "AI Voice Calling Agents in Hindi & English | HelpLaunch",
-    "desc": "AI voice agents that call and answer in Hindi and English from your own numbers. Qualify leads, book follow-ups and log every call. Designed by HelpLaunch.",
-    "line": "Outbound and inbound calls in Hindi and English, without a call centre.",
-    "intro": "Voice agents can make the first call, answer the common questions and book a time with your team. We design them to speak Hindi and English from your own numbers, transcribe and score every call, and pass warm leads into your CRM with the context attached.",
-    "builds": [
-      ["Lead qualification calls", "Call a list, check interest and fit, and book a follow-up."],
-      ["Inbound answering", "Answer common questions after hours and route the rest."],
-      ["Reminders and renewals", "Calls that confirm, remind and collect a yes or no."],
-      ["Call analytics", "Transcripts, scores and outcomes for every call in one dashboard."]
-    ],
-    "faqs": [
-      ["Which languages are supported?", "Our designs use Hindi and English, including the mix of both that most callers use."],
-      ["What does a call minute cost?", "In our recent design the all-in cost was modelled at about ₹5 to ₹8.50 a minute. We confirm costs for your volume in a pilot."],
-      ["Can we start small?", "Yes. We usually suggest a pilot with a small list and a fixed number of call minutes before scaling up."]
-    ]
-  },
-  {
-    "key": "web-mobile-apps", "slug": "web-mobile-app-development", "short": "Web and mobile apps",
-    "name": "Web and mobile app development",
-    "title": "Web & Mobile App Development Company in India | HelpLaunch",
-    "desc": "Custom web apps, iOS and Android apps, portals and SaaS products, built with weekly demos and launched by HelpLaunch. From first screen to app store.",
-    "line": "Web apps, iOS and Android apps, portals and SaaS products, from first screen to app store.",
-    "intro": "We build the product, not just the screens. That means the web app, the mobile apps, the admin panel, sign-in, payments and GST invoices, alerts and the cloud it runs on. You see a demo every week, and when it launches we stay on to fix, measure and improve it.",
-    "builds": [
-      ["Web applications", "Customer portals, internal tools and SaaS products on modern, fast stacks."],
-      ["iOS and Android apps", "Native-feel apps with push alerts, published on both stores."],
-      ["Client portals", "Let your customers sign in, track progress and download documents themselves."],
-      ["Payments and billing", "UPI and card checkout, subscriptions, packs and automatic GST invoices."],
-      ["Admin and back office", "The panel your team uses to run the product every day."]
-    ],
-    "faqs": [
-      ["Do you build both web and mobile?", "Yes. Several of our products ship as a web app plus iOS and Android apps sharing one back end."],
-      ["Who owns the code?", "You do. We hand over the code, the cloud accounts and the documentation."],
-      ["What happens after launch?", "We stay on for fixes, monitoring and improvements, and we can help you get users through SEO, WhatsApp and campaigns."]
-    ]
-  },
-  {
-    "key": "data-scraping", "slug": "data-scraping-pipelines", "short": "Data scraping",
-    "name": "Data scraping and pipelines",
-    "title": "Web Scraping & Data Pipeline Development | HelpLaunch",
-    "desc": "Reliable scrapers and data pipelines for public records, portals and marketplaces. 135+ scrapers built across about 120 websites. Alerts, search and dashboards.",
-    "line": "Reliable scrapers that turn slow public websites into clean, searchable data.",
-    "intro": "Courts, regulators, registries and marketplaces publish valuable data on slow, awkward websites. We build scrapers that visit each source on a schedule, save every new record and document, and feed your search, alerts and dashboards. We have built more than 135 of them across about 120 websites.",
-    "builds": [
-      ["Source monitors", "Watch websites for new orders, notices, listings or prices and alert the same day."],
-      ["On-demand lookups", "Fetch a case, company or record status the moment a user asks."],
-      ["Document fetching", "Download official documents in bulk, including portals behind a login."],
-      ["Data pipelines", "Clean, de-duplicate and load the data where your team and product can use it."]
-    ],
-    "faqs": [
-      ["How do you handle websites that change?", "Each scraper is monitored. When a source changes its layout, we get an alert and fix the scraper, usually before anyone notices missing data."],
-      ["Which sources do you scrape?", "Public sources and portals you have the right to access, such as court, regulator and company registry websites. We do not scrape behind other people's logins."],
-      ["Can the data feed our app?", "Yes. Scraped data goes into your database, search, alerts or dashboards, whichever your product needs."]
-    ]
-  },
-  {
-    "key": "dashboards-growth", "slug": "dashboards-analytics", "short": "Dashboards and growth",
-    "name": "Dashboards, analytics and growth systems",
-    "title": "Business Dashboards, Analytics & Growth Systems | HelpLaunch",
-    "desc": "Command-centre dashboards, revenue and campaign analytics, forecasting models and growth engines that trace every sale to its source. Built by HelpLaunch.",
-    "line": "One screen for your whole business, and systems that trace every sale to its source.",
-    "intro": "Numbers scattered across tools are hard to act on. We pull revenue, users, campaigns and operations into one dashboard where every number shows its definition and how fresh it is. Then we build the growth side: the right message on the right channel, ad spend checks and forecasts that state the odds.",
-    "builds": [
-      ["Command-centre dashboards", "Revenue, users, marketing and tech health on one screen."],
-      ["Growth engines", "Pick each customer's next message and channel, with consent and caps built in."],
-      ["Attribution", "Trace every sale back to the link, campaign or channel that brought it."],
-      ["Forecasts and models", "Targets with real probabilities attached, updated weekly."],
-      ["Ledgers from paper", "Turn years of statements and passbooks into clean, party-wise ledgers."]
-    ],
-    "faqs": [
-      ["Which tools can you connect?", "Most: your database, payment gateway, GA4, ad accounts, CRM and WhatsApp. If a tool has an export or an API, we can bring it in."],
-      ["Can we trust the numbers?", "Every metric carries its definition and the time it was last updated, so teams argue about decisions, not data."],
-      ["Do you set up GA4 and conversion tracking?", "Yes, including form, call and WhatsApp click conversions."]
-    ]
-  },
-  {
-    "key": "security-cloud-private-ai", "slug": "security-cloud-audits", "short": "Security and cloud",
-    "name": "Security, cloud and private AI",
-    "title": "Security Audits, Cloud Cost Reviews & Private AI | HelpLaunch",
-    "desc": "Code and cloud security audits, secret rotation, AWS cost reviews and private AI deployments for software companies. Critical fixes on day one.",
-    "line": "Find the holes before anyone else does, and stop paying for cloud you do not use.",
-    "intro": "Inherited code and fast-growing products collect risks: login shortcuts, unsigned payment webhooks, keys in config files and servers nobody resized. We review code and infrastructure, fix the critical items first, and look at cloud spend line by line. For AI products, we set up private instances so customer data stays separate.",
-    "builds": [
-      ["Code security reviews", "Login flows, payment webhooks, exposed keys and open endpoints."],
-      ["Secret rotation", "Move keys out of code and config into a proper secrets manager."],
-      ["Cloud cost reviews", "Find oversized and idle resources; one recent review found ₹35,000 to ₹1 lakh a month."],
-      ["Private AI instances", "A locked-down copy of your AI product for each enterprise customer, with audit logs."]
-    ],
-    "faqs": [
-      ["Can you audit code we did not write?", "Yes. Many of our audits are of inherited code. We report findings by risk and fix the critical ones first."],
-      ["Will an audit disrupt our product?", "No. We review code and configuration and agree any changes with you before they go live."],
-      ["Do you work with AWS?", "Yes, AWS is where most of our cloud reviews and deployments run."]
-    ]
-  },
-  {
-    "key": "websites-seo", "slug": "website-design-seo", "short": "Websites and SEO",
+    "key": "websites-seo",
+    "slug": "website-design-seo",
+    "short": "Websites and SEO",
     "name": "Websites, SEO and Google visibility",
     "title": "Website Design, SEO & Google Business Profile in India | HelpLaunch",
     "desc": "Fast, mobile-first websites, SEO and Google Business Profile setup for Indian businesses. Get found on Google and turn visits into enquiries. Free audit.",
     "line": "Fast websites, SEO and a Google profile that bring in enquiries.",
     "intro": "This is where HelpLaunch started, and it is still how most customers find a business. We design fast, mobile-first websites, set them up properly for search, and fill in your Google Business Profile so you show up on Maps. Every project starts with a free audit of what you have today.",
     "builds": [
-      ["Website design and development", "Mobile-first sites with clear paths to call, WhatsApp or book."],
-      ["SEO", "Page titles, structure, speed, schema and content that match what customers search."],
-      ["Google Business Profile", "Categories, hours, photos, services and reviews set up to show on Maps."],
-      ["Landing pages", "Pages for campaigns and launches, measured from click to enquiry."],
-      ["Social creatives", "Posts and reels in your brand style, made at a steady pace."]
+      [
+        "Website design and development",
+        "Mobile-first sites with clear paths to call, WhatsApp or book."
+      ],
+      [
+        "SEO",
+        "Page titles, structure, speed, schema and content that match what customers search."
+      ],
+      [
+        "Google Business Profile",
+        "Categories, hours, photos, services and reviews set up to show on Maps."
+      ],
+      [
+        "Landing pages",
+        "Pages for campaigns and launches, measured from click to enquiry."
+      ],
+      [
+        "Social creatives",
+        "Posts and reels in your brand style, made at a steady pace."
+      ]
     ],
     "faqs": [
-      ["Is the website audit really free?", "Yes. Send your website and we will reply with specific findings on speed, SEO and usability. There is no obligation."],
-      ["How long does a new website take?", "A focused business website usually goes live within a couple of weeks of receiving your content."],
-      ["Do you help with Google Maps listings?", "Yes. We set up and optimise your Google Business Profile, including categories, services, hours and photos."]
+      [
+        "Is the website audit really free?",
+        "Yes. Send your website and we will reply with specific findings on speed, SEO and usability. There is no obligation."
+      ],
+      [
+        "How long does a new website take?",
+        "A focused business website usually goes live within a couple of weeks of receiving your content."
+      ],
+      [
+        "Do you help with Google Maps listings?",
+        "Yes. We set up and optimise your Google Business Profile, including categories, services, hours and photos."
+      ]
+    ]
+  },
+  {
+    "key": "whatsapp-automation",
+    "slug": "whatsapp-chatbots-automation",
+    "short": "WhatsApp automation",
+    "name": "WhatsApp chatbots and automation",
+    "title": "WhatsApp Chatbot & Business API Automation in India | HelpLaunch",
+    "desc": "WhatsApp chatbots, campaigns and shared inboxes on the official WhatsApp Business Platform, connected to your CRM, payments and stock. Built by HelpLaunch.",
+    "line": "Bots, campaigns and a shared inbox on the official WhatsApp Business Platform.",
+    "intro": "Most of your customers already message you on WhatsApp. We build on the official WhatsApp Business Platform so those chats can check stock, take bookings, send payment links and follow up on their own, and so your team can step into any conversation. Built-in auto-replies cover the basics; we connect WhatsApp to the systems behind your business.",
+    "builds": [
+      [
+        "WhatsApp chatbots",
+        "Answer questions, qualify leads, book visits and collect documents around the clock."
+      ],
+      [
+        "Campaigns that react",
+        "Send approved templates and branch on every reply, a button, any text or silence."
+      ],
+      [
+        "Payments and checkout",
+        "A personal payment link a few seconds after someone says yes."
+      ],
+      [
+        "Shared team inbox",
+        "Every chat in one place, with handover from bot to person and back."
+      ],
+      [
+        "Opt-out and consent handling",
+        "Stop requests in any wording end every campaign for that person, automatically."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do we need the WhatsApp Business API?",
+        "For bots, campaigns and a shared inbox, yes. We set up the official WhatsApp Business Platform account, verify your number and get your message templates approved."
+      ],
+      [
+        "Who pays Meta's message charges?",
+        "Meta bills conversation charges directly to your WhatsApp Business account. We help you plan campaigns so you only pay for messages that matter."
+      ],
+      [
+        "Can our team reply inside the same chat?",
+        "Yes. A shared inbox lets anyone on your team take over a conversation, and the bot steps back until they hand it back."
+      ],
+      [
+        "How fast can campaigns send?",
+        "Our campaign system has sustained 20 messages a second, with peaks of 42, while reacting to replies in about 4 seconds."
+      ]
+    ]
+  },
+  {
+    "key": "ai-chatbots-assistants",
+    "slug": "ai-chatbots",
+    "short": "AI chatbots",
+    "name": "AI chatbots and assistants",
+    "title": "AI Chatbot Development Company in India | HelpLaunch",
+    "desc": "Custom AI chatbots for your website, app and WhatsApp that answer from your own documents, with sources. Built, launched and maintained by HelpLaunch.",
+    "line": "Assistants that answer from your own documents, and show where each answer came from.",
+    "intro": "A generic chatbot guesses. Ours read your documents, policies, product data and past answers, then reply in plain language with a link to the source. We build them for websites, apps, WhatsApp and internal teams, and we test every release against a fixed set of real questions before it goes live.",
+    "builds": [
+      [
+        "Website and app chatbots",
+        "Answer product, pricing and booking questions, capture the lead and hand over to a person when needed."
+      ],
+      [
+        "Knowledge assistants",
+        "Search lakhs of documents and answer with the exact passage linked, for teams and for customers."
+      ],
+      [
+        "Document review",
+        "Read contracts, statements and filings, run your checklist and list what needs a human look."
+      ],
+      [
+        "Translation and extraction",
+        "Pull fields out of scans and PDFs, or translate whole documents with the layout kept."
+      ],
+      [
+        "Private deployments",
+        "Your own instance with user roles and audit logs, so your data stays with you."
+      ]
+    ],
+    "faqs": [
+      [
+        "Will the chatbot make things up?",
+        "We ground every answer in your own content and show the source next to it. If the assistant cannot find support for an answer, it says so and offers a person instead. Each release is scored against a question bank before it ships."
+      ],
+      [
+        "Can it work on WhatsApp as well as our website?",
+        "Yes. The same assistant can answer on your website, inside your app and on WhatsApp, with one place to update what it knows."
+      ],
+      [
+        "Where is our data stored?",
+        "On infrastructure we set up for you. For sensitive work we deploy a private instance with its own access controls and audit log."
+      ],
+      [
+        "How long does a first version take?",
+        "We agree scope and a timeline on the first call. You see a working version early and a demo every week after that."
+      ]
+    ]
+  },
+  {
+    "key": "web-mobile-apps",
+    "slug": "web-mobile-app-development",
+    "short": "Web and mobile apps",
+    "name": "Web and mobile app development",
+    "title": "Web & Mobile App Development Company in India | HelpLaunch",
+    "desc": "Custom web apps, iOS and Android apps, portals and SaaS products, built with weekly demos and launched by HelpLaunch. From first screen to app store.",
+    "line": "Web apps, iOS and Android apps, portals and SaaS products, from first screen to app store.",
+    "intro": "We build the product, not just the screens. That means the web app, the mobile apps, the admin panel, sign-in, payments and GST invoices, alerts and the cloud it runs on. You see a demo every week, and when it launches we stay on to fix, measure and improve it.",
+    "builds": [
+      [
+        "Web applications",
+        "Customer portals, internal tools and SaaS products on modern, fast stacks."
+      ],
+      [
+        "iOS and Android apps",
+        "Native-feel apps with push alerts, published on both stores."
+      ],
+      [
+        "Client portals",
+        "Let your customers sign in, track progress and download documents themselves."
+      ],
+      [
+        "Payments and billing",
+        "UPI and card checkout, subscriptions, packs and automatic GST invoices."
+      ],
+      [
+        "Admin and back office",
+        "The panel your team uses to run the product every day."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do you build both web and mobile?",
+        "Yes. Several of our products ship as a web app plus iOS and Android apps sharing one back end."
+      ],
+      [
+        "Who owns the code?",
+        "You do. We hand over the code, the cloud accounts and the documentation."
+      ],
+      [
+        "What happens after launch?",
+        "We stay on for fixes, monitoring and improvements, and we can help you get users through SEO, WhatsApp and campaigns."
+      ]
+    ]
+  },
+  {
+    "key": "ai-agents-automation",
+    "slug": "ai-agents-workflow-automation",
+    "short": "AI agents",
+    "name": "AI agents and workflow automation",
+    "title": "AI Agents & Workflow Automation for Businesses | HelpLaunch",
+    "desc": "AI agents that run your repeated work end to end: reports, follow-ups, content, document checks. One human approval step, fixed budgets, full logs.",
+    "line": "Repeated work, run by software, with a person signing off where it matters.",
+    "intro": "If your team does the same multi-step task every week, an AI agent can do most of it. We map the process with the people who do it today, build the pipeline, and leave one clear checkpoint where a person approves. Agents run on a schedule, a new document, an email or a form, within hard spending limits and with a log of every step.",
+    "builds": [
+      [
+        "Process automation",
+        "Turn a new circular, order or enquiry into the note, task or reply your team would write."
+      ],
+      [
+        "Content pipelines",
+        "From a one-line request to a finished post, carousel or reel on your brand system."
+      ],
+      [
+        "Self-running operations",
+        "Agents that publish, post and report daily within rules and budgets you set."
+      ],
+      [
+        "Back-office helpers",
+        "Reconcile statements, match invoices and prepare drafts for review."
+      ],
+      [
+        "Personal assistants",
+        "A private assistant with its own inbox and budget that asks before it acts."
+      ]
+    ],
+    "faqs": [
+      [
+        "Will an agent act without anyone checking?",
+        "Only where you allow it. Most of our pipelines have one human checkpoint before anything leaves the building, and every action is logged."
+      ],
+      [
+        "What does an agent cost to run?",
+        "Running costs depend on volume and are capped. Our agents work inside a hard monthly budget that you set."
+      ],
+      [
+        "Which tasks are worth automating first?",
+        "The ones done often, by rule, with a clear finished result. We map your workflows with your team and start with the one that saves the most hours."
+      ]
+    ]
+  },
+  {
+    "key": "dashboards-growth",
+    "slug": "dashboards-analytics",
+    "short": "Dashboards and growth",
+    "name": "Dashboards, analytics and growth systems",
+    "title": "Business Dashboards, Analytics & Growth Systems | HelpLaunch",
+    "desc": "Command-centre dashboards, revenue and campaign analytics, forecasting models and growth engines that trace every sale to its source. Built by HelpLaunch.",
+    "line": "One screen for your whole business, and systems that trace every sale to its source.",
+    "intro": "Numbers scattered across tools are hard to act on. We pull revenue, users, campaigns and operations into one dashboard where every number shows its definition and how fresh it is. Then we build the growth side: the right message on the right channel, ad spend checks and forecasts that state the odds.",
+    "builds": [
+      [
+        "Command-centre dashboards",
+        "Revenue, users, marketing and tech health on one screen."
+      ],
+      [
+        "Growth engines",
+        "Pick each customer's next message and channel, with consent and caps built in."
+      ],
+      [
+        "Attribution",
+        "Trace every sale back to the link, campaign or channel that brought it."
+      ],
+      [
+        "Forecasts and models",
+        "Targets with real probabilities attached, updated weekly."
+      ],
+      [
+        "Ledgers from paper",
+        "Turn years of statements and passbooks into clean, party-wise ledgers."
+      ]
+    ],
+    "faqs": [
+      [
+        "Which tools can you connect?",
+        "Most: your database, payment gateway, GA4, ad accounts, CRM and WhatsApp. If a tool has an export or an API, we can bring it in."
+      ],
+      [
+        "Can we trust the numbers?",
+        "Every metric carries its definition and the time it was last updated, so teams argue about decisions, not data."
+      ],
+      [
+        "Do you set up GA4 and conversion tracking?",
+        "Yes, including form, call and WhatsApp click conversions."
+      ]
+    ]
+  },
+  {
+    "key": "ai-voice-calling",
+    "slug": "ai-voice-agents",
+    "short": "AI voice agents",
+    "name": "AI voice calling agents",
+    "title": "AI Voice Calling Agents in Hindi & English | HelpLaunch",
+    "desc": "AI voice agents that call and answer in Hindi and English from your own numbers. Qualify leads, book follow-ups and log every call. Designed by HelpLaunch.",
+    "line": "Outbound and inbound calls in Hindi and English, without a call centre.",
+    "intro": "Voice agents can make the first call, answer the common questions and book a time with your team. We design them to speak Hindi and English from your own numbers, transcribe and score every call, and pass warm leads into your CRM with the context attached.",
+    "builds": [
+      [
+        "Lead qualification calls",
+        "Call a list, check interest and fit, and book a follow-up."
+      ],
+      [
+        "Inbound answering",
+        "Answer common questions after hours and route the rest."
+      ],
+      [
+        "Reminders and renewals",
+        "Calls that confirm, remind and collect a yes or no."
+      ],
+      [
+        "Call analytics",
+        "Transcripts, scores and outcomes for every call in one dashboard."
+      ]
+    ],
+    "faqs": [
+      [
+        "Which languages are supported?",
+        "Our designs use Hindi and English, including the mix of both that most callers use."
+      ],
+      [
+        "What does a call minute cost?",
+        "In our recent design the all-in cost was modelled at about ₹5 to ₹8.50 a minute. We confirm costs for your volume in a pilot."
+      ],
+      [
+        "Can we start small?",
+        "Yes. We usually suggest a pilot with a small list and a fixed number of call minutes before scaling up."
+      ]
+    ]
+  },
+  {
+    "key": "data-scraping",
+    "slug": "data-scraping-pipelines",
+    "short": "Data scraping",
+    "name": "Data scraping and pipelines",
+    "title": "Web Scraping & Data Pipeline Development | HelpLaunch",
+    "desc": "Reliable scrapers and data pipelines for public records, portals and marketplaces. 135+ scrapers built across about 120 websites. Alerts, search and dashboards.",
+    "line": "Reliable scrapers that turn slow public websites into clean, searchable data.",
+    "intro": "Courts, regulators, registries and marketplaces publish valuable data on slow, awkward websites. We build scrapers that visit each source on a schedule, save every new record and document, and feed your search, alerts and dashboards. We have built more than 135 of them across about 120 websites.",
+    "builds": [
+      [
+        "Source monitors",
+        "Watch websites for new orders, notices, listings or prices and alert the same day."
+      ],
+      [
+        "On-demand lookups",
+        "Fetch a case, company or record status the moment a user asks."
+      ],
+      [
+        "Document fetching",
+        "Download official documents in bulk, including portals behind a login."
+      ],
+      [
+        "Data pipelines",
+        "Clean, de-duplicate and load the data where your team and product can use it."
+      ]
+    ],
+    "faqs": [
+      [
+        "How do you handle websites that change?",
+        "Each scraper is monitored. When a source changes its layout, we get an alert and fix the scraper, usually before anyone notices missing data."
+      ],
+      [
+        "Which sources do you scrape?",
+        "Public sources and portals you have the right to access, such as court, regulator and company registry websites. We do not scrape behind other people's logins."
+      ],
+      [
+        "Can the data feed our app?",
+        "Yes. Scraped data goes into your database, search, alerts or dashboards, whichever your product needs."
+      ]
+    ]
+  },
+  {
+    "key": "security-cloud-private-ai",
+    "slug": "security-cloud-audits",
+    "short": "Security and cloud",
+    "name": "Security, cloud and private AI",
+    "title": "Security Audits, Cloud Cost Reviews & Private AI | HelpLaunch",
+    "desc": "Code and cloud security audits, secret rotation, AWS cost reviews and private AI deployments for software companies. Critical fixes on day one.",
+    "line": "Find the holes before anyone else does, and stop paying for cloud you do not use.",
+    "intro": "Inherited code and fast-growing products collect risks: login shortcuts, unsigned payment webhooks, keys in config files and servers nobody resized. We review code and infrastructure, fix the critical items first, and look at cloud spend line by line. For AI products, we set up private instances so customer data stays separate.",
+    "builds": [
+      [
+        "Code security reviews",
+        "Login flows, payment webhooks, exposed keys and open endpoints."
+      ],
+      [
+        "Secret rotation",
+        "Move keys out of code and config into a proper secrets manager."
+      ],
+      [
+        "Cloud cost reviews",
+        "Find oversized and idle resources; one recent review found ₹35,000 to ₹1 lakh a month."
+      ],
+      [
+        "Private AI instances",
+        "A locked-down copy of your AI product for each enterprise customer, with audit logs."
+      ]
+    ],
+    "faqs": [
+      [
+        "Can you audit code we did not write?",
+        "Yes. Many of our audits are of inherited code. We report findings by risk and fix the critical ones first."
+      ],
+      [
+        "Will an audit disrupt our product?",
+        "No. We review code and configuration and agree any changes with you before they go live."
+      ],
+      [
+        "Do you work with AWS?",
+        "Yes, AWS is where most of our cloud reviews and deployments run."
+      ]
     ]
   }
 ]

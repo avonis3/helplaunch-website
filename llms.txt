@@ -5,15 +5,15 @@
 Contact: WhatsApp or call +91 82916 49511, info@helplaunch.in, https://www.helplaunch.in/contact/
 
 ## Services
-- [AI chatbots and assistants](https://www.helplaunch.in/services/ai-chatbots/): Assistants that answer from your own documents, and show where each answer came from.
-- [WhatsApp chatbots and automation](https://www.helplaunch.in/services/whatsapp-chatbots-automation/): Bots, campaigns and a shared inbox on the official WhatsApp Business Platform.
-- [AI agents and workflow automation](https://www.helplaunch.in/services/ai-agents-workflow-automation/): Repeated work, run by software, with a person signing off where it matters.
-- [AI voice calling agents](https://www.helplaunch.in/services/ai-voice-agents/): Outbound and inbound calls in Hindi and English, without a call centre.
-- [Web and mobile app development](https://www.helplaunch.in/services/web-mobile-app-development/): Web apps, iOS and Android apps, portals and SaaS products, from first screen to app store.
-- [Data scraping and pipelines](https://www.helplaunch.in/services/data-scraping-pipelines/): Reliable scrapers that turn slow public websites into clean, searchable data.
-- [Dashboards, analytics and growth systems](https://www.helplaunch.in/services/dashboards-analytics/): One screen for your whole business, and systems that trace every sale to its source.
-- [Security, cloud and private AI](https://www.helplaunch.in/services/security-cloud-audits/): Find the holes before anyone else does, and stop paying for cloud you do not use.
 - [Websites, SEO and Google visibility](https://www.helplaunch.in/services/website-design-seo/): Fast websites, SEO and a Google profile that bring in enquiries.
+- [WhatsApp chatbots and automation](https://www.helplaunch.in/services/whatsapp-chatbots-automation/): Bots, campaigns and a shared inbox on the official WhatsApp Business Platform.
+- [AI chatbots and assistants](https://www.helplaunch.in/services/ai-chatbots/): Assistants that answer from your own documents, and show where each answer came from.
+- [Web and mobile app development](https://www.helplaunch.in/services/web-mobile-app-development/): Web apps, iOS and Android apps, portals and SaaS products, from first screen to app store.
+- [AI agents and workflow automation](https://www.helplaunch.in/services/ai-agents-workflow-automation/): Repeated work, run by software, with a person signing off where it matters.
+- [Dashboards, analytics and growth systems](https://www.helplaunch.in/services/dashboards-analytics/): One screen for your whole business, and systems that trace every sale to its source.
+- [AI voice calling agents](https://www.helplaunch.in/services/ai-voice-agents/): Outbound and inbound calls in Hindi and English, without a call centre.
+- [Data scraping and pipelines](https://www.helplaunch.in/services/data-scraping-pipelines/): Reliable scrapers that turn slow public websites into clean, searchable data.
+- [Security, cloud and private AI](https://www.helplaunch.in/services/security-cloud-audits/): Find the holes before anyone else does, and stop paying for cloud you do not use.
 
 ## Work (clients described by sector)
 - [Credit analysis platform](https://www.helplaunch.in/work/credit-analysis-platform/) (Lending, In build): A borrower's finances, read and scored in one sheet.
