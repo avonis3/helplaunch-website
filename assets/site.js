@@ -1,173 +1,167 @@
-/* HelpLaunch — site behaviour. Content is fully visible without JS; motion is layered on top. */
+/* HelpLaunch, shopfront design. No libraries. Content is readable without JS. */
 (function () {
-  var root = document.documentElement;
-  root.classList.remove('no-js'); root.classList.add('js');
+  var root = document.documentElement, $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = { get: function (k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
 
-  // header + mobile menu
-  var hd = document.querySelector('.hd');
-  var onScroll = function () { hd && hd.classList.toggle('solid', window.scrollY > 20); };
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-  var burger = document.querySelector('.burger'), nav = document.querySelector('.hd nav');
-  if (burger) burger.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-    if (open) hd.classList.add('solid');
-  });
-
-  // work filters (/work/)
-  var fbtns = document.querySelectorAll('.filters button');
-  fbtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      var f = b.dataset.f;
-      document.querySelectorAll('.grid-cards .pcard').forEach(function (c) {
-        c.hidden = !(f === 'all' || (' ' + c.dataset.s + ' ').indexOf(' ' + f + ' ') > -1);
-      });
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    });
-  });
-
-  // analytics events (GA4; no personal data is sent)
-  var track = function (name, params) { if (window.gtag) window.gtag('event', name, params || {}); };
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a) return;
-    var h = a.getAttribute('href'), where = { page_path: location.pathname };
-    if (h.indexOf('https://wa.me/') === 0) track('whatsapp_click', where);
-    else if (h.indexOf('tel:') === 0) track('phone_click', where);
-    else if (h.indexOf('mailto:') === 0) track('email_click', where);
-  });
-
-  // contact form → Formspree
-  var form = document.querySelector('form[data-formspree]');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = form.querySelector('.fmsg'), btn = form.querySelector('button[type=submit]');
-    var svcSel = form.querySelector('select'), svcVal = svcSel ? svcSel.value : '';
-    btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw 0;
-        track('generate_lead', { form_name: 'contact', service: svcVal });
-        form.reset(); msg.className = 'fmsg ok';
-        msg.textContent = 'Sent. We will reply within one working day, usually on WhatsApp.';
-      })
-      .catch(function () {
-        msg.className = 'fmsg err';
-        msg.textContent = 'That did not go through. Please message us on WhatsApp at +91 82916 49511 or email info@helplaunch.in.';
-      })
-      .finally(function () { btn.disabled = false; btn.firstChild.textContent = 'Send project details '; });
-  });
-
-  // contact: arriving from "Get a free audit" preselects it
-  if (location.hash === '#audit') {
-    var sel = document.querySelector('#f-what');
-    if (sel) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === 'Free website audit') sel.selectedIndex = i;
-  }
-  // before/after sliders
-  document.querySelectorAll('.cmp input').forEach(function (r) {
-    var box = r.closest('.cmp');
-    r.addEventListener('input', function () { box.style.setProperty('--p', r.value + '%'); });
-  });
-  // services sideways scroll buttons
-  var sc = document.querySelector('.svc-scroll');
-  document.querySelectorAll('.svc-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var card = sc.querySelector('.svc'); var step = card ? card.offsetWidth + 22 : 400;
-      sc.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
-    });
-  });
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !window.gsap || !window.ScrollTrigger) { root.classList.add('reduced'); return; }
-  gsap.registerPlugin(ScrollTrigger);
-
-  // smooth scroll
-  if (window.Lenis) {
-    var lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var t = document.querySelector(a.getAttribute('href'));
-        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); }
-      });
-    });
+  /* menu */
+  var burger = $('.burger'), nav = $('#nav');
+  if (burger) {
+    var setNav = function (o) { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.textContent = o ? 'Close' : 'Menu'; };
+    burger.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); burger.focus(); } });
   }
 
-  var mm = gsap.matchMedia();
+  /* the visitor's business name, painted everywhere it appears */
+  var board = $('#nm'), WA = 'https://wa.me/918291649511?text=';
+  var measure = document.createElement('canvas').getContext('2d');
+  function fit() {
+    if (!board) return;
+    var t = board.value || board.placeholder;
+    measure.font = '800 100px "Anek Latin", "Anek Devanagari", sans-serif';
+    var w = measure.measureText(t).width * 1.16; // wide cut is wider than the canvas default
+    board.style.setProperty('--fs', Math.max(16, Math.min(/[\u0900-\u097F]/.test(t) ? 46 : 58, (board.clientWidth - 12) / w * 100)) + 'px');
+  }
+  function paint(name) {
+    name = name.trim();
+    var shown = name || 'Your Business Name';
+    $$('[data-nm]').forEach(function (n) { n.textContent = shown; });
+    var slug = name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+    $$('[data-slug]').forEach(function (n) { n.textContent = slug || 'yourbusiness'; });
+    root.style.setProperty('--nmfs', Math.min(2.4, 42 / Math.max(shown.length, 1)).toFixed(2));
+    var msg = name ? 'Hi HelpLaunch, my business is ' + name + '. Please check how we look online.' : "Hi HelpLaunch, I'd like to discuss a project.";
+    $$('[data-wa]').forEach(function (a) { a.href = WA + encodeURIComponent(msg); });
+    $$('[data-ask]').forEach(function (a) { a.href = WA + encodeURIComponent('Hi HelpLaunch, ' + (name ? 'my business is ' + name + '. ' : '') + a.dataset.ask); });
+    fit();
+  }
+  var saved = store.get('hl-name');
+  if (board) {
+    board.value = saved;
+    board.addEventListener('input', function () { store.set('hl-name', board.value); paint(board.value); clearTimeout(guessing); guessing = setTimeout(guess, 700); });
+    board.addEventListener('keydown', function (e) { if (e.key === 'Enter') { board.blur(); clearTimeout(guessing); guess(); } });
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+  paint(saved);
 
-  /* ---------- HERO STAGE: Website / Google / WhatsApp / Enquiries ---------- */
-  var stage = document.querySelector('.stage');
-  if (stage) {
-    var scenes = stage.querySelectorAll('.scene'), tabs = stage.querySelectorAll('.stage-tabs button'),
-        caps = stage.querySelectorAll('.stage-cap p');
-    var cur = -1, timer = null, play = null;
-    var extra = [
-      function (t) { t.fromTo(stage.querySelector('.wipe'), { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'power2.inOut', delay: .5 }, 0); },
-      function () {}, function () {},
-      function (t) { t.fromTo(stage.querySelectorAll('.tilechart i'), { scaleY: 0 }, { scaleY: 1, stagger: .05, duration: .5 }, .3); }
-    ];
-    var show = function (i) {
-      if (i === cur) return;
-      if (play) play.kill();
-      scenes.forEach(function (s, k) { if (k !== i) gsap.to(s, { autoAlpha: 0, y: -14, duration: .3 }); });
-      gsap.fromTo(scenes[i], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .4, delay: cur < 0 ? 0 : .2 });
-      tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
-      caps.forEach(function (c, k) { gsap.to(c, { autoAlpha: k === i ? 1 : 0, duration: .3 }); });
-      play = gsap.timeline({ delay: cur < 0 ? .4 : .25 });
-      play.fromTo(scenes[i].querySelectorAll('[data-a]'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, stagger: .4, duration: .45 }, 0);
-      extra[i](play);
-      cur = i;
+  /* the shutter drops, the shop changes, the shutter goes up */
+  var shutter = $('.shutter'), busy = 0;
+  function roll(change) {
+    if (!shutter || reduced) { change && change(); return; }
+    clearTimeout(busy);
+    shutter.classList.remove('up'); shutter.classList.add('down');
+    busy = setTimeout(function () { change && change(); shutter.classList.remove('down'); shutter.classList.add('up'); }, 480);
+  }
+  /* once there is a name, ask what kind of business it is, and guess from the name */
+  var guessing = 0, kinds = $('.kinds'), hint = $('.hint'), WORDS = {
+    clinic: /clinic|dental|dentist|hospital|diagnos|patholog|\blab|doctor|\bdr\b|physio|skin|ortho|क्लिनिक|डेंटल|हॉस्पिटल/i,
+    food: /restaurant|cafe|café|dhaba|kitchen|foods?\b|sweet|baker|biryani|thali|catering|hotel|रेस्टोरेंट|ढाबा|मिठाई/i,
+    salon: /salon|saloon|parlou?r|beauty|\bspa\b|hair|makeup|bridal|पार्लर|सैलून|ब्यूटी/i,
+    events: /event|exhibition|expo|stall|decor|wedding|इवेंट/i,
+    store: /hardware|store|shop|mart|traders?|trading|electric|paint|kirana|garment|saree|textile|furniture|mobile|jewel|stationer|medical|pharmacy|दुकान|स्टोर|किराना|ट्रेडर/i };
+  function ask() { if (kinds) { var on = !!board.value.trim(); kinds.hidden = !on; hint.hidden = on; } }
+  function guess() {
+    ask(); var n = board.value.trim();
+    if (!n) { store.set('hl-type', ''); store.set('hl-picked', ''); if (root.dataset.type !== 'any') roll(function () { setType('any'); }); return; }
+    if (store.get('hl-picked')) return;
+    var t = Object.keys(WORDS).filter(function (k) { return WORDS[k].test(n); })[0];
+    if (t && t !== root.dataset.type) { store.set('hl-type', t); roll(function () { setType(t); }); }
+  }
+  /* the per-trade samples wait in templates, so a first visit (and Google) reads only the real page */
+  function unpack() { var ts = $$('template[data-trades]'); ts.forEach(function (t) { t.replaceWith(t.content); }); if (ts.length) paint(store.get('hl-name')); }
+  function setType(t) { if (t !== 'any') unpack(); root.dataset.type = t; $$('.kinds button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); }
+  var savedType = store.get('hl-type'); if (savedType) setType(savedType);
+  if (board) ask();
+  $$('.kinds button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (root.dataset.type === b.dataset.t) return;
+      store.set('hl-type', b.dataset.t); store.set('hl-picked', '1');
+      $$('.kinds button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      roll(function () { setType(b.dataset.t); });
+    });
+  });
+
+  /* scroll: story steps and the closing shutter */
+  var story = $('.story'), close = $('.close'), closeSh = $('.close-sh'), step = -1, ticking = false;
+  function setStep(i) {
+    if (i === step) return; step = i; story.dataset.s = i;
+    $$('.st-t', story).forEach(function (t, k) { t.classList.toggle('on', k === i); });
+    $$('.scr', story).forEach(function (s, k) { s.classList.toggle('on', k === i); s.classList.toggle('was', k < i); });
+  }
+  function onScroll() {
+    ticking = false; var vh = innerHeight;
+    if (story) { var r = story.getBoundingClientRect(), p = -r.top / (r.height - vh); setStep(Math.max(0, Math.min(3, Math.floor(p * 4)))); }
+    if (close && !reduced) { var c = (vh - close.getBoundingClientRect().top) / Math.min(vh, close.offsetHeight); closeSh.style.setProperty('--cl', Math.max(0, Math.min(1, (c - .12) / .7)).toFixed(4)); }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+  if (close) close.addEventListener('focusin', function () { closeSh.style.setProperty('--cl', 1); });
+
+  /* needs: one answer open at a time */
+  var nb = $$('.nd-q button');
+  nb.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var y = b.getBoundingClientRect().top;
+      nb.forEach(function (x) { var on = x === b; x.setAttribute('aria-expanded', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      scrollBy(0, b.getBoundingClientRect().top - y); // keep the tapped choice still when an answer above it closes
+    });
+  });
+
+  /* tabs */
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box);
+    var pick = function (t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
     };
-    var auto = function () { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % scenes.length); }, 6000); };
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); auto(); }); });
-    gsap.set(scenes, { autoAlpha: 0 }); gsap.set(caps, { autoAlpha: 0 });
-    show(0); auto();
-    gsap.from('.hero h1, .hero p.lead, .hero-cta', { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .05 });
-    gsap.from(stage, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', delay: .25 });
-  }
-
-  /* ---------- WORK: cards stack and recede ---------- */
-  mm.add('(min-width: 901px)', function () {
-    var cards = gsap.utils.toArray('.stack .wcard');
-    cards.forEach(function (c, i) {
-      if (i === cards.length - 1) return;
-      gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.92)', ease: 'none',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 120px', scrub: true } });
+    tabs.forEach(function (t, i) {
+      t.tabIndex = i ? -1 : 0;
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
     });
   });
 
-  /* ---------- PROCESS: line draws, steps light up ---------- */
-  var proc = document.querySelector('.proc');
-  if (proc) {
-    var steps = proc.querySelectorAll('.step');
-    gsap.to(proc.querySelector('.proc-line i'), { scaleX: 1, ease: 'none',
-      scrollTrigger: { trigger: proc, start: 'top 75%', end: 'bottom 55%', scrub: true,
-        onUpdate: function (s) { steps.forEach(function (st, i) { st.classList.toggle('on', s.progress >= i / (steps.length - 1) - .02); }); } } });
-  }
+  /* before and after */
+  $$('.cmp input').forEach(function (r) { r.addEventListener('input', function () { r.closest('.cmp').style.setProperty('--p', r.value + '%'); }); });
 
-  /* ---------- HOW WE WORK: vertical timeline fills ---------- */
-  var tlb = document.querySelector('.tl');
-  if (tlb) {
-    var tls = tlb.querySelectorAll('.tl-step');
-    gsap.to(tlb.querySelector('.tl-line i'), { scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: tlb, start: 'top 70%', end: 'bottom 60%', scrub: true,
-        onUpdate: function (st) { tls.forEach(function (x, i) { x.classList.toggle('on', st.progress >= i / (tls.length - 1) - .02); }); } } });
-  }
-
-  /* ---------- HOME: journey cards hop up one after another ---------- */
-  var jsteps = gsap.utils.toArray('.journey .jstep');
-  if (jsteps.length) {
-    var hop = gsap.timeline({ paused: true });
-    jsteps.forEach(function (c, i) {
-      hop.to(c, { y: -26, duration: .32, ease: 'power2.out' }, i * .42)
-         .to(c, { y: 0, duration: .6, ease: 'bounce.out' }, i * .42 + .32);
+  /* work filters */
+  var fb = $$('.filters button');
+  fb.forEach(function (b) {
+    b.addEventListener('click', function () {
+      fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      $$('.cards .card').forEach(function (c) { c.hidden = b.dataset.f !== 'all' && (' ' + c.dataset.s + ' ').indexOf(' ' + b.dataset.f + ' ') < 0; });
     });
-    ScrollTrigger.create({ trigger: '.journey', start: 'top 72%',
-      onEnter: function () { hop.restart(); }, onEnterBack: function () { hop.restart(); } });
-  }
+  });
+  $$('[data-like]').forEach(function (a) { a.addEventListener('click', function () { store.set('hl-like', a.dataset.like); }); });
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  /* analytics: only loaded on helplaunch.in, and never sends personal data */
+  var track = function (n, p) { if (window.gtag) window.gtag('event', n, p || {}); };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href'), w = { page_path: location.pathname };
+    if (h.indexOf('https://wa.me/') === 0) track('whatsapp_click', w);
+    else if (h.indexOf('tel:') === 0) track('phone_click', w);
+    else if (h.indexOf('mailto:') === 0) track('email_click', w);
+  });
+
+  /* contact form */
+  var form = $('form[data-formspree]');
+  if (form) {
+    var svc = $('#f-what'), msg = $('#f-msg'), biz = $('#f-biz'), h = $('[data-h]');
+    if (saved) biz.value = saved;
+    if (location.hash === '#audit') { svc.value = 'Free website audit'; h.textContent = saved ? 'A free check for ' + saved + '.' : 'Check my business for free.'; msg.placeholder = 'For example: we have a website, but we get only two or three calls a month from it.'; }
+    if (location.hash === '#project' && store.get('hl-like')) msg.value = 'I would like something like your ' + store.get('hl-like').toLowerCase().replace(/\bai\b/g, 'AI').replace('whatsapp', 'WhatsApp') + '. ';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = $('.fmsg', form), btn = $('button[type=submit]', form), v = svc.value;
+      btn.disabled = true; btn.textContent = 'Sending';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw 0; track('generate_lead', { form_name: 'contact', service: v }); form.reset(); out.className = 'fmsg ok'; out.textContent = 'Sent. We will reply within one working day, usually on WhatsApp.'; })
+        .catch(function () { out.className = 'fmsg err'; out.textContent = 'That did not go through. Message us on WhatsApp at +91 82916 49511 or email info@helplaunch.in.'; })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Send'; });
+    });
+  }
 })();
