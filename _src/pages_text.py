@@ -43,7 +43,7 @@ def privacy():
 <p>This policy explains what information HelpLaunch (“we”, “us”) collects through www.helplaunch.in, why we collect it and how we look after it.</p>
 <h2>What we collect</h2><p>When you fill in our contact form, we collect the details you type in, such as your name, phone or WhatsApp number, email address, business name, website address and your message. We do not collect payment details on this website.</p>
 <h2>How we use it</h2><p>We use these details only to reply to you, prepare the plan or quote you asked for, and follow up about that request. We do not sell or rent your information to anyone.</p>
-<h2>Who processes it</h2><p>Form submissions are delivered to our inbox through Formspree, a form-handling service. The site is hosted on Vercel. Fonts are loaded from Google Fonts, and animation libraries from the cdnjs and jsDelivr content delivery networks. These providers process data only as needed to run their service.</p>
+<h2>Who processes it</h2><p>Form submissions are delivered to our inbox through Formspree, a form-handling service. The site is hosted on Vercel. Fonts are loaded from Google Fonts. These providers process data only as needed to run their service.</p>
 <h2>Analytics and cookies</h2><p>We use Google Analytics to understand how visitors use the site, such as which pages are viewed. This uses cookies and does not tell us who you are. You can block cookies in your browser settings.</p>
 <h2>How long we keep it</h2><p>We keep enquiry details for as long as needed to handle your request and any work that follows, and then delete them.</p>
 <h2>Your choices</h2><p>You can ask us to see, correct or delete the information we hold about you at any time by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>

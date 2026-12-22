@@ -177,7 +177,7 @@ def home():
 <a class="btn btn-o btn-big" href="{AUDIT}">Check my business for free</a>
 <p class="hero-n">We look at how you show up online and tell you what to fix first.</p></div>
 <div class="shop">
-<div class="board"><input id="nm" type="text" maxlength="28" placeholder="Your Business Name" aria-label="Write your business name on the board" autocomplete="organization" spellcheck="false" enterkeyhint="done"/>
+<div class="board"><input id="nm" type="text" maxlength="28" placeholder="Your Business Name" aria-label="Write your business name on the board" autocomplete="organization" spellcheck="false" enterkeyhint="done"/><span class="ptr" aria-hidden="true"><svg viewBox="0 0 28 40"><path d="M3 3v28l7-6 5 12 6-2.500-5-12h9z"/></svg></span>
 <label for="nm" class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Tap and write your business name</label>
 <div class="kinds" role="group" aria-label="Type of business" hidden>{chips}</div></div>
 <div class="awn" aria-hidden="true"></div>
